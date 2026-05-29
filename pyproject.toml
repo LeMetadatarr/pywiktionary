@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=42", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pywiktionary"
+dynamic = ["version"]
+description = "Typed Python client for the Wiktionary MediaWiki API — a multilingual IPA/pronunciation corpus for TTS and phonemics"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+authors = [{ name = "JarbasAi", email = "jarbasai@mailfence.com" }]
+requires-python = ">=3.9"
+dependencies = ["requests>=2.28", "beautifulsoup4>=4.11", "unblock_requests"]
+keywords = ["wiktionary", "ipa", "pronunciation", "phonemics", "tts", "nlp", "lexicon", "scraper", "metadata"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: Apache Software License",
+    "Intended Audience :: Developers",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Text Processing :: Linguistic",
+    "Topic :: Internet :: WWW/HTTP",
+]
+
+[project.optional-dependencies]
+stealth = ["curl-cffi"]
+test = ["pytest"]
+
+[project.urls]
+Homepage = "https://github.com/TigreGotico/pywiktionary"
+Repository = "https://github.com/TigreGotico/pywiktionary"
+
+[tool.pytest.ini_options]
+markers = ["live: hits the live Wiktionary API (network required)"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["pywiktionary*"]
+
+[tool.setuptools.dynamic]
+version = {attr = "pywiktionary.version.__version__"}
