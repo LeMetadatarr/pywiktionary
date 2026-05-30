@@ -8,7 +8,10 @@ corpus for TTS and phonemics**.
 One spelling can be many languages at once. Per language section the client
 captures:
 
-- **IPA** transcriptions (from `{{IPA|lang|/…/}}`) with dialect/accent labels;
+- **IPA** transcriptions with dialect/accent labels — both from literal
+  `{{IPA|lang|/…/}}` templates and from per-language macros such as
+  `{{es-pr}}`, `{{ru-IPA}}`, `{{fr-IPA}}`, `{{it-pr}}`, `{{pt-IPA}}` and
+  many others (rendered on-demand via `action=expandtemplates`);
 - **audio** recordings (from `{{audio|lang|file}}`);
 - **parts of speech** and their **definitions**;
 - the **etymology** prose.
@@ -32,6 +35,12 @@ print(en.ipa)          # ['/ˈwɔ.tɚ/', '[ˈwɔ.ɾɚ]', '/ˈwɑ.tɚ/', ...]
 print(en.pos)          # ['Noun', 'Verb']
 for a in en.audio:
     print(a.accent, a.url)
+
+# Template-rendered IPA languages work too
+es = wikt.get_word("agua", "Spanish")
+print(es.ipa)          # ['/ˈaɡwa/', '[ˈa.ɣ̞wa]']
+ru = wikt.get_word("вода", "Russian")
+print(ru.ipa)          # ['[vɐˈda]']
 
 # Every language on the page
 w = wikt.get_page("water")

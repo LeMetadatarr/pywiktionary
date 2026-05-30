@@ -29,10 +29,30 @@ is emitted separately, all sharing that accent. Named params the model does not
 track (`qual=`, `ref=`, `note=`, …) are ignored. The entire language section is
 scanned, so per-etymology pronunciation blocks are all collected.
 
-> Some languages render pronunciation from spelling via a language-specific
-> template (e.g. `{{es-IPA}}`, `{{ru-IPA}}`) rather than an explicit `{{IPA}}`.
-> Those produce no transcription string in the wikitext, so they are not
-> captured — this client reports only the IPA actually present in the source.
+### Per-language pronunciation templates
+
+Many languages use dedicated macros rather than a literal `{{IPA}}` call.
+Common examples: `{{es-pr}}` (Spanish), `{{ru-IPA}}` (Russian), `{{fr-IPA}}`
+(French), `{{it-pr}}` (Italian), `{{pt-IPA}}` (Portuguese).
+
+When no literal `{{IPA}}` is found in a language entry's pronunciation block,
+`get_word()` and `get_page()` make one extra `action=expandtemplates` API call
+to render those macros into HTML.  IPA values are then extracted from the
+resulting `<span class="IPA">` elements.  The extra round-trip is skipped for
+language entries that already carry literal IPA (e.g. English, German).
+
+```python
+es = wikt.get_word("agua", "Spanish")
+print(es.ipa)   # ['/ˈaɡwa/', '[ˈa.ɣ̞wa]']
+
+ru = wikt.get_word("вода", "Russian")
+print(ru.ipa)   # ['[vɐˈda]']
+```
+
+Unsupported edge cases: a handful of templates (e.g. `{{ja-pron}}`) produce
+pronunciation guides that are not standard IPA delimiters — those entries may
+still yield no IPA after expansion.  Audio files from `{{audio}}` are always
+captured regardless.
 
 ## Audio
 

@@ -1,0 +1,76 @@
+{{also|agua|aguá|aguà}}
+==Portuguese==
+{{wp|pt:}}
+[[File:Water droplet.jpg|thumb|Água]]
+
+===Pronunciation===
+{{pt-IPA}}
+* {{audio|pt|pt-pt-água.ogg|a=Portugal}}
+* {{audio|pt|LL-Q5146 (por)-Santamarcanda-agua.wav|a=Portugal,Oporto}}
+* {{audio|pt|pt-br-água.ogg|a=Brazil}}
+* {{audio|pt|LL-Q5146 (por)-Santamarcanda-água.wav|a=<<Portugal>> (<<Porto>>)}}
+* {{rhymes|pt|aɡwɐ|s=2}}
+* {{hyphenation|pt|á|gua}}
+
+===Etymology 1===
+{{etymon|pt|id=water|:inh|roa-opt:agua}}
+From {{inh|pt|roa-opt|agua|t=water}}, from {{inh|pt|la|aqua|t=water}}, from {{inh|pt|ine-pro|*h₂ekʷeh₂|t=water}}. Cognate with {{cog|gl|auga}}, {{cog|es|agua}}, {{cog|ca|aigua}}, {{cog|oc|aiga}}, {{cog|fr|eau}}, {{cog|it|acqua}} and {{cog|ro|apă}}.
+
+====Alternative forms====
+* {{alt|pt|auga||regional}}
+* {{alt|pt|agua|ágoa|agoa||obsolete}}
+* {{alt|pt|awa||eye dialect}}
+
+====Noun====
+{{pt-noun|f|~}}
+
+# {{lb|pt|uncountable}} [[water]] {{gl|H₂O}}
+# {{lb|pt|countable}} [[water]] {{gl|a serving of water}}
+#: {{uxa|pt|Queria uma '''água''', se faz favor.|I would like a '''glass / bottle of water''', please.}}
+#: {{uxa|pt|Onde é que está a minha '''água'''?|Where's my '''bottle of water'''?}}
+# {{lb|pt|in the plural}} [[water]] {{gl|water in a body}}
+# {{lb|pt|in the plural}} [[rain]]
+#* {{quote-song|pt|author=w:Antônio Carlos Jobim|title=Águas de Março|year=1972|passage=São as '''águas''' de março / Fechando o verão / É a promessa de vida / No teu coração|t=It's the '''rain''' of March / Ending the Summer / It's the promise of life / In your heart}}
+# a combination of water and other substance(s)
+## [[food-grade]] [[essential oil]]s, diluted in water or alcohol
+##: {{coi|pt|'''água''' de rosas|rose '''water'''}}
+## {{lb|pt|Portugal|in the plural}} [[water]] {{gl|amniotic fluid}}
+##: {{uxi|pt|Rebentaram-se-me as '''águas'''.|My '''water''' broke.}}
+
+=====Derived terms=====
+{{col|pt|aguinha|aguar|aguardente|água dura|água mole|água oxigenada|água pesada|desaguar|d'água|aguado|água mineral|água doce|água salgada|água-viva|águas passadas não movem moinhos|água de coco|água corrente|tromba-d'água|água encanada|água da torneira|mãe-d'água|à prova d'água|olho-d'água|água sanitária|água de cheiro|água-de-colónia//água-de-colônia|ir por água abaixo|fazer tempestade em copo d'água//fazer uma tempestade num copo de água|corpo de água|caixa-d'água|por que cargas d'água//por que carga de água|tirar água do joelho|aguaceiro|cobra-d'água}}
+
+=====Related terms=====
+{{col|pt|aguar|aguarela|agueiro|aquário|aquático|aqueduto|aquígeno|aquoso|gomil|aguaceiro}}
+
+=====Descendants=====
+{{top4}}
+* {{desc|aoa|awa}}
+* {{desc|fab|aua}}
+* {{desc|pov|iagu}}
+* {{desc|idb|ag}}
+* {{desc|kea|agu}}
+* {{desc|vkp|ag}}
+* {{desc|mcm|agu}}
+* {{desc|mzs|águ}}
+* {{desc|pap|awa}}
+* {{desc|pre|awa}}
+* {{desc|cri|awa}}
+{{bottom}}
+
+===Etymology 2===
+{{nonlemma}}
+
+====Verb====
+{{head|pt|verb form}}
+
+# {{pt-verb form of|aguar}}
+
+===Further reading===
+* {{R:pt:Michaelis}}
+* {{R:pt:Infopédia}}
+* {{R:pt:Priberam}}
+* {{R:pt:Aulete}}
+* {{R:pt:DAN}}
+
+{{C|pt|Water}}

@@ -8,14 +8,34 @@
 
 All of these go through the shared :class:`pywiktionary.transport.Transport`;
 pass your own to control the transport mode (curl_cffi / wayback / flaresolverr).
+
+**Template-rendered IPA** — languages such as Spanish (``{{es-pr}}``), Russian
+(``{{ru-IPA}}``), French (``{{fr-IPA}}``), Italian (``{{it-pr}}``), Portuguese
+(``{{pt-IPA}}``) and many others use per-language pronunciation macros rather than
+the generic ``{{IPA|lang|/…/}}`` template.  When the offline parser finds no literal
+IPA in a language entry, :func:`get_page` / :func:`get_word` make one extra
+``action=expandtemplates`` call to render those macros and extract IPA from the
+resulting HTML spans.  The extra round-trip is skipped when literal IPA is already
+present, keeping the common English path unchanged.
 """
 from __future__ import annotations
 
+import dataclasses
 from typing import List, Optional
 
-from pywiktionary._parse import parse_word
+from pywiktionary._parse import _split_languages, parse_language_entry
+from pywiktionary._template_ipa import (
+    has_lang_pron_templates,
+    render_pronunciation_templates,
+)
 from pywiktionary.models import LanguageEntry, Word
 from pywiktionary.transport import Transport, default_transport
+
+# The pronunciation section heading text (level 3).
+import re as _re
+_PRON_BLOCK_RE = _re.compile(
+    r"={3,4}\s*Pronunciation\s*={3,4}(.*?)(?=={2,}|\Z)", _re.S | _re.I
+)
 
 
 def _t(transport: Optional[Transport]) -> Transport:
@@ -31,10 +51,41 @@ def _fetch_wikitext(title: str, transport: Transport) -> Optional[str]:
     return (data.get("parse") or {}).get("wikitext")
 
 
+def _fill_template_ipa(entry: LanguageEntry, lang_body: str,
+                       transport: Transport) -> LanguageEntry:
+    """If *entry* has no IPA, try to obtain it by expanding per-language
+    pronunciation templates in *lang_body* via the MediaWiki API.
+
+    Returns a new :class:`LanguageEntry` with the filled-in pronunciations
+    (audio is unchanged), or the original entry if nothing was found.
+    """
+    if entry.pronunciations:
+        return entry  # already have IPA — skip the extra round-trip
+
+    # Extract the pronunciation block text from the language body.
+    m = _PRON_BLOCK_RE.search(lang_body)
+    pron_block = m.group(1) if m else lang_body
+
+    if not has_lang_pron_templates(pron_block):
+        return entry  # no per-language templates to expand
+
+    rendered = render_pronunciation_templates(pron_block, entry.title, transport)
+    if not rendered:
+        return entry
+
+    return dataclasses.replace(entry, pronunciations=rendered)
+
+
 def get_page(title: str, *, transport: Optional[Transport] = None) -> Optional[Word]:
     """Fetch *title* and parse every language section into a :class:`Word`.
 
     Returns ``None`` when the page does not exist.
+
+    For language entries whose pronunciation section uses per-language macros
+    (e.g. ``{{es-pr}}``, ``{{ru-IPA}}``, ``{{fr-IPA}}``, ``{{it-pr}}``,
+    ``{{pt-IPA}}``) rather than a literal ``{{IPA|lang|/…/}}`` template, one
+    extra ``action=expandtemplates`` call is made per such entry to render the
+    macro and extract IPA from the resulting HTML spans.
 
     Example::
 
@@ -46,7 +97,13 @@ def get_page(title: str, *, transport: Optional[Transport] = None) -> Optional[W
     wikitext = _fetch_wikitext(title, t)
     if wikitext is None:
         return None
-    return parse_word(title, wikitext)
+    lang_bodies = _split_languages(wikitext)
+    entries = []
+    for lang_name, body in lang_bodies.items():
+        entry = parse_language_entry(title, lang_name, body)
+        entry = _fill_template_ipa(entry, body, t)
+        entries.append(entry)
+    return Word(title=title, entries=entries)
 
 
 def get_word(word: str, lang: str = "English", *,
@@ -58,19 +115,36 @@ def get_word(word: str, lang: str = "English", *,
     matched case-insensitively. Returns ``None`` when the page is missing or has
     no section for that language.
 
+    For language entries whose pronunciation section uses per-language macros
+    (e.g. ``{{es-pr}}``, ``{{ru-IPA}}``, ``{{fr-IPA}}``, ``{{it-pr}}``,
+    ``{{pt-IPA}}``), one extra ``action=expandtemplates`` call is made to render
+    the macro and extract IPA from the resulting HTML spans.  The extra
+    round-trip is skipped when the literal ``{{IPA}}`` template is already
+    present (common for English).
+
     Example::
 
         import pywiktionary as wikt
         en = wikt.get_word("water", "English")
         print(en.ipa)                 # ['/ˈwɔ.tɚ/', '/ˈwɑ.tɚ/', ...]
         print(en.pos)                 # ['Noun', 'Verb']
+
+        es = wikt.get_word("agua", "Spanish")
+        print(es.ipa)                 # ['/ˈaɡwa/', '[ˈa.ɣ̞wa]']
     """
     t = _t(transport)
     wikitext = _fetch_wikitext(word, t)
     if wikitext is None:
         return None
-    parsed = parse_word(word, wikitext, language=lang)
-    return parsed.entries[0] if parsed.entries else None
+    want = lang.strip().lower()
+    lang_bodies = _split_languages(wikitext)
+    for lang_name, body in lang_bodies.items():
+        if lang_name.lower() != want:
+            continue
+        entry = parse_language_entry(word, lang_name, body)
+        entry = _fill_template_ipa(entry, body, t)
+        return entry
+    return None
 
 
 def search(query: str, *, limit: int = 10,

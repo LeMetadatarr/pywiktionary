@@ -1,0 +1,581 @@
+{{also|водя|Appendix:Variations of "voda"}}
+==Bulgarian==
+{{wp|bg:}}
+
+===Etymology===
+{{ety|bg|id=water|:inh|cu:вода<ety:inh<sla-pro:*voda>>|tree=1|text=:sla-pro}}
+
+===Pronunciation===
+{{bg-pr|вода́|во́да|q2=Western dialects|a1=[KK]|a2=[PC]}}
+
+===Noun===
+{{bg-noun|вода́|head2=во́да|f|adj=во́ден|dim=води́ца|dim2=води́чка}}
+
+# [[aqua]], {{transclude sense|bg|water|id=Q283|nolb=1}}
+#: {{uxi|bg|[[пресен|пря́сна]] [[вода́]]|fresh '''water'''}}
+#: {{uxi|bg|[[бистър|би́стра]] [[вода́]]|clear '''water'''}}
+#: {{uxi|bg|[[сладък|сла́дка]] [[вода́]]|[[freshwater]]}}
+#: {{uxi|bg|[[бракичен|бра́кична]] [[вода́]]|[[brackish]] [[water]]}}
+#: {{uxi|bg|[[солен|соле́на]] [[вода́]]|[[seawater]]}}
+# {{lb|bg|collective}} [[body]] of [[water]]
+#: {{syn|bg|водое́м|ва́па}}
+# {{lb|bg|uncountable}} [[water]] {{gloss|as a medium, opposed to land}}
+#: {{ant|bg|су́ша}}
+#: {{ux|bg|Жи́ви същества́ населя́ват су́шата и '''вода́та'''.|t=Living creatures inhabit the land and the '''water'''.}}
+# {{lb|bg|usually|in the plural}} [[waters]] {{gloss|territorial; specific body of water}}
+#: {{ux|bg|териториа́лни '''води́'''|t=territorial '''waters'''}}
+# [[solution]], [[lotion]], [[infusion]], [[water]] {{gloss|liquid extract}}
+#: {{ux|bg|ро́зова '''вода́'''|t=rose '''water'''}}
+#: {{ux|bg|йо́дна '''вода́'''|t=iodine '''solution'''}}
+# {{lb|bg|colloquial|medicine}} [[fluid]], [[effusion]] {{gloss|accumulated in the body due to illness}}
+#: {{ux|bg|И́ма '''вода́''' в коля́ното.|t=He has '''fluid''' on the knee.}}
+# {{lb|bg|figuratively|dated}} [[padding]], [[verbiage]], [[fluff]] {{gloss|superfluous text or speech}}
+#: {{syn|bg|бала́ст|многосло́вие}}
+
+====Usage notes====
+In dialects with free accent, the secondary form {{m|bg|во́да}} is used only in the role of grammatical object. Technically, it reflects the archaic mobile accentuation of {{smallcaps|acc.}} {{m|sla-pro||*vȍdǫ}}.
+
+====Declension====
+{{bg-ndecl|вода́<a(v)+и́+и[d]/ind:+:во́да[d]/def:+:во́дата[d]>}}
+
+====Derived terms====
+{{col|bg
+|водо-
+|* водобо́й<t:dam, barrage>
+|* водово́з,водово́зка<t:water bearer, carrier>
+|* водовърте́ж<t:whirlpool>
+|* водода́й,водода́йка<t:aquifer>
+|* водое́м<t:body of water>
+|* водола́з<t:scubadiver>
+|* водоле́й<t:aquarius, water bearer>
+|* водоливни́к<t:aquifer>
+|* водолю́б<t:hydrophilic plant, material>
+|* водоме́р<t:water gauge>
+|* водоно́с
+|** водоно́сец,водоно́ска<t:water carrier>
+|* водопа́д<t:waterfall>
+|* водопо́й<t:pond, watering pool>
+|* водопро́вод<t:aqueduct, pipe>
+|* водора́сло<t:aquatic vegetation, algae>
+|* водоро́д<t:hydrogen>
+|* водосбо́р<t:accumulation of water>
+|* водоснабдя́ване<t:water supply>
+|* водосто́к<t:culvert, gutter>
+|* водохрани́лище<t:water storage>
+|водня́<g:pf>,водня́вам<t:to water><g:impf>
+|* наводня́<g:pf>,наводня́вам<t:to flood><g:impf>
+|* отводня́<g:pf>,отводня́вам<t:to drain, to remove water><g:impf>
+|* приводня́<g:pf>,приводня́вам<t:to water-land, to ditch /for airplane/><g:impf>
+|* разводня́<g:pf>,разводня́вам<t:to water down, to dilute><g:impf>
+|во́дие<ll:obsolete>
+|* безво́дие<t:aridity, lack of water>
+|* малово́дие<t:shortage of water>
+|* многово́дие<t:excess of water>
+|во́дка<t:vodka>
+|водени́ца<t:water mill>
+|во́ден<qq:relative adjective>
+|* водня́к<t:water spirit, undine><qq:mythological creature>
+|* водни́ст<t:watery>
+|* во́дност<t:water content>
+}}
+
+====Related terms====
+* {{l|bg|ва́да||brook, channel}}
+
+===References===
+* {{R:bg:BERON|31dd8377895c2849f468942f82822bb7|вода}}
+* {{R:bg:Infolex}}
+* {{R:bg:LexIt}}
+* {{R:bg:RBE}}
+* {{R:bg:RBE2}}
+
+===Further reading===
+* {{R:bg:BER||168|1}}
+* {{R:bg:Gerov}}
+* {{R:cu:SR|вода|01034}}
+
+{{C|bg|Water|Natural materials}}
+
+==Carpathian Rusyn==
+
+===Etymology===
+{{inh+|rue|sla-pro|*voda}}, from {{inh|rue|ine-bsl-pro|*wandō}}, ultimately from {{inh|rue|ine-pro|*wódr̥}}.
+
+===Pronunciation===
+{{rue-pr|во́да}}
+
+===Noun===
+{{head|rue|noun}}
+
+# [[water]]
+
+====Further reading====
+* {{R:rue:Kercha:2012}}
+
+{{C|rue|Liquids}}
+
+==Macedonian==
+
+===Etymology===
+{{root|mk|ine-pro|*wed-}}
+{{etymon|mk|id=water|:inh|sla-pro:*voda<id:water>|tree=1}}
+{{inh+|mk|sla-pro|*voda}}, from {{inh|mk|ine-bsl-pro|*wandō}}, from {{inh|mk|ine-pro|*wódr̥}}.
+
+===Pronunciation===
+* {{mk-IPA}}
+* {{audio|mk|LL-Q9296 (mkd)-Bjankuloski06-вода.wav}}
+* {{hyphenation|mk|во|да}}
+* {{rhymes|mk|ɔda|s=2}}
+
+===Noun===
+{{mk-noun|f|head=во́да|во́ди|adj=во́ден|dim=во́дичка|dim2=во́дица|aug=во́диште}}
+
+# [[water]] (H<small><sub>2</sub></small>O)
+
+====Declension====
+{{mk-decl-noun-f|col=1|col_sg2=воѓе}}
+
+====Derived terms====
+{{col3|mk|title=nouns
+|Воден<g:m>
+|Водопост<g:m>
+|Водокрст<g:m>
+|Водици<g:p>
+|водичар<g:m>
+|водичарка<g:f>
+|крстена вода<g:f>
+|света вода<g:f>
+|светена вода<g:f>
+|осветена вода<g:f>
+|водовод<g:m>
+|водоводџија<g:m>
+|водоводџика<g:f>
+|водоодвод<g:m>
+|водопад<g:m>
+|водород<g:m>
+|водоскок<g:m>
+|водостој<g:m>
+|водотек<g:m>
+|водопој<g:m>
+|водовртеж<g:m>
+|водоземец<g:m>
+|водар<g:m>
+|водарка<g:f>
+|водарина<g:f>
+|водолија<g:f>
+|водолеец<g:m>
+|водоинсталатер<g:m>
+|водомар<g:m>
+|водомер<g:m>
+|водоносец<g:m>
+|водосвет<g:m>
+|воденик<g:m>
+|водоотпорност<g:f>
+|воденица<g:f>
+|воденичар<g:m>
+|воденичарка<g:f>
+|вододел<g:m>
+|вододелница<g:f>
+|водоврат<g:m>
+|водоврик<g:m>
+|водоврика<g:f>
+|водостопанство<g:n>
+|водопиец<g:m>
+|водовачка<g:f>
+|безводност<g:f>
+|полноводност<g:f>
+|кисела вода<g:f>
+}}
+{{col3|mk|title=adjectives
+|водорамен
+|водорлив
+|водурлив
+|водурникав
+|водовричен
+|водовричав
+|подводен
+|надводен
+|безводен
+|полноводен
+|слатководен
+|воден
+|воденест
+|воденикав
+|водест
+|водлест
+|воднест
+|водонепропустлив
+|водоотпорен
+|водичарски
+}}
+{{col3|mk|title=adverbs
+|подводно
+|надводно
+|водорамно
+|водно
+|водоотпорно
+}}
+{{col3|mk|title=verbs
+|водени
+|изводени
+|изводенува
+|наводени
+|наводенува
+|наводни
+|наводнува
+|водоснабдува
+}}
+
+===References===
+* {{R:mk:DRMJ}}
+* {{R:mk:PRMLJ1999|pages=48, 49}}
+
+{{C|mk|Water}}
+
+==Old Church Slavonic==
+
+===Alternative forms===
+* {{alt|cu|ⰲⱁⰴⰰ||Glagolitic}}
+
+===Etymology===
+{{root|cu|ine-pro|*wed-}}
+{{etymon|cu|id=water|:inh|sla-pro:*voda<id:water>}}
+{{inh+|cu|sla-pro|*voda}}, from {{inh|cu|ine-bsl-pro|*wandō}}, from {{inh|cu|ine-pro|*wódr̥}}.
+
+===Noun===
+{{cu-noun|f}}
+
+# [[water]]
+
+====Declension====
+{{cu-decl-noun-a|во|д}}
+
+====Descendants====
+* {{desc|bg|вода́}}
+* {{desc|mk|во́да}}
+
+===Further reading===
+* {{R:cu:gorazd}}
+
+{{C|cu|Liquids}}
+
+==Old East Slavic==
+
+===Etymology===
+{{root|orv|ine-pro|*wed-}}
+{{etymon|orv|id=water|:inh|sla-pro:*voda<id:water>}}
+{{inh+|orv|sla-pro|*vodà}}. Cognates include {{cog|cu|вода}} and {{cog|zlw-opl|woda}}.
+
+===Pronunciation===
+* {{orv-IPA|вода́}}
+* {{hyph|orv|во|да}}
+
+===Noun===
+{{orv-noun|f|adj=водьнъ}}
+
+# [[water]]
+
+====Declension====
+{{orv-decl-noun-a|во|д}}
+
+====Descendants====
+* {{desc|zle-ort|вода́}}
+** {{desc|be|вада́}}
+** {{desc|rue|вода́}}
+** {{desc|uk|вода́}}
+* {{desc|ru|вода́}}
+
+===References===
+* {{R:orv:Sreznevsky|вода|276|1}}
+* {{R:orv:DRUOSS:2019|вода́|174}}
+
+{{C|orv|Liquids}}
+
+==Old Novgorodian==
+
+===Etymology===
+From {{inh|zle-ono|sla-pro|*voda}}, from {{inh|zle-ono|ine-bsl-pro|*wandō}}, from {{inh|zle-ono|ine-pro|*wódr̥}}.
+
+===Noun===
+{{head|zle-ono|noun|g=f}}
+
+# [[water]]
+
+====Declension====
+{{zle-ono-decl-noun-a|вод}}
+
+==Old Ruthenian==
+
+===Etymology===
+From {{inh|zle-ort|orv|вода}}, from {{inh|zle-ort|sla-pro|*voda}}, from {{inh|zle-ort|ine-bsl-pro|*wandō}}, from {{inh|zle-ort|ine-pro|*wódr̥}}.
+
+===Noun===
+{{zle-ort-noun|f-in|вода́}}
+
+# [[water]]
+
+==Pannonian Rusyn==
+
+===Etymology===
+{{dercat|rsk|ine-bsl-pro|ine-pro}}
+{{inh+|rsk|zlw-osk|voda}}, from {{inh|rsk|sla-pro|*voda}}. Cognates include {{cog|sk|voda}} and {{cog|rue|вода́}}.
+
+===Pronunciation===
+* {{rsk-IPA}}
+* {{rhymes|rsk|ɔda|s=2}}
+* {{hyph|rsk|во|да}}
+
+===Noun===
+{{rsk-noun|f|adj=водов|adj2=водови|dim=водичка|dim2=водица}}
+
+# [[water]]
+# [[flood]], [[deluge]]
+
+====Declension====
+{{rsk-decl-noun-table
+|вода|води|води|воду|воду|води|вода
+|води|водох|водом|води|водами|водох|води}}
+
+===References===
+* {{R:rsk:RSS|+}}
+
+{{C|rsk|Liquids}}
+
+==Russian==
+{{wp|ru:}}
+
+===Etymology 1===
+{{root|ru|ine-pro|*wed-}}
+{{etymon|ru|id=water|:inh|orv:вода<id:water>|tree=1}}
+{{inh+|ru|orv|вода}}, from {{inh|ru|sla-pro|*voda}}, from {{inh|ru|ine-bsl-pro|*wandō}}, ultimately from {{der|ru|ine-pro|*wódr̥}}. Cognates include {{cog|sa|उद्र}}, {{cog|grc|ὕδωρ|}} → {{cog|en|hydro-}}, {{cog|en|whisky}} and {{m|en|water}}.
+
+====Pronunciation====
+* {{ru-IPA|вода́}}
+* {{audio|ru|Ru-вода.ogg}}
+* {{rhymes|ru|a}}
+
+====Noun====
+{{ru-noun+|d',f'|вода́|pltail=*|notes=* Dated/Obsolete.|adj=водяно́й,во́дный|dim=води́чка,води́ца}}
+
+# [[water]]
+#: {{uxi|ru|[[на]] '''воде́''' [[и]] [[на]] [[суша|су́ше]]|by sea and by land}}
+#: {{uxi|ru|[[лезть]]/[[поле́зть]] [[в]] '''во́ду'''|to get into '''the water'''}}
+#: {{uxi|ru|[[стака́н]] '''воды́'''|glass '''of water'''}}
+#: {{uxi|ru|[[болотный|боло́тная]] '''вода́'''|stagnant '''water'''}}
+#: {{uxi|ru|'''[[спуск]] воды́''' [[из]] [[туалетный|туале́тного]] [[бачок|бачка́]]|'''flushing''' the toilet}}
+#: {{uxi|ru|[[под]] '''водо́й'''|t=under'''water'''}}
+#: {{uxi|ru|[[спусти́ть]] [[кора́бль]] [[на́]] '''воду'''|to launch a vessel}}
+# [[soft drink]], [[soda]]
+#: {{uxi|ru|[[сок|со́ки]] [[и]] '''во́ды'''|juices and '''sodas'''}}
+# {{lb|ru|Northern Russia}} [[tide]]
+#: {{uxi|ru|[[малый|ма́лая]] '''вода́'''|low '''tide'''}}
+# {{lb|ru|figuratively}} [[watery]] [[prose]], [[fluff]]
+#: {{ux|ru|[[место|Места́ми]] [[интере́сно]], [[а]] [[всё]] [[остальной|остально́е]] — '''вода́'''.|Interesting in some places, but the rest is '''fluff'''.}}
+
+=====Declension=====
+{{ru-noun-table|d',f'|вода́|pltail=*|notes=* Dated/Obsolete.}}
+{{ru-noun-table|d',f'|вода́|pltail=*|notes=* Dated/Obsolete.|old=y}}
+
+=====Derived terms=====
+{{top2}}
+''Adjectives''
+* {{l|ru|водяни́стый}}
+* {{l|ru|водя́ный}}
+''Compound Adjectives''
+* {{l|ru|водо-водяно́й}}
+* {{l|ru|водоёмкий}}
+* {{l|ru|водопрово́дный}}
+* {{l|ru|водонапо́рный}}
+* {{l|ru|водоотта́лкивающий}}
+* {{l|ru|водопла́вающий}}
+* {{l|ru|водосто́йкий}}
+* {{l|ru|во́дно-солево́й}}
+* {{l|ru|воднотра́нспортный}}
+* {{l|ru|глубоково́дный}}
+* {{l|ru|многово́дный}}
+* {{l|ru|подво́дный}}
+* {{l|ru|полново́дный}}
+* {{l|ru|полуво́дный}}
+* {{l|ru|пресново́дный}}
+''Verbs''
+* {{l|ru|наводня́ть|g=impf}}
+** {{l|ru|наводни́ть|g=pf}}
+''Idioms''
+* {{l|ru|бу́ря в стака́не воды́|g=f}}
+* {{l|ru|вы́вести на чи́стую воду|g=pf}}
+* {{l|ru|вы́йти сухи́м из воды́|g=pf}}
+* {{l|ru|как в во́ду ка́нуть|g=pf}}
+* {{l|ru|не разле́й вода́}}
+* {{l|ru|решето́м во́ду носи́ть}}
+* {{l|ru|седьма́я вода́ на киселе́}}
+* {{l|ru|толо́чь во́ду в сту́пе}}
+* {{l|ru|че́рпать во́ду решето́м}}
+''Proper Nouns''
+* {{l|ru|Минера́льные Во́ды|g=f}}
+''Nouns''
+* {{l|ru|безво́дье|g=n}}
+* {{l|ru|во́дка|g=f}}
+* {{l|ru|во́дность|g=f}}
+* {{l|ru|во́дные лы́жи|g=f}}
+** {{l|ru|воднолы́жник|g=m}}, {{l|ru|воднолы́жница|g=f}}
+** {{l|ru|воднолы́жный}}
+* {{l|ru|водобоя́знь|g=f}}
+* {{l|ru|водово́з|g=m}}
+** {{l|ru|водово́зный}}
+* {{l|ru|водоворо́т|g=m}}
+* {{l|ru|водогре́й|g=m}}
+** {{l|ru|водогре́йный}}
+* {{l|ru|водоём|g=m}}
+* {{l|ru|водозабо́р|g=m}}
+* {{l|ru|водокана́л|g=m}}
+* {{l|ru|водока́чка|g=f}}
+* {{l|ru|водола́з|g=m}}, {{l|ru|водола́зка|g=f}}
+* {{l|ru|Водоле́й|g=m}}, {{l|ru|водоле́й|g=m}}
+* {{l|ru|водолече́ние|g=n}}
+* {{l|ru|водолю́б|g=m}}
+* {{l|ru|водоме́рка|g=f}}
+* {{l|ru|водомёт|g=m}}
+* {{l|ru|водомо́ина|g=f}}
+* {{l|ru|водонагрева́тель|g=f}}
+* {{l|ru|водонепроница́емость|g=f}}
+* {{l|ru|водоно́с|g=m}}
+** {{l|ru|водоно́сный}}
+* {{l|ru|водоотво́д|g=m}}
+* {{l|ru|водоотли́в|g=m}}
+* {{l|ru|водоохра́на|g=f}}
+* {{l|ru|водопа́д|g=m}}
+* {{l|ru|водопла́вка|g=f}}
+* {{l|ru|водопо́й|g=m}}
+* {{l|ru|водопрово́д|g=m}}
+* {{l|ru|водоразде́л|g=m}}
+* {{l|ru|водоро́д|g=m}}
+* {{l|ru|во́доросль|g=f}}
+* {{l|ru|водосвя́тие|g=n}}
+* {{l|ru|водосго́н|g=m}}
+* {{l|ru|водосодержа́ние|g=n}}
+* {{l|ru|водохлёб|g=m-an}}
+* {{l|ru|водохрани́лище|g=n}}
+* {{l|ru|водяни́к|g=m}}
+* {{l|ru|водяни́ка|g=f}}
+* {{l|ru|водяни́ковые|g=f}}
+* {{l|ru|за́водь|g=f}}
+* {{l|ru|наводне́ние|g=n}}
+* {{l|ru|обезво́живание|g=n}}
+* {{l|ru|па́водок|g=m}}
+** {{l|ru|па́водковый}}
+* {{l|ru|приводне́ние|g=n}}
+* {{l|ru|полово́дье|g=n}}
+{{bottom}}
+
+=====Related terms=====
+* {{l|ru|ведро́|g=n}}
+* {{l|ru|вы́дра|g=f-an}}
+
+====References====
+* {{R:ru:Vasmer}}
+* {{R:ru:Chernykh|вода|159|1}}
+
+===Etymology 2===
+From {{af|ru|води́ть|-а}}. Compare {{m|ru|воево́да}}.
+
+====Pronunciation====
+* {{ru-IPA|во́да}}
+
+====Noun====
+{{ru-noun+|во́да|m|or|a=an}}
+
+# [[it]] (the person who chases the other players in [[tag]] and similar games)
+
+===Further reading===
+* {{R:ru:BTS}}
+
+{{topics|ru|Beverages|Water}}
+
+==Serbo-Croatian==
+
+===Etymology===
+{{root|sh|ine-pro|*wed-}}
+{{etymon|sh|id=water|:inh|sla-pro:*voda<id:water>|tree=1}}
+{{inh+|sh|sla-pro|*voda}}, from {{inh|sh|ine-bsl-pro|*wandō}}, ultimately from {{inh|sh|ine-pro|*wódr̥}}.
+
+===Pronunciation===
+* {{sh-IPA|во̀да}}
+* {{audio|sh|LL-Q9299 (srp)-UništihEkonomiju-voda.wav}}
+* {{hyphenation|sh|во|да}}
+
+===Noun===
+{{sh-noun|во̀да|f}}
+
+# [[water]] (H<small><sub>2</sub></small>O)
+
+====Declension====
+{{sh-decl-noun
+|во̀да|во̏де
+|во̀де̄|во́да̄
+|во̏ди|во̀дама
+|во̏ду|во̏де
+|во̏до|во̏де
+|во̀ди|во̀дама
+|во̀до̄м|во̀дама
+}}
+
+====Derived terms====
+{{col|sh|title=adjectives|во̀ден|во̏днӣ}}
+
+===Further reading===
+* {{R:sh:HJP|f19vXBZ%2F}}
+* {{R:sh:Raskovnik}}
+
+{{C|sh|Water}}
+
+==Ukrainian==
+{{wp|uk:}}
+
+===Etymology===
+{{root|uk|ine-pro|*wed-}}
+{{inh+|uk|sla-pro|*voda}}, from {{inh|uk|ine-bsl-pro|*wandō}}, ultimately from {{inh|uk|ine-pro|*wódr̥}}.
+
+===Pronunciation===
+* {{uk-IPA|вода́}}
+* {{audio|uk|Uk-вода.ogg}}
+
+===Noun===
+{{uk-noun|вода́<>|adj=водяни́й,во́дний|dim=води́ця,води́чка}}
+
+# [[water]]
+
+====Declension====
+{{uk-ndecl|вода́<d'>}}
+
+====Derived terms====
+{{col|uk
+|во́день<t:hydrogen>
+|води́ця
+|води́чка
+|водовідве́дення<t:drainage>
+|вододі́л<t:watershed>
+|водогра́й<t:a fountain>
+|водозабезпе́чення<t:water supply>
+|водо́йма<t:reservoir>
+|водо́ймище<t:basin>
+|водола́з<t:diver>
+|водопі́лля<t:flood>
+|водопостача́ння<t:water supply>
+|водопрові́д<t:water pipe>
+|во́дорість<t:seaweed, algae>
+|водоспа́д<t:waterfall>
+|водості́к<t:gutter>
+|водосхо́вище<t:reservoir>
+|водохре́стя<t:epiphany in Christianity>
+|Водо́хреще<t:Epiphany, the Christian festival>
+|водохре́щення<t:epiphany in Christianity>
+|приводни́ти<t:to land on water>
+|приво́днення<t:a splashdown, landing on water>
+}}
+
+===References===
+* {{R:uk:SUM-20|вода|221|3}}
+* {{R:uk:SUM-11|вода|716|1|voda}}
+* {{R:uk:Horokh}}
+
+{{topics|uk|Water}}
