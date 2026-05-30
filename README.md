@@ -72,7 +72,7 @@ Two Hugging-Face-shaped JSONL configs: `pronunciations`
 - [docs/pronunciation.md](docs/pronunciation.md) — how IPA and audio are parsed
 - [docs/transport.md](docs/transport.md) — transport modes / anti-bot / Wayback
 - [docs/dataset.md](docs/dataset.md) — the dataset configs this client produces
-- [docs/metadatarr.md](docs/metadatarr.md) — bridging entries into `ExternalIds.extra`
+- [docs/external_ids.md](docs/external_ids.md) — external ID helpers (`wiktionary_`-namespaced keys)
 
 Runnable, numbered scripts live in [examples/](examples/). Source, licensing
 and limits are in [PROVENANCE.md](PROVENANCE.md).

@@ -55,4 +55,4 @@ wikt.random_words(count=20)             # random titles, for corpus seeding
 - [pronunciation.md](pronunciation.md) — how IPA and audio are parsed
 - [transport.md](transport.md) — transport modes / anti-bot / Wayback
 - [dataset.md](dataset.md) — the HF dataset configs this client produces
-- [metadatarr.md](metadatarr.md) — bridging entries into `ExternalIds.extra`
+- [external_ids.md](external_ids.md) — external ID helpers (`wiktionary_`-namespaced keys)

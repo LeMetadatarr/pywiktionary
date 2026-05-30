@@ -1,4 +1,4 @@
-"""Bridge a Wiktionary entry into a metadatarr ExternalIds.extra dict."""
+"""Convert a Wiktionary entry into a flat dict of wiktionary_-namespaced IDs."""
 import pywiktionary as wikt
 from pywiktionary import entry_to_extra, id_from_url
 

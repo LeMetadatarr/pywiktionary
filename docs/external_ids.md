@@ -1,7 +1,8 @@
-# metadatarr integration
+# External IDs
 
-`pywiktionary.ids` bridges a `LanguageEntry` into the flat `extra` dict used by
-the metadatarr `ExternalIds.extra` field. Keys are namespaced `wiktionary_`.
+`pywiktionary.ids` converts a `LanguageEntry` into a flat dict of
+`wiktionary_`-namespaced keys, suitable for cross-referencing entries from
+other systems.
 
 ## The canonical anchor
 

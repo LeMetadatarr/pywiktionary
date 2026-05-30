@@ -43,9 +43,9 @@ that touches the API; it is excluded by `-m "not live"`.
   scans `{{IPA}}` / `{{audio}}`, reads POS blocks and definitions, etymology.
 - `pywiktionary/entry.py` — `get_word`, `get_page`, `search`, `random_words`,
   and the `Wiktionary` client.
-- `pywiktionary/ids.py` — `entry_id` / `id_from_url` / `entry_to_extra`: bridge
-  an entry into the metadatarr `ExternalIds.extra` dict (anchor
-  `wiktionary_id = "<title>#<language>"`, keys namespaced `wiktionary_`).
+- `pywiktionary/ids.py` — `entry_id` / `id_from_url` / `entry_to_extra`: build
+  a flat ``wiktionary_``-namespaced dict from an entry (anchor
+  `wiktionary_id = "<title>#<language>"`) for cross-referencing with other systems.
 - `pywiktionary/dataset.py` — HF dataset export: configs `pronunciations` and
   `entries`; `export_jsonl` / `export_all` / `build_corpus`.
 - `examples/` — runnable numbered scripts; `docs/` — usage docs.

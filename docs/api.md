@@ -85,5 +85,5 @@ All data for one title in one language.
 
 ## IDs
 
-See [metadatarr.md](metadatarr.md): `entry_id(title, language)`,
+See [external_ids.md](external_ids.md): `entry_id(title, language)`,
 `id_from_url(url)`, `entry_to_extra(entry)`.

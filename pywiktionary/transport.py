@@ -58,7 +58,7 @@ class Transport:
     Example::
 
         from pywiktionary import Transport
-        t = Transport(flaresolverr_url="http://192.168.1.116:8191")
+        t = Transport(flaresolverr_url="http://localhost:8191")
         t = Transport(mode="wayback")          # force the Internet Archive
     """
 

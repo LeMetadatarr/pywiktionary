@@ -1,8 +1,8 @@
-"""metadatarr integration helpers for Wiktionary entries.
+"""External ID helpers for Wiktionary entries.
 
 These convert a :class:`~pywiktionary.models.LanguageEntry` into a flat
-``extra`` dict compatible with the ``ExternalIds.extra`` field used across the
-metadatarr pipeline. Keys are namespaced with the ``wiktionary_`` prefix.
+``extra`` dict of ``wiktionary_``-namespaced keys, suitable for cross-referencing
+entries from other systems.
 
 A Wiktionary record has no opaque numeric ID — a lexical entry is identified by
 its **page title plus language**. The canonical anchor is therefore
@@ -42,7 +42,7 @@ def id_from_url(url: str) -> Optional[str]:
 
 
 def entry_to_extra(entry: LanguageEntry) -> dict:
-    """Convert a :class:`LanguageEntry` to a metadatarr ``extra`` dict.
+    """Convert a :class:`LanguageEntry` to a flat ``wiktionary_``-keyed dict.
 
     Keys written:
 

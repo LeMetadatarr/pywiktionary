@@ -30,7 +30,7 @@ client = wikt.Wiktionary(transport="requests")
 client = wikt.Wiktionary(wayback=True)
 
 # route through a FlareSolverr instance
-client = wikt.Wiktionary(flaresolverr_url="http://192.168.1.116:8191")
+client = wikt.Wiktionary(flaresolverr_url="http://localhost:8191")
 
 # share one Transport across calls
 t = wikt.Transport(mode="curl_cffi")
