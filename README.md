@@ -70,7 +70,7 @@ Two Hugging-Face-shaped JSONL configs: `pronunciations`
 - [docs/quickstart.md](docs/quickstart.md) — the essentials
 - [docs/api.md](docs/api.md) — every function and model field
 - [docs/pronunciation.md](docs/pronunciation.md) — how IPA and audio are parsed
-- [docs/transport.md](docs/transport.md) — transport modes / anti-bot / Wayback
+- [docs/transport.md](docs/transport.md) — transport modes / Wayback / FlareSolverr
 - [docs/dataset.md](docs/dataset.md) — the dataset configs this client produces
 - [docs/external_ids.md](docs/external_ids.md) — external ID helpers (`wiktionary_`-namespaced keys)
 

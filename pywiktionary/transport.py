@@ -1,10 +1,10 @@
 """HTTP transport for the English Wiktionary MediaWiki API.
 
 ``pywiktionary`` talks to a single surface: the **MediaWiki API** at
-``https://en.wiktionary.org/w/api.php`` — a clean JSON endpoint. Every request
-travels through the org transport :class:`unblock_requests.CloudflareSession`,
-a drop-in ``requests.Session`` subclass that handles anti-bot challenges
-(curl_cffi TLS impersonation, a FlareSolverr proxy, or a Wayback fallback).
+``https://en.wiktionary.org/w/api.php`` — a documented JSON endpoint. Every
+request travels through the org transport :class:`unblock_requests.CloudflareSession`,
+a drop-in ``requests.Session`` subclass that provides curl_cffi TLS
+impersonation, an optional FlareSolverr proxy, and an Internet Archive fallback.
 
 Transport is configurable two ways — **constructor kwargs** on
 :class:`Transport` (or the high-level :class:`pywiktionary.Wiktionary` client),
@@ -58,7 +58,7 @@ class Transport:
     Example::
 
         from pywiktionary import Transport
-        t = Transport(flaresolverr_url="http://localhost:8191")
+        t = Transport(flaresolverr_url="http://flaresolverr:8191")
         t = Transport(mode="wayback")          # force the Internet Archive
     """
 

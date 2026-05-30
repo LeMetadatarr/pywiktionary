@@ -69,8 +69,7 @@ Seed `titles` from `search()` / `random_words()`, or from a frequency list.
 - **Grapheme-to-phoneme (G2P) / TTS front-ends** — `(word, lang) -> ipa[]`,
   the core supervision for predicting pronunciation from spelling.
 - **Multilingual phonemics** — IPA inventories and accent variants across many
-  languages from one source, useful for the workspace's Lusophone phonemics
-  research line.
+  languages from one source, suitable for cross-lingual phonemics research.
 - **Pronunciation-audio alignment** — pairing IPA with the linked audio files
   for self-supervised speech work.
 

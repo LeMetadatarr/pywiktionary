@@ -53,6 +53,6 @@ wikt.random_words(count=20)             # random titles, for corpus seeding
 
 - [api.md](api.md) — every function and model field
 - [pronunciation.md](pronunciation.md) — how IPA and audio are parsed
-- [transport.md](transport.md) — transport modes / anti-bot / Wayback
+- [transport.md](transport.md) — transport modes / Wayback / FlareSolverr
 - [dataset.md](dataset.md) — the HF dataset configs this client produces
 - [external_ids.md](external_ids.md) — external ID helpers (`wiktionary_`-namespaced keys)
