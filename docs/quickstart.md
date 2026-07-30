@@ -1,8 +1,9 @@
 # Quickstart
 
-`pywiktionary` reads the English Wiktionary (`en.wiktionary.org`) **directly
-from the MediaWiki API** and parses each page's wikitext into typed
-dataclasses — a multilingual IPA / pronunciation corpus for TTS and phonemics.
+`pywiktionary` reads the English Wiktionary (`en.wiktionary.org`) directly
+from the MediaWiki API and parses each page's wikitext into typed
+dataclasses, building a multilingual IPA/pronunciation corpus for TTS and
+phonemics.
 
 ## Install
 
@@ -26,10 +27,11 @@ for a in en.audio:
 print(en.etymology)
 ```
 
-`get_word` returns a [`LanguageEntry`](api.md) or `None` if the page is missing
-or has no section for that language. The `lang` argument is the full English
-language name exactly as Wiktionary spells its level-2 headings — `"English"`,
-`"Spanish"`, `"Portuguese"`, `"Ancient Greek"` — matched case-insensitively.
+`get_word` returns a [`LanguageEntry`](api.md) or `None` if the page is
+missing or has no section for that language. The `lang` argument is the full
+English language name exactly as Wiktionary spells its level-2 headings, for
+example `"English"`, `"Spanish"`, `"Portuguese"`, `"Ancient Greek"`, matched
+case-insensitively.
 
 ## Every language on a page
 
@@ -51,8 +53,11 @@ wikt.random_words(count=20)             # random titles, for corpus seeding
 
 ## Next
 
-- [api.md](api.md) — every function and model field
-- [pronunciation.md](pronunciation.md) — how IPA and audio are parsed
-- [transport.md](transport.md) — transport modes / Wayback / FlareSolverr
-- [dataset.md](dataset.md) — the HF dataset configs this client produces
-- [external_ids.md](external_ids.md) — external ID helpers (`wiktionary_`-namespaced keys)
+- [api.md](api.md): every function and model field
+- [pronunciation.md](pronunciation.md): how IPA and audio are parsed
+- [transport.md](transport.md): transport modes, Wayback, FlareSolverr
+- [dataset.md](dataset.md): the HF dataset configs this client produces
+- [external_ids.md](external_ids.md): external ID helpers (`wiktionary_`-namespaced keys)
+
+---
+[Home](../README.md) · [API reference →](api.md)

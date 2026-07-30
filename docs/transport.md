@@ -1,11 +1,11 @@
 # Transport
 
 Every request goes through the org transport
-`unblock_requests.CloudflareSession` — a drop-in `requests.Session` subclass —
+`unblock_requests.CloudflareSession`, a drop-in `requests.Session` subclass,
 wrapped by `pywiktionary.Transport`. The Wiktionary MediaWiki API is a
-documented JSON endpoint that requires no challenge-solving; the transport is
-used for its uniform interface, curl_cffi TLS impersonation, and the optional
-FlareSolverr proxy and Internet Archive fallback.
+documented JSON endpoint that requires no challenge-solving. The client uses
+the transport for its uniform interface, curl_cffi TLS impersonation, and the
+optional FlareSolverr proxy and Internet Archive fallback.
 
 ## Modes
 
@@ -50,6 +50,10 @@ Prefix `PYWIKTIONARY_`:
 
 ## Politeness
 
-The MediaWiki API is shared infrastructure. A descriptive `User-Agent` is set
-automatically. For bulk crawls use `dataset.build_corpus(..., delay=…)` (a
-delay between pages) rather than a tight loop, and prefer a single shared `Transport` so the session is reused.
+The MediaWiki API is shared infrastructure. The client sets a descriptive
+`User-Agent` automatically. For bulk crawls, use
+`dataset.build_corpus(..., delay=…)` (a delay between pages) instead of a
+tight loop, and prefer a single shared `Transport` so the session is reused.
+
+---
+[← Pronunciation parsing](pronunciation.md) · [Home](../README.md) · [Dataset export →](dataset.md)

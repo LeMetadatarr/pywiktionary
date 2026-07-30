@@ -12,8 +12,8 @@ All accept an optional `transport=` keyword (a
 | `search(query, limit=10)` | `List[str]` | MediaWiki title-index search |
 | `random_words(count=10)` | `List[str]` | random main-namespace titles |
 
-`None` is returned when a page does not exist (or, for `get_word`, when the page
-has no section for the requested language).
+`None` is returned when a page does not exist, or, for `get_word`, when the
+page has no section for the requested language.
 
 ## `Wiktionary` client
 
@@ -41,7 +41,7 @@ A page: a `title` and all of its per-language entries.
 | `url` | `str` | canonical page URL |
 | `languages` | `List[str]` | language names, in page order |
 | `entry(language)` | `LanguageEntry` / `None` | case-insensitive lookup |
-| `to_dict()` | `dict` | JSON-serialisable |
+| `to_dict()` | `dict` | JSON-serializable |
 
 ### `LanguageEntry`
 
@@ -79,7 +79,7 @@ All data for one title in one language.
 
 | Field | Type | Meaning |
 |---|---|---|
-| `pos` | `str` | normalised part of speech (`"Noun"`, …) |
+| `pos` | `str` | normalized part of speech (`"Noun"`, …) |
 | `definitions` | `List[str]` | cleaned gloss strings |
 | `headword` | `str` / `None` | best-effort headword line |
 
@@ -87,3 +87,6 @@ All data for one title in one language.
 
 See [external_ids.md](external_ids.md): `entry_id(title, language)`,
 `id_from_url(url)`, `entry_to_extra(entry)`.
+
+---
+[← Quickstart](quickstart.md) · [Home](../README.md) · [Pronunciation →](pronunciation.md)
