@@ -1,20 +1,20 @@
 # pywiktionary
 
-Typed Python client for the **English Wiktionary MediaWiki API**
-(`en.wiktionary.org`). It reads pages **directly from the API** (`/w/api.php`)
-and parses the wikitext into dataclasses — a multilingual **IPA / pronunciation
-corpus for TTS and phonemics**.
+`pywiktionary` is a typed Python client for the English Wiktionary MediaWiki
+API (`en.wiktionary.org`). It reads pages directly from the API
+(`/w/api.php`) and parses the wikitext into dataclasses, building a
+multilingual IPA/pronunciation corpus for TTS and phonemics.
 
-One spelling can be many languages at once. Per language section the client
-captures:
+One spelling can hold entries for many languages. For each language section,
+the client captures:
 
-- **IPA** transcriptions with dialect/accent labels — both from literal
-  `{{IPA|lang|/…/}}` templates and from per-language macros such as
-  `{{es-pr}}`, `{{ru-IPA}}`, `{{fr-IPA}}`, `{{it-pr}}`, `{{pt-IPA}}` and
-  many others (rendered on-demand via `action=expandtemplates`);
-- **audio** recordings (from `{{audio|lang|file}}`);
-- **parts of speech** and their **definitions**;
-- the **etymology** prose.
+- **IPA** transcriptions with dialect/accent labels. These come both from
+  literal `{{IPA|lang|/…/}}` templates and from per-language macros such as
+  `{{es-pr}}`, `{{ru-IPA}}`, `{{fr-IPA}}`, `{{it-pr}}`, and `{{pt-IPA}}`
+  (rendered on demand via `action=expandtemplates`).
+- **Audio** recordings, from `{{audio|lang|file}}`.
+- **Parts of speech** and their **definitions**.
+- The **etymology** prose.
 
 ## Install
 
@@ -59,8 +59,8 @@ wikt.search("pronunciation", limit=5)
 | `search("ipa", limit=10)` | `List[str]` | MediaWiki title search |
 | `random_words(count=10)` | `List[str]` | random titles (corpus seeding) |
 
-A `LanguageEntry` carries `pronunciations: List[Pronunciation]`,
-`audio: List[Audio]`, `senses: List[Sense]` (POS + definitions) and
+A `LanguageEntry` holds `pronunciations: List[Pronunciation]`,
+`audio: List[Audio]`, `senses: List[Sense]` (POS and definitions), and
 `etymology`, with `ipa` / `pos` / `definitions` convenience accessors.
 
 ## Pronunciation corpus
@@ -70,18 +70,24 @@ from pywiktionary import dataset
 dataset.build_corpus("corpus", ["water", "fire", "agua"], delay=1.0)
 ```
 
-Two Hugging-Face-shaped JSONL configs: `pronunciations`
+This writes two Hugging-Face-shaped JSONL configs: `pronunciations`
 (`word, lang, ipa[], audio[]`) and `entries` (the fuller lexical record). See
 [docs/dataset.md](docs/dataset.md).
 
+## Related projects
+
+- [TigreGotico/pyportaldalingua](https://github.com/TigreGotico/pyportaldalingua): a complementary IPA source, limited to Portuguese.
+- [TigreGotico/pywod](https://github.com/TigreGotico/pywod): the Wiktionary provider for word-of-the-day. It can reuse this client's wikitext cleaner.
+- [TigreGotico/unblock_requests](https://github.com/TigreGotico/unblock_requests): the transport this client uses to reach the MediaWiki API.
+
 ## Documentation
 
-- [docs/quickstart.md](docs/quickstart.md) — the essentials
-- [docs/api.md](docs/api.md) — every function and model field
-- [docs/pronunciation.md](docs/pronunciation.md) — how IPA and audio are parsed
-- [docs/transport.md](docs/transport.md) — transport modes / Wayback / FlareSolverr
-- [docs/dataset.md](docs/dataset.md) — the dataset configs this client produces
-- [docs/external_ids.md](docs/external_ids.md) — external ID helpers (`wiktionary_`-namespaced keys)
+- [docs/quickstart.md](docs/quickstart.md): the essentials
+- [docs/api.md](docs/api.md): every function and model field
+- [docs/pronunciation.md](docs/pronunciation.md): how IPA and audio are parsed
+- [docs/transport.md](docs/transport.md): transport modes, Wayback, FlareSolverr
+- [docs/dataset.md](docs/dataset.md): the dataset configs this client produces
+- [docs/external_ids.md](docs/external_ids.md): external ID helpers (`wiktionary_`-namespaced keys)
 
-Runnable, numbered scripts live in [examples/](examples/). Source, licensing
+Runnable, numbered scripts live in [examples/](examples/). Source, licensing,
 and limits are in [PROVENANCE.md](PROVENANCE.md).

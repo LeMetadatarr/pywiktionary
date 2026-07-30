@@ -1,7 +1,8 @@
 # Dataset export
 
 `pywiktionary.dataset` turns crawled `Word` objects into Hugging-Face-shaped
-JSON Lines — a multilingual pronunciation corpus for TTS and phonemics.
+JSON Lines, building a multilingual pronunciation corpus for TTS and
+phonemics.
 
 ## Configs
 
@@ -10,7 +11,7 @@ Two configs derive from the same `Word` objects:
 ### `pronunciations`
 
 One row per language entry that has at least one IPA transcription or audio
-file — the training signal for grapheme-to-phoneme and TTS work.
+file. This is the training signal for grapheme-to-phoneme and TTS work.
 
 ```json
 {"word": "water", "lang": "English",
@@ -20,7 +21,7 @@ file — the training signal for grapheme-to-phoneme and TTS work.
 
 ### `entries`
 
-One row per language entry — the fuller lexical record.
+One row per language entry. This is the fuller lexical record.
 
 ```json
 {"word": "water", "lang": "English",
@@ -52,7 +53,7 @@ streams without holding the corpus in memory.
 ## Crawling
 
 `build_corpus` fetches a set of titles and writes both configs in one polite
-pass (one shared transport, a delay between pages, missing pages skipped):
+pass: one shared transport, a delay between pages, missing pages skipped.
 
 ```python
 from pywiktionary import dataset
@@ -66,11 +67,14 @@ Seed `titles` from `search()` / `random_words()`, or from a frequency list.
 
 ## ML tasks this serves
 
-- **Grapheme-to-phoneme (G2P) / TTS front-ends** — `(word, lang) -> ipa[]`,
+- **Grapheme-to-phoneme (G2P) / TTS front-ends**: `(word, lang) -> ipa[]`,
   the core supervision for predicting pronunciation from spelling.
-- **Multilingual phonemics** — IPA inventories and accent variants across many
+- **Multilingual phonemics**: IPA inventories and accent variants across many
   languages from one source, suitable for cross-lingual phonemics research.
-- **Pronunciation-audio alignment** — pairing IPA with the linked audio files
+- **Pronunciation-audio alignment**: pairing IPA with the linked audio files
   for self-supervised speech work.
 
-See [PROVENANCE.md](../PROVENANCE.md) for source, licensing and limits.
+See [PROVENANCE.md](../PROVENANCE.md) for source, licensing, and limits.
+
+---
+[← Transport](transport.md) · [Home](../README.md) · [External IDs →](external_ids.md)

@@ -6,8 +6,8 @@ other systems.
 
 ## The canonical anchor
 
-A Wiktionary lexical entry has no opaque numeric ID — it is identified by its
-**page title plus language**. The canonical anchor is therefore:
+A Wiktionary lexical entry has no opaque numeric ID. It is identified by its
+page title plus language. The canonical anchor is therefore:
 
 ```
 wiktionary_id = "<title>#<language>"      # e.g. "water#English"
@@ -44,11 +44,14 @@ flat and string-valued.
 
 ## From a URL
 
-`id_from_url` recovers the anchor from any Wiktionary page URL, with or without
-a language fragment:
+`id_from_url` recovers the anchor from any Wiktionary page URL, with or
+without a language fragment:
 
 ```python
 from pywiktionary import id_from_url
 id_from_url("https://en.wiktionary.org/wiki/water#Spanish")  # 'water#Spanish'
 id_from_url("https://en.wiktionary.org/wiki/casa")           # 'casa'
 ```
+
+---
+[← Dataset export](dataset.md) · [Home](../README.md)
