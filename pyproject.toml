@@ -27,8 +27,8 @@ stealth = ["curl-cffi"]
 test = ["pytest"]
 
 [project.urls]
-Homepage = "https://github.com/TigreGotico/pywiktionary"
-Repository = "https://github.com/TigreGotico/pywiktionary"
+Homepage = "https://github.com/LeMetadatarr/pywiktionary"
+Repository = "https://github.com/LeMetadatarr/pywiktionary"
 
 [tool.pytest.ini_options]
 markers = ["live: hits the live Wiktionary API (network required)"]
