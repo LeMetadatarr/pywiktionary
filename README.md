@@ -76,9 +76,9 @@ This writes two Hugging-Face-shaped JSONL configs: `pronunciations`
 
 ## Related projects
 
-- [TigreGotico/pyportaldalingua](https://github.com/TigreGotico/pyportaldalingua): a complementary IPA source, limited to Portuguese.
-- [TigreGotico/pywod](https://github.com/TigreGotico/pywod): the Wiktionary provider for word-of-the-day. It can reuse this client's wikitext cleaner.
-- [TigreGotico/unblock_requests](https://github.com/TigreGotico/unblock_requests): the transport this client uses to reach the MediaWiki API.
+- [LeMetadatarr/pyportaldalingua](https://github.com/LeMetadatarr/pyportaldalingua): a complementary IPA source, limited to Portuguese.
+- [LeMetadatarr/pywod](https://github.com/LeMetadatarr/pywod): the Wiktionary provider for word-of-the-day. It can reuse this client's wikitext cleaner.
+- [LeMetadatarr/unblock_requests](https://github.com/LeMetadatarr/unblock_requests): the transport this client uses to reach the MediaWiki API.
 
 ## Documentation
 
