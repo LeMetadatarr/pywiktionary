@@ -58,7 +58,7 @@ def _replace_labels(arg_blob: str) -> str:
     The body carries the template name (``lb``) and the language code as its
     first two positional args; both are dropped.
     """
-    args = [a.strip() for a in arg_blob.split("|")]
+    args = [a.strip() for a in split_template_args(arg_blob)]
     labels = [a for a in args[2:] if a and "=" not in a
               and a.lower() not in _LABEL_JOINERS]
     return f"({', '.join(labels)})" if labels else ""
@@ -72,29 +72,30 @@ def _strip_templates(text: str) -> str:
 
         def _sub(m: "re.Match[str]") -> str:
             blob = m.group(1)
-            name = blob.split("|", 1)[0].strip().lower()
+            parts = split_template_args(blob)
+            name = parts[0].strip().lower()
             if name in _LABEL_TEMPLATES:
                 return _replace_labels(blob)
             if name in ("gloss", "gl", "sense"):
-                args = blob.split("|")[1:]
+                args = parts[1:]
                 return f"({args[0].strip()})" if args else ""
             if name in ("l", "link", "m", "mention"):
                 # {{l|lang|target|display}} -> display or target
-                args = [a for a in blob.split("|")[1:] if "=" not in a]
+                args = [a for a in parts[1:] if "=" not in a]
                 if len(args) >= 3:
                     return args[2].strip()
                 if len(args) == 2:
                     return args[1].strip()
             if name in _ETYM_TEMPLATES:
                 # {{inh|tgtlang|srclang|term|alt|gloss}} -> alt or term
-                args = [a for a in blob.split("|")[1:] if "=" not in a]
+                args = [a for a in parts[1:] if "=" not in a]
                 if len(args) >= 4 and args[3].strip():
                     return args[3].strip()
                 if len(args) >= 3:
                     return args[2].strip()
                 return ""
             if name in ("vern", "taxlink", "w"):
-                args = [a for a in blob.split("|")[1:] if "=" not in a]
+                args = [a for a in parts[1:] if "=" not in a]
                 return args[0].strip() if args else ""
             return ""  # drop everything else (chemf, sid, qualifier, ...)
 

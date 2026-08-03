@@ -34,8 +34,8 @@ API_ENDPOINT = "https://en.wiktionary.org/w/api.php"
 ENV_PREFIX = "PYWIKTIONARY"
 
 _USER_AGENT = (
-    "pywiktionary/0.0.1 (TigreGotico metadata client; "
-    "https://github.com/TigreGotico/pywiktionary)"
+    "pywiktionary/0.0.1 (LeMetadatarr metadata client; "
+    "https://github.com/LeMetadatarr/pywiktionary)"
 )
 
 _VALID_MODES = {"requests", "curl_cffi", "wayback", "flaresolverr"}

@@ -40,3 +40,25 @@ def test_normalize_collapses_whitespace():
 def test_split_template_args_respects_nesting():
     args = split_template_args("IPA|en|/a/|{{x|p|q}}|a=US")
     assert args == ["IPA", "en", "/a/", "{{x|p|q}}", "a=US"]
+
+
+def test_mention_template_with_piped_wikilink_in_named_arg():
+    # Regression: a nested [[target|display]] wikilink inside a named
+    # argument (t=...) must not be split on its internal pipe — that used
+    # to corrupt the positional-arg count and return the wrong text.
+    out = clean_wikitext("{{m|en|word|t=a [[cat|type]] of animal}}")
+    assert out == "word"
+
+
+def test_etymology_template_alt_with_piped_wikilink():
+    # Regression: the alt-form arg of {{inh|...}} can itself be a
+    # [[target|display]] wikilink; the pipe inside it must not be treated
+    # as a template-argument separator.
+    out = clean_wikitext("{{inh|en|enm|water|[[wæter|alt form]]}}")
+    assert out == "alt form"
+
+
+def test_label_template_with_piped_wikilink_label():
+    # Regression: same nesting hazard inside a {{lb}} label list.
+    out = clean_wikitext("{{lb|en|[[Wikipedia:foo|obsolete]]}} Old sense.")
+    assert out == "(obsolete) Old sense."
