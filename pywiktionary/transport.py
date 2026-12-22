@@ -29,12 +29,14 @@ from typing import Any, Dict, Optional
 
 from unblock_requests import CloudflareSession
 
+from pywiktionary.version import __version__
+
 WIKI = "en.wiktionary.org"
 API_ENDPOINT = "https://en.wiktionary.org/w/api.php"
 ENV_PREFIX = "PYWIKTIONARY"
 
 _USER_AGENT = (
-    "pywiktionary/0.0.1 (LeMetadatarr metadata client; "
+    f"pywiktionary/{__version__} (LeMetadatarr metadata client; "
     "https://github.com/LeMetadatarr/pywiktionary)"
 )
 
