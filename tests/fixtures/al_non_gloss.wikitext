@@ -1,0 +1,6 @@
+<!-- Definition lines of https://en.wiktionary.org/wiki/-al?oldid=96336747 (CC BY-SA 4.0) -->
+# {{sid|en|adjectival}} Of or pertaining to. {{ng|Adjectival suffix appended to various words, often nouns, to produce an adjective form. Often added to words of Latin origin, but used with other words also.}}
+# {{non-gloss|A suffix used to form the plurals of inanimate words.}}
+# {{n-g|in adjectives, indicating relation}}
+# {{non-gloss definition|indicates relation}}
+# {{lb|pt|rarely productive}} {{non-gloss|forms synonyms of adjectives containing the suffix {{m|pt|-ico}}}}

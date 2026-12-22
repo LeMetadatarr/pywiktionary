@@ -77,7 +77,7 @@ This writes two Hugging-Face-shaped JSONL configs: `pronunciations`
 ## Related projects
 
 - [LeMetadatarr/pyportaldalingua](https://github.com/LeMetadatarr/pyportaldalingua): a complementary IPA source, limited to Portuguese.
-- [LeMetadatarr/pywod](https://github.com/LeMetadatarr/pywod): the Wiktionary provider for word-of-the-day. It can reuse this client's wikitext cleaner.
+- [LeMetadatarr/pywod](https://github.com/LeMetadatarr/pywod): the Wiktionary provider for word-of-the-day. It reads the same wikitext with its own cleaner.
 - [LeMetadatarr/unblock_requests](https://github.com/LeMetadatarr/unblock_requests): the transport this client uses to reach the MediaWiki API.
 
 ## Documentation
