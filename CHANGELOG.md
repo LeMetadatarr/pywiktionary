@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.7a1](https://github.com/LeMetadatarr/pywiktionary/tree/0.0.7a1) (2026-12-22)
+
+[Full Changelog](https://github.com/LeMetadatarr/pywiktionary/compare/0.0.6a1...0.0.7a1)
+
+**Merged pull requests:**
+
+- fix: install pywiktionary from a clone, not from PyPI [\#18](https://github.com/LeMetadatarr/pywiktionary/pull/18) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.6a1](https://github.com/LeMetadatarr/pywiktionary/tree/0.0.6a1) (2026-12-22)
 
 [Full Changelog](https://github.com/LeMetadatarr/pywiktionary/compare/0.0.5a1...0.0.6a1)
