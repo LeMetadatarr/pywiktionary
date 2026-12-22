@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.2a1](https://github.com/LeMetadatarr/pywiktionary/tree/0.0.2a1) (2026-12-22)
+
+[Full Changelog](https://github.com/LeMetadatarr/pywiktionary/compare/0.0.1a2...0.0.2a1)
+
+**Merged pull requests:**
+
+- fix\(ci\): pass only the secrets each reusable workflow declares [\#7](https://github.com/LeMetadatarr/pywiktionary/pull/7) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.1a2](https://github.com/LeMetadatarr/pywiktionary/tree/0.0.1a2) (2026-08-14)
 
 [Full Changelog](https://github.com/LeMetadatarr/pywiktionary/compare/4d24f8e3b28ff24a4043cafb94f6259021b78b2f...0.0.1a2)
