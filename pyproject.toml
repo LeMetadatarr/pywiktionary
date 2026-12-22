@@ -9,7 +9,7 @@ description = "Typed Python client for the Wiktionary MediaWiki API — a multil
 readme = "README.md"
 license = { text = "Apache-2.0" }
 authors = [{ name = "JarbasAi", email = "jarbasai@mailfence.com" }]
-requires-python = ">=3.9"
+requires-python = ">=3.11"
 dependencies = ["requests>=2.28", "beautifulsoup4>=4.11", "unblock_requests"]
 keywords = ["wiktionary", "ipa", "pronunciation", "phonemics", "tts", "nlp", "lexicon", "scraper", "metadata"]
 classifiers = [
