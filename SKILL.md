@@ -17,8 +17,14 @@ Especially useful for blind and vision-impaired users who rely on a voice interf
 
 ## Install
 
+Install from a clone. Do not install `pywiktionary` from PyPI: that is another project.
+
 ```bash
-pip install pywiktionary
+git clone https://github.com/LeMetadatarr/pywiktionary
+cd pywiktionary
+uv venv
+source .venv/bin/activate
+uv pip install --prerelease=allow .
 ```
 
 ## Core operations

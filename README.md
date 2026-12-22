@@ -18,10 +18,16 @@ the client captures:
 
 ## Install
 
+Install from a clone. Do not install `pywiktionary` from PyPI: that is another project.
+
 ```bash
-pip install pywiktionary
-pip install pywiktionary[stealth]   # adds curl-cffi TLS impersonation
-pip install pywiktionary[test]      # adds pytest
+git clone https://github.com/LeMetadatarr/pywiktionary
+cd pywiktionary
+uv venv
+source .venv/bin/activate
+uv pip install --prerelease=allow .
+uv pip install --prerelease=allow ".[stealth]"   # adds curl-cffi TLS impersonation
+uv pip install --prerelease=allow ".[test]"   # adds pytest
 ```
 
 ## 30-second tour
