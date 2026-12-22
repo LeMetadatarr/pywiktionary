@@ -20,6 +20,9 @@ from typing import List, Optional
 _LABEL_TEMPLATES = {"lb", "label", "lbl", "tlb", "term-label"}
 # joiner words MediaWiki's {{lb}} swallows between labels
 _LABEL_JOINERS = {"and", "or", "_", "also", "by", "with", "in", "of", "the"}
+# free text used as the definition; the names are {{non-gloss}} and its redirects
+# (https://en.wiktionary.org/wiki/Template:non-gloss)
+_NON_GLOSS_TEMPLATES = {"non-gloss", "non-gloss definition", "n-g", "ng", "ngd"}
 # etymology source templates: {{inh|tgtlang|srclang|term|alt|gloss}} — keep term
 _ETYM_TEMPLATES = {
     "inh", "inh+", "der", "der+", "bor", "bor+", "lbor", "slbor",
@@ -76,6 +79,9 @@ def _strip_templates(text: str) -> str:
             name = parts[0].strip().lower()
             if name in _LABEL_TEMPLATES:
                 return _replace_labels(blob)
+            if name in _NON_GLOSS_TEMPLATES:
+                args = [a.removeprefix("1=") for a in parts[1:]]
+                return args[0].strip() if args else ""
             if name in ("gloss", "gl", "sense"):
                 args = parts[1:]
                 return f"({args[0].strip()})" if args else ""
