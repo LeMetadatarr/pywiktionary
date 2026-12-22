@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.5a1](https://github.com/LeMetadatarr/pywiktionary/tree/0.0.5a1) (2026-12-22)
+
+[Full Changelog](https://github.com/LeMetadatarr/pywiktionary/compare/0.0.4a1...0.0.5a1)
+
+**Merged pull requests:**
+
+- fix: clean a huge parameter number and long blank input [\#15](https://github.com/LeMetadatarr/pywiktionary/pull/15) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.4a1](https://github.com/LeMetadatarr/pywiktionary/tree/0.0.4a1) (2026-12-22)
 
 [Full Changelog](https://github.com/LeMetadatarr/pywiktionary/compare/0.0.3a1...0.0.4a1)
