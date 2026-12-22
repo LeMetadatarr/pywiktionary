@@ -117,9 +117,15 @@ N = 100_000
     "<ref " * (N // 5),
     "<!--" * (N // 4),
     "[//a" * (N // 4),
+    "[//a" + " " * N,
 ], ids=lambda t: t[:8])
 def test_clean_wikitext_is_linear(wikitext):
-    start = time.perf_counter()
+    start = time.process_time()
     clean_wikitext(wikitext)
     # linear code needs well under a second here; quadratic code needs many
-    assert time.perf_counter() - start < 3
+    assert time.process_time() - start < 3
+
+
+def test_clean_wikitext_very_long_parameter_number():
+    # int() refuses more than 4300 digits
+    assert clean_wikitext("{{gloss|%s=x|edge}}" % ("1" * 5000)) == "(edge)"
