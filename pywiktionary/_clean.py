@@ -37,7 +37,7 @@ _REF = re.compile(r"<ref\b[^<>]*>|</ref\s*>", re.I)
 _ANGLE_LINK = re.compile(r"<<([^<>]*)>>")  # link inside a label argument
 _TOKEN = re.compile(r"(\{\{|\}\}|\[\[|\]\]|\||=)")
 # no part can run past a bracket, so each "[" is scanned once
-_EXTLINK = re.compile(r"\[(?:https?:)?//[^\s\[\]]+\s+([^\[\]]+)\]")
+_EXTLINK = re.compile(r"\[(?:https?:)?//[^\s\[\]]+\s([^\[\]]*)\]")
 _HTML_TAG = re.compile(r"<[^<>]+>")
 _BOLD_ITALIC = re.compile(r"'{2,5}")
 _WS = re.compile(r"[ \t]+")
@@ -135,7 +135,7 @@ def _render_template(values: list, names: list) -> str:
         if key is None:
             position += 1
             params[position] = value.strip()
-        elif key.isdecimal():
+        elif key.isdecimal() and len(key) < 10:  # int() has a limit
             params[int(key)] = value.strip()
     first = params.get(1, "")
     if name in _NON_GLOSS_TEMPLATES or name in _FIRST_ARG_TEMPLATES:
@@ -211,7 +211,7 @@ def clean_wikitext(text: str) -> str:
         return ""
     text = _ANGLE_LINK.sub(r"\1", _drop_comments_and_refs(text))
     text = _resolve_markup(text)
-    text = _EXTLINK.sub(r"\1", text)
+    text = _EXTLINK.sub(lambda m: m.group(1).lstrip(), text)
     text = _BOLD_ITALIC.sub("", text)
     text = _HTML_TAG.sub("", text)
     return normalize(text)
