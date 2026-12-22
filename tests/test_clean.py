@@ -1,4 +1,7 @@
+import time
 from pathlib import Path
+
+import pytest
 
 from pywiktionary._clean import (
     clean_wikitext,
@@ -79,3 +82,44 @@ def test_non_gloss_content_kept():
         "indicates relation",
         "(rarely productive) forms synonyms of adjectives containing the suffix -ico",
     ]
+
+
+@pytest.mark.parametrize("wikitext, plain", [
+    # <<x>> links inside labels: https://en.wiktionary.org/wiki/Template:label
+    ("{{lb|en|<<Ireland>> (especially <<Northern Ireland>>)}} To go.",
+     "(Ireland (especially Northern Ireland)) To go."),
+    ('<ref name="x"/> text <ref>source</ref>', "text"),
+    # numbered parameters are positional: https://www.mediawiki.org/wiki/Help:Templates
+    ("{{gloss|1=river edge}}", "(river edge)"),
+    ("{{m|1=en|2=wet}}", "wet"),
+    ("{{lb|en|2=dated}} Old.", "(dated) Old."),
+    ("[[a|{{m|en|wet}}]] {{unclosed| [[open", "wet {{unclosed| open"),
+    ("{{m|fro|egua||water}}", "egua"),  # empty display: the term shows
+    ("[https://example.org the site] and [[w:Sea#Name]]", "the site and Sea"),
+])
+def test_clean_wikitext_markup(wikitext, plain):
+    assert clean_wikitext(wikitext) == plain
+
+
+N = 100_000
+
+
+@pytest.mark.parametrize("wikitext", [
+    "[[" * (N // 2),
+    "{{" * (N // 2),
+    "{{a|" * (N // 4) + "}}" * (N // 4),
+    "{{ng|a " * (N // 7) + "}}" * (N // 7),
+    "[[a|" * (N // 4) + "]]" * (N // 4),
+    "{{" + "[[a " * (N // 4) + "}}",
+    "{{lb|" + "a|" * (N // 2) + "}}",
+    "<" * N,
+    "<ref>" * (N // 5),
+    "<ref " * (N // 5),
+    "<!--" * (N // 4),
+    "[//a" * (N // 4),
+], ids=lambda t: t[:8])
+def test_clean_wikitext_is_linear(wikitext):
+    start = time.perf_counter()
+    clean_wikitext(wikitext)
+    # linear code needs well under a second here; quadratic code needs many
+    assert time.perf_counter() - start < 3
