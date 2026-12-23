@@ -15,10 +15,10 @@ All take `transport=`, a [`Transport`](transport.md).
 | :--- | :--- |
 | `get_word(word, lang="English")` | `LanguageEntry` or `None` |
 | `get_page(title)` | `Word` or `None` |
-| `search(query, limit=10)` | list of titles |
-| `random_words(count=10)` | list of random titles, 500 at most |
+| `search(query, *, limit=10)` | list of titles |
+| `random_words(*, count=10)` | list of random titles, 500 at most |
 
-`Wiktionary(transport=None, flaresolverr_url=None, flaresolverr_timeout_ms=None, wayback=False, wayback_fallback=None)` has the same four methods with one transport. `transport` is a mode name or a `Transport`. With a `Transport`, the other arguments have no effect.
+`Wiktionary(transport=None, *, flaresolverr_url=None, flaresolverr_timeout_ms=None, wayback=False, wayback_fallback=None)` has the same four methods with one transport. `transport` is a mode name or a `Transport`. With a `Transport`, the other arguments have no effect.
 
 ## `Word`
 

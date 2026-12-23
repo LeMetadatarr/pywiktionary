@@ -32,7 +32,7 @@ wikt.Transport(mode="curl_cffi", wayback_fallback=True)
 | `PYWIKTIONARY_FLARESOLVERR_TIMEOUT` | Milliseconds, 60,000 by default |
 | `PYWIKTIONARY_WAYBACK_FALLBACK` | Use the archive when the live request fails |
 
-An argument wins over a variable.
+An argument wins over a variable. Another mode name in `mode=` raises `ValueError`.
 
 ---
 [← Prev](pronunciation.md) · [Home](index.md) · [Next →](dataset.md)
