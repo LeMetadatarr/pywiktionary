@@ -21,6 +21,7 @@ See ``docs/dataset.md`` for the dataset / ML rationale.
 """
 from __future__ import annotations
 
+import filecmp
 import json
 import logging
 import os
@@ -129,9 +130,10 @@ def build_corpus(out_dir: str, titles: Iterable[str], *,
     run goes on. Returns the :func:`export_all` summary.
 
     The new files replace the earlier ones only when there are rows. Each
-    earlier file stays as ``<name>.old``; when a title failed and there is a
-    ``.old``, as the next free ``<name>.kept-N``. A run with no rows leaves an
-    existing corpus as it is. Raises :class:`RuntimeError`, and changes no file,
+    earlier file stays as ``<name>.old``, or as the next free ``<name>.kept-N``
+    when a ``.old`` holds other rows. A file that is a symlink stays one: its
+    target gets the new rows. A run with no rows leaves an existing corpus as
+    it is. Raises :class:`RuntimeError`, and changes no file,
     when every title failed, and :class:`PermissionError` before the first
     request when *out_dir* cannot be written.
 
@@ -163,11 +165,26 @@ def build_corpus(out_dir: str, titles: Iterable[str], *,
 
 def _check_writable(out: Path) -> None:
     """Raise when no file can be written at *out*; leave nothing there."""
-    folder = out
-    while not folder.exists():
-        folder = folder.parent
-    with tempfile.TemporaryDirectory(dir=folder, prefix=".build-"):
-        pass
+    links = [Path(os.path.realpath(out / name)).parent for name in _FILES if (out / name).is_symlink()]
+    for folder in (out, *links):
+        while not folder.exists():
+            folder = folder.parent
+        with tempfile.TemporaryDirectory(dir=folder, prefix=".build-"):
+            pass
+
+
+def _move_over(new: Path, path: Path) -> None:
+    """Put *new* at *path* in one step; a symlink stays and its target changes."""
+    if not path.is_symlink():
+        os.replace(new, path)
+        return
+    target = Path(os.path.realpath(path))
+    # the target can be on another file system, so the last step starts beside it
+    with tempfile.TemporaryDirectory(dir=target.parent, prefix=".build-") as near:
+        staged = shutil.move(new, Path(near) / target.name)
+        if target.exists():
+            shutil.copymode(target, staged)
+        os.replace(staged, target)
 
 
 def _replace_corpus(words: List[Word], out: Path, failed: int) -> Dict[str, int]:
@@ -180,8 +197,10 @@ def _replace_corpus(words: List[Word], out: Path, failed: int) -> Dict[str, int]
             return counts
         present = [name for name in _FILES if (out / name).exists()]
         suffix, number = ".old", 0
-        # after a partly failed run, an earlier backup can be the only full one
-        while failed and any((out / f"{name}{suffix}").exists() for name in _FILES):
+        # an earlier backup can be the only copy of its rows: never write over other rows
+        while any((out / f"{name}{suffix}").exists()
+                  and not filecmp.cmp(out / name, out / f"{name}{suffix}", shallow=False)
+                  for name in present):
             number += 1
             suffix = f".kept-{number}"
         # each copy is complete before a backup is replaced, so a full disk loses none
@@ -190,8 +209,8 @@ def _replace_corpus(words: List[Word], out: Path, failed: int) -> Dict[str, int]
         for name in present:
             os.replace(Path(beside) / f"{name}{suffix}", out / f"{name}{suffix}")
         for name in _FILES:
-            os.replace(Path(beside) / name, out / name)
-    if failed and present:
+            _move_over(Path(beside) / name, out / name)
+    if present and (failed or number):
         log.warning("build_corpus: %d titles failed; the earlier files are kept as %s",
                     failed, ", ".join(f"{name}{suffix}" for name in present))
     return counts

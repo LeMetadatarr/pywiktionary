@@ -30,7 +30,9 @@ dataset.build_corpus("corpus2", ["water", "fire"], delay=1.0)
 
 - All three calls overwrite their files. They do not add to them.
 - `build_corpus` names a title that raises an error in a warning, and goes on. When every title fails, it raises `RuntimeError` and changes no file.
-- `build_corpus` replaces the files of a folder only when there are rows. Each earlier file stays as `<name>.old`. When a title failed and there is a `.old`, the earlier files go to the next free `<name>.kept-N`, and the warning names them.
+- `build_corpus` replaces the files of a folder only when there are rows. Each earlier file stays as `<name>.old`. When a `.old` holds other rows, the earlier files go to the next free `<name>.kept-N`, and the warning names them. Remove the backups that you do not want.
+- A file of the folder that is a symlink stays a symlink, and its target gets the new rows.
+- A run that is killed can leave a `.build-*` folder: in the output folder, in a folder above it, or beside the target of a symlink. Delete it when no run uses that place.
 - `build_corpus` raises `PermissionError` before the first request when the folder cannot be written.
 - The text has the licence of Wiktionary, see [PROVENANCE.md](../PROVENANCE.md). Only the `entries` rows have the page address.
 

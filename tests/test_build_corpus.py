@@ -158,3 +158,56 @@ def test_a_folder_that_cannot_be_written_fails_before_the_crawl(tmp_path, water_
             build(tmp_path / folder, ["water"], Forbidden())
     finally:
         locked.chmod(0o700)
+
+
+@pytest.mark.parametrize("stop", range(6))
+def test_a_rerun_after_a_stop_loses_nothing(tmp_path, water_wikitext, monkeypatch, stop):
+    out = tmp_path / "corpus"
+    before = with_old(out, water_wikitext)
+    real, calls = os.replace, []
+
+    def stopping(source, target):
+        if len(calls) == stop:
+            raise KeyboardInterrupt
+        calls.append(target)
+        real(source, target)
+
+    monkeypatch.setattr(os, "replace", stopping)
+    with pytest.raises(KeyboardInterrupt):
+        build(out, ["agua"], Site(water_wikitext))
+    monkeypatch.setattr(os, "replace", real)
+    build(out, ["agua"], Site(water_wikitext))
+    after = [p.read_bytes() for p in out.iterdir() if p.is_file()]
+    assert all(content in after for content in before.values())
+
+
+def test_an_output_that_is_a_symlink_is_written_through_it(tmp_path, water_wikitext):
+    out, store = tmp_path / "corpus", tmp_path / "store"
+    out.mkdir(), store.mkdir()
+    for name in NAMES:
+        (store / name).write_text("", encoding="utf-8")
+        (store / name).chmod(0o640)
+        (out / name).symlink_to(store / name)
+    build(out, ["water"], Site(water_wikitext))
+    for name in NAMES:
+        assert (out / name).is_symlink() and (store / name).read_text("utf-8")
+        assert (store / name).stat().st_mode & 0o777 == 0o640
+    assert sorted(p.name for p in store.iterdir()) == sorted(NAMES)
+
+
+def test_a_symlink_into_a_folder_that_cannot_be_written_fails_before_the_crawl(tmp_path, water_wikitext):
+    out, store = tmp_path / "corpus", tmp_path / "store"
+    out.mkdir(), store.mkdir()
+    (store / "entries.jsonl").write_text("", encoding="utf-8")
+    (out / "entries.jsonl").symlink_to(store / "entries.jsonl")
+    store.chmod(0o500)
+
+    class Forbidden:
+        def get_json(self, **params):
+            raise AssertionError("a page was requested")
+
+    try:
+        with pytest.raises(PermissionError):
+            build(out, ["water"], Forbidden())
+    finally:
+        store.chmod(0o700)
