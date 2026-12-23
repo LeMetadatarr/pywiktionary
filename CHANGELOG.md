@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.10a1](https://github.com/LeMetadatarr/pywiktionary/tree/0.0.10a1) (2026-12-23)
+
+[Full Changelog](https://github.com/LeMetadatarr/pywiktionary/compare/0.0.9a1...0.0.10a1)
+
+**Merged pull requests:**
+
+- fix: build\_corpus keeps the earlier corpus when a run fails [\#24](https://github.com/LeMetadatarr/pywiktionary/pull/24) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.9a1](https://github.com/LeMetadatarr/pywiktionary/tree/0.0.9a1) (2026-12-23)
 
 [Full Changelog](https://github.com/LeMetadatarr/pywiktionary/compare/0.0.8a1...0.0.9a1)
