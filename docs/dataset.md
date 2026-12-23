@@ -1,80 +1,36 @@
-# Dataset export
+# Dataset
+<!-- agent-hint
+covers: row configs, export, build_corpus
+source: pywiktionary/dataset.py
+generated: no
+verify: python ../.github/scripts/check_examples.py
+see: api.md
+-->
 
-`pywiktionary.dataset` turns crawled `Word` objects into Hugging-Face-shaped
-JSON Lines, building a multilingual pronunciation corpus for TTS and
-phonemics.
+`pywiktionary.dataset` writes `Word` objects as JSON Lines.
 
-## Configs
+| Config | Rows | Fields |
+| :--- | :--- | :--- |
+| `pronunciations` | languages with IPA or audio | `word`, `lang`, `ipa`, `audio` |
+| `entries` | all languages | `word`, `lang`, `url`, `ipa`, `audio`, `pos`, `definitions`, `etymology` |
 
-Two configs derive from the same `Word` objects:
-
-### `pronunciations`
-
-One row per language entry that has at least one IPA transcription or audio
-file. This is the training signal for grapheme-to-phoneme and TTS work.
-
-```json
-{"word": "water", "lang": "English",
- "ipa": ["/ˈwɔ.tɚ/", "[ˈwɔ.ɾɚ]", "/ˈwɑ.tɚ/"],
- "audio": ["https://en.wiktionary.org/wiki/Special:FilePath/En-us-water.ogg"]}
-```
-
-### `entries`
-
-One row per language entry. This is the fuller lexical record.
-
-```json
-{"word": "water", "lang": "English",
- "url": "https://en.wiktionary.org/wiki/water#English",
- "ipa": ["/ˈwɔ.tɚ/", ...], "audio": [...],
- "pos": ["Noun", "Verb"],
- "definitions": ["(uncountable) An inorganic compound ...", ...],
- "etymology": "From water, from wæter, ..."}
-```
-
-## Writing
-
-```python
+```py
 from pywiktionary import dataset, get_page
 
-words = [get_page("water"), get_page("fire")]
-
-# one config to a single file
+words = [w for w in (get_page("water"), get_page("fire")) if w]
 dataset.export_jsonl(words, "pron.jsonl", "pronunciations")
+dataset.export_all(words, "corpus")
 
-# both configs + a manifest.json under a directory
-dataset.export_all(words, "corpus/")
+dataset.build_corpus("corpus2", ["water", "fire"], delay=1.0)
 ```
 
-`export_*` returns row counts. JSON Lines loads directly with
-`datasets.load_dataset("json", data_files="corpus/pronunciations.jsonl")` and
-streams without holding the corpus in memory.
+`export_jsonl` returns the number of rows. `export_all` writes both configs and `manifest.json`, and returns `{config: rows}`. `build_corpus` gets each title with a wait of `delay` seconds between titles, and returns `{config: rows}` too.
 
-## Crawling
+## What to check
 
-`build_corpus` fetches a set of titles and writes both configs in one polite
-pass: one shared transport, a delay between pages, missing pages skipped.
-
-```python
-from pywiktionary import dataset
-
-titles = ["water", "fire", "agua", "fogo", "вода"]
-counts = dataset.build_corpus("corpus/", titles, delay=1.0)
-print(counts)   # {'pronunciations': N, 'entries': M}
-```
-
-Seed `titles` from `search()` / `random_words()`, or from a frequency list.
-
-## ML tasks this serves
-
-- **Grapheme-to-phoneme (G2P) / TTS front-ends**: `(word, lang) -> ipa[]`,
-  the core supervision for predicting pronunciation from spelling.
-- **Multilingual phonemics**: IPA inventories and accent variants across many
-  languages from one source, suitable for cross-lingual phonemics research.
-- **Pronunciation-audio alignment**: pairing IPA with the linked audio files
-  for self-supervised speech work.
-
-See [PROVENANCE.md](../PROVENANCE.md) for source, licensing, and limits.
+- All three calls overwrite their files. They do not add to them.
+- `build_corpus` leaves out a title that raises an error, without a message. A run without a network writes empty files over the old ones. Give each run a new folder.
+- The text has the licence of Wiktionary, see [PROVENANCE.md](../PROVENANCE.md). Only the `entries` rows have the page address.
 
 ---
-[← Transport](transport.md) · [Home](../README.md) · [External IDs →](external_ids.md)
+[← Prev](transport.md) · [Home](index.md) · [Next →](external_ids.md)

@@ -1,69 +1,48 @@
 # Quickstart
+<!-- agent-hint
+covers: get_word, get_page, search, random_words
+source: pywiktionary/entry.py
+generated: no
+verify: python ../.github/scripts/check_examples.py
+see: api.md
+-->
 
-`pywiktionary` reads the English Wiktionary (`en.wiktionary.org`) directly
-from the MediaWiki API and parses each page's wikitext into typed
-dataclasses, building a multilingual IPA/pronunciation corpus for TTS and
-phonemics.
+All calls on this page send requests to `en.wiktionary.org`.
 
-## Install
-
-Install from a clone. Do not install `pywiktionary` from PyPI: that is another project.
-
-```bash
-git clone https://github.com/LeMetadatarr/pywiktionary
-cd pywiktionary
-uv venv
-source .venv/bin/activate
-uv pip install --prerelease=allow .
-uv pip install --prerelease=allow ".[stealth]"   # adds curl-cffi TLS impersonation
-uv pip install --prerelease=allow ".[test]"   # adds pytest
-```
-
-## One language section of a word
-
-```python
+```py
 import pywiktionary as wikt
-
-en = wikt.get_word("water", "English")
-print(en.ipa)          # ['/ˈwɔ.tɚ/', '[ˈwɔ.ɾɚ]', '/ˈwɑ.tɚ/', ...]
-print(en.pos)          # ['Noun', 'Verb']
-print(en.definitions[0])
-for a in en.audio:
-    print(a.accent, a.url)
-print(en.etymology)
 ```
 
-`get_word` returns a [`LanguageEntry`](api.md) or `None` if the page is
-missing or has no section for that language. The `lang` argument is the full
-English language name exactly as Wiktionary spells its level-2 headings, for
-example `"English"`, `"Spanish"`, `"Portuguese"`, `"Ancient Greek"`, matched
-case-insensitively.
+## One language of a word
 
-## Every language on a page
-
-The same spelling can be many languages at once:
-
-```python
-w = wikt.get_page("water")
-print(w.languages)               # ['English', 'Afrikaans', 'Dutch', 'French', ...]
-nl = w.entry("Dutch")
-print(nl.ipa)
+```py
+entry = wikt.get_word("water", "English")
+if entry:
+    print(entry.ipa, entry.pos, entry.definitions[:1], entry.etymology)
 ```
 
-## Search and seed
+The language is the English name of the heading on the page, for example `Spanish` or `Ancient Greek`. Upper case and lower case are the same. The result is `None` when there is no page or no section for the language.
 
-```python
-wikt.search("pronunciation", limit=5)   # title index search
-wikt.random_words(count=20)             # random titles, for corpus seeding
+## All languages of a page
+
+```py
+word = wikt.get_page("water")
+print(word.languages)
+dutch = word.entry("Dutch")
 ```
 
-## Next
+`get_page` can send one more request for each language without a literal IPA, see [Pronunciation](pronunciation.md).
 
-- [api.md](api.md): every function and model field
-- [pronunciation.md](pronunciation.md): how IPA and audio are parsed
-- [transport.md](transport.md): transport modes, Wayback, FlareSolverr
-- [dataset.md](dataset.md): the HF dataset configs this client produces
-- [external_ids.md](external_ids.md): external ID helpers (`wiktionary_`-namespaced keys)
+## Titles
+
+```py
+wikt.search("pronunciation", limit=5)
+wikt.random_words(count=20)
+```
+
+## Errors
+
+`get_word` and `get_page` give `None` for a page that does not exist. A failed request or an error of the API raises a class of `pywiktionary.errors`, which is also the exception of `requests` for that failure. See [Errors](errors.md).
 
 ---
-[Home](../README.md) · [API reference →](api.md)
+[← Prev](index.md) · [Home](index.md) · [Next →](api.md)

@@ -18,14 +18,15 @@ appear inside ``<span class="IPA …">…</span>`` elements.  This module detect
 those templates in a pronunciation block's wikitext and calls the API to
 expand them, then extracts IPA from the resulting spans.
 
-This path is only taken when the normal literal-IPA parser finds nothing,
-so it adds at most one extra HTTP round-trip per word lookup.
+This path is only taken for a pronunciation section without literal IPA, and
+adds one HTTP round-trip for each such section.
 """
 from __future__ import annotations
 
 import re
 from typing import TYPE_CHECKING, List, Optional
 
+from pywiktionary.errors import Unavailable
 from pywiktionary.models import Pronunciation
 
 if TYPE_CHECKING:
@@ -43,7 +44,7 @@ _IPA_SPAN = re.compile(
 # This is intentionally broad — the API will simply return empty wikitext for
 # unknown templates, which is harmless.
 _LANG_PRON_TPL = re.compile(
-    r"\{\{\s*[a-z][a-z0-9_-]{0,10}(?:-IPA|-pr\b|-pron\b|-p\b|-pronunciation\b)",
+    r"\{\{\s*[a-z][a-z0-9_-]{0,10}(?:-IPA|-pr\b|-pron\b|(?:-p|-pronunciation)(?=\s*[|}]))",
     re.I,
 )
 
@@ -102,16 +103,18 @@ def render_pronunciation_templates(
     Makes a single ``action=expandtemplates`` call with the full pronunciation
     block text so that accent/dialect context in sibling templates is preserved.
 
-    Returns an empty list when the API call fails or yields no IPA.
+    Returns an empty list when the reply yields no IPA.
+
+    Raises:
+        WiktionaryError: the call fails, or the API answers with an error.
     """
-    try:
-        data = transport.get_json(
-            action="expandtemplates",
-            text=pron_block,
-            prop="wikitext",
-            title=page_title,
-        )
-        expanded = (data.get("expandtemplates") or {}).get("wikitext") or ""
-    except Exception:
-        return []
+    data = transport.get_json(
+        action="expandtemplates",
+        text=pron_block,
+        prop="wikitext",
+        title=page_title,
+    )
+    if "error" in data:
+        raise Unavailable(f"expandtemplates {page_title!r}: API error")
+    expanded = (data.get("expandtemplates") or {}).get("wikitext") or ""
     return _ipa_from_expanded(expanded)

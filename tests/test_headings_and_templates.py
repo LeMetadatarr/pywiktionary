@@ -11,7 +11,8 @@ def test_a_pronunciation_template(template):
     assert has_lang_pron_templates(template)
 
 
-@pytest.mark.parametrize("template", ["{{audio|pl|x.ogg}}", "{{rhymes|pl|a}}", "{{pl-proverb}}"])
+@pytest.mark.parametrize("template", ["{{audio|pl|x.ogg}}", "{{rhymes|pl|a}}", "{{pl-proverb}}",
+                                      "{{xx-p-noun|a}}", "{{xx-pronunciation-section}}"])
 def test_no_pronunciation_template(template):
     assert not has_lang_pron_templates(template)
 
