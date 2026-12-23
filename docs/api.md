@@ -32,7 +32,7 @@ All take `transport=`, a [`Transport`](transport.md).
 | `pronunciations` | list of `Pronunciation` |
 | `audio` | list of `Audio` |
 | `senses` | list of `Sense` |
-| `etymology` | Text of the first `Etymology` section, or `None` |
+| `etymology` | Text of the first `Etymology` section that has prose, or `None` |
 | `url` | Address with the language anchor |
 | `ipa`, `pos`, `definitions` | Flat lists from the fields above |
 
@@ -44,7 +44,7 @@ All take `transport=`, a [`Transport`](transport.md).
 | `Audio` | `filename`, `accent`, `url` (`Special:FilePath`) |
 | `Sense` | `pos`, `definitions`, `headword` |
 
-A `Sense` is there only for a part of speech with a definition. A definition is a line that starts with one `#`. Examples, quotations and sub-senses are left out.
+A `Sense` is there only for a part of speech with a definition. The parser knows a fixed list of headings, and drops the others, such as `Proverb`, without a message. A definition is a line that starts with one `#`. Examples, quotations and sub-senses are left out.
 
 ---
 [← Prev](quickstart.md) · [Home](index.md) · [Next →](pronunciation.md)

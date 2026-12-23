@@ -7,7 +7,7 @@ through its public **MediaWiki API** (`/w/api.php`):
 
 - `action=parse&prop=wikitext` — raw page wikitext, parsed locally into the
   typed models (IPA, audio, parts of speech, definitions, etymology);
-- `action=query&list=search` — title-index search;
+- `action=query&list=search` — page search;
 - `action=query&list=random` — random main-namespace titles;
 - `action=expandtemplates` — the pronunciation templates of a language.
 
@@ -29,14 +29,16 @@ before redistributing the media itself. This client stores only the
 ## Coverage and limits
 
 - IPA comes from literal `{{IPA}}` templates. When a language has none, the
-  client expands its pronunciation templates through `action=expandtemplates`.
+  client expands the section through `action=expandtemplates`, when a template
+  name has the form `<code>-IPA`, `<code>-pr` or `<code>-pron`.
 - Definitions are cleaned from wikitext to plain text: wikilinks become their
   display form, `{{lb}}` labels become parentheticals, `{{gloss}}` becomes a
   parenthetical, etymology source templates (`{{inh}}`, `{{der}}`, `{{bor}}`, …)
-  resolve to their term, and other templates are dropped. Sub-senses (`##`),
+  resolve to their term. Link templates, `{{w}}`, `{{vern}}`, `{{taxlink}}` and
+  `{{non-gloss}}` keep their text. Other templates are dropped. Sub-senses (`##`),
   usage examples (`#:`) and quotations (`#*`) are not included as definitions.
 - Etymology is captured as the prose of the `Etymology` section (list/quote
-  lines dropped). Multiple `Etymology N` sections share one page; the first is
+  lines dropped). Multiple `Etymology N` sections share one page; the first with prose is
   used for the entry-level `etymology` field.
 
 ## Reproducing

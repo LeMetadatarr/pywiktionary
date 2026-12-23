@@ -24,7 +24,7 @@ dataset.export_all(words, "corpus")
 dataset.build_corpus("corpus2", ["water", "fire"], delay=1.0)
 ```
 
-`export_jsonl` returns the number of rows. `export_all` writes both configs and `manifest.json`, and returns `{config: rows}`. `build_corpus` gets each title with a wait of `delay` seconds between titles.
+`export_jsonl` returns the number of rows. `export_all` writes both configs and `manifest.json`, and returns `{config: rows}`. `build_corpus` gets each title with a wait of `delay` seconds between titles, and returns `{config: rows}` too.
 
 ## What to check
 
