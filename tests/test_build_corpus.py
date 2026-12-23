@@ -1,6 +1,9 @@
 """A run that fails must not replace a good corpus. Offline."""
+import errno
 import json
 import logging
+import os
+import shutil
 
 import pytest
 import requests
@@ -77,3 +80,81 @@ def test_no_rows_and_no_corpus_still_writes_the_files(tmp_path, water_wikitext):
     out = tmp_path / "corpus"
     assert build(out, ["missing"], Site(water_wikitext)) == {"pronunciations": 0, "entries": 0}
     assert sorted(p.name for p in out.iterdir()) == sorted(NAMES)
+
+
+def every_file(out, name):
+    return [p.read_text(encoding="utf-8") for p in out.glob(f"{name}*")]
+
+
+def test_partly_failed_runs_lose_no_row_of_a_good_corpus(tmp_path, water_wikitext, caplog):
+    out = tmp_path / "corpus"
+    titles = ["water", "fire", "earth"]
+    build(out, titles, Site(water_wikitext))
+    good = set((out / "entries.jsonl").read_text("utf-8").splitlines())
+    for failed in (["fire", "earth"], ["water", "earth"], ["water", "fire"]):
+        caplog.clear()
+        build(out, titles, Site(water_wikitext, fail=failed))
+        kept = {line for text in every_file(out, "entries.jsonl") for line in text.splitlines()}
+        assert good <= kept
+    assert "entries.jsonl.kept-2" in caplog.text
+
+
+def with_old(out, water_wikitext):
+    build(out, ["water"], Site(water_wikitext))
+    build(out, ["fire"], Site(water_wikitext))
+    return {p.name: p.read_bytes() for p in out.iterdir()}
+
+
+@pytest.mark.parametrize("failed", [[], ["earth"]], ids=["all read", "one failed"])
+def test_a_full_disk_during_a_copy_loses_nothing(tmp_path, water_wikitext, monkeypatch, failed):
+    out = tmp_path / "corpus"
+    before = with_old(out, water_wikitext)
+    real, calls = shutil.copy2, []
+
+    def full(source, target):
+        calls.append(target)
+        if len(calls) == 2:
+            open(target, "wb").close()  # a part of the copy is on the disk
+            raise OSError(errno.ENOSPC, "No space left on device")
+        return real(source, target)
+
+    monkeypatch.setattr(shutil, "copy2", full)
+    with pytest.raises(OSError):
+        build(out, ["agua", "earth"], Site(water_wikitext, fail=failed))
+    assert {p.name: p.read_bytes() for p in out.iterdir()} == before
+
+
+@pytest.mark.parametrize("stop", range(6))
+def test_a_stop_between_the_replacements_loses_nothing(tmp_path, water_wikitext, monkeypatch, stop):
+    out = tmp_path / "corpus"
+    before = with_old(out, water_wikitext)
+    real, calls = os.replace, []
+
+    def stopping(source, target):
+        if len(calls) == stop:
+            raise KeyboardInterrupt
+        calls.append(target)
+        real(source, target)
+
+    monkeypatch.setattr(os, "replace", stopping)
+    with pytest.raises(KeyboardInterrupt):
+        build(out, ["agua", "earth"], Site(water_wikitext, fail=["earth"]))
+    after = [p.read_bytes() for p in out.iterdir() if p.is_file()]
+    assert all(content in after for content in before.values())
+
+
+@pytest.mark.parametrize("folder", ["corpus", "corpus/new"])
+def test_a_folder_that_cannot_be_written_fails_before_the_crawl(tmp_path, water_wikitext, folder):
+    locked = tmp_path / "corpus"
+    locked.mkdir()
+    locked.chmod(0o500)
+
+    class Forbidden:
+        def get_json(self, **params):
+            raise AssertionError("a page was requested")
+
+    try:
+        with pytest.raises(PermissionError):
+            build(tmp_path / folder, ["water"], Forbidden())
+    finally:
+        locked.chmod(0o700)

@@ -128,10 +128,12 @@ def build_corpus(out_dir: str, titles: Iterable[str], *,
     Missing pages are skipped. A title that fails is named in a warning and the
     run goes on. Returns the :func:`export_all` summary.
 
-    The files are written beside *out_dir* and replace the earlier ones only
-    when there are rows; each earlier file stays as ``<name>.old``. A run with
-    no rows leaves an existing corpus as it is. Raises :class:`RuntimeError`,
-    and changes no file, when every title failed.
+    The new files replace the earlier ones only when there are rows. Each
+    earlier file stays as ``<name>.old``; when a title failed and there is a
+    ``.old``, as the next free ``<name>.kept-N``. A run with no rows leaves an
+    existing corpus as it is. Raises :class:`RuntimeError`, and changes no file,
+    when every title failed, and :class:`PermissionError` before the first
+    request when *out_dir* cannot be written.
 
     Example::
 
@@ -140,6 +142,8 @@ def build_corpus(out_dir: str, titles: Iterable[str], *,
     """
     t = transport or default_transport()
     titles = list(titles)
+    out = Path(out_dir)
+    _check_writable(out)
     words: List[Word] = []
     failed, error = 0, None
     for i, title in enumerate(titles):
@@ -154,10 +158,19 @@ def build_corpus(out_dir: str, titles: Iterable[str], *,
             time.sleep(delay)
     if failed and failed == len(titles):
         raise RuntimeError(f"all {failed} titles failed; {out_dir} is not changed") from error
-    return _replace_corpus(words, Path(out_dir))
+    return _replace_corpus(words, out, failed)
 
 
-def _replace_corpus(words: List[Word], out: Path) -> Dict[str, int]:
+def _check_writable(out: Path) -> None:
+    """Raise when no file can be written at *out*; leave nothing there."""
+    folder = out
+    while not folder.exists():
+        folder = folder.parent
+    with tempfile.TemporaryDirectory(dir=folder, prefix=".build-"):
+        pass
+
+
+def _replace_corpus(words: List[Word], out: Path, failed: int) -> Dict[str, int]:
     """:func:`export_all` into *out*, without loss of a corpus that is there."""
     out.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=out, prefix=".build-") as beside:
@@ -165,8 +178,20 @@ def _replace_corpus(words: List[Word], out: Path) -> Dict[str, int]:
         if not counts["entries"] and any((out / name).exists() for name in _FILES):
             log.warning("build_corpus: no rows, so %s is left as it is", out)
             return counts
+        present = [name for name in _FILES if (out / name).exists()]
+        suffix, number = ".old", 0
+        # after a partly failed run, an earlier backup can be the only full one
+        while failed and any((out / f"{name}{suffix}").exists() for name in _FILES):
+            number += 1
+            suffix = f".kept-{number}"
+        # each copy is complete before a backup is replaced, so a full disk loses none
+        for name in present:
+            shutil.copy2(out / name, Path(beside) / f"{name}{suffix}")
+        for name in present:
+            os.replace(Path(beside) / f"{name}{suffix}", out / f"{name}{suffix}")
         for name in _FILES:
-            if (out / name).exists():
-                shutil.copy2(out / name, out / f"{name}.old")
             os.replace(Path(beside) / name, out / name)
+    if failed and present:
+        log.warning("build_corpus: %d titles failed; the earlier files are kept as %s",
+                    failed, ", ".join(f"{name}{suffix}" for name in present))
     return counts
