@@ -55,6 +55,12 @@ streams without holding the corpus in memory.
 `build_corpus` fetches a set of titles and writes both configs in one polite
 pass: one shared transport, a delay between pages, missing pages skipped.
 
+A title that fails is named in a warning, and the run goes on. The new files are
+written beside the earlier ones and replace them only when there are rows. Each
+earlier file stays as `<name>.old`. A run with no rows leaves an existing corpus
+as it is. When every title fails, the call raises `RuntimeError` and changes no
+file.
+
 ```python
 from pywiktionary import dataset
 

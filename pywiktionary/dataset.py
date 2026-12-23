@@ -22,6 +22,10 @@ See ``docs/dataset.md`` for the dataset / ML rationale.
 from __future__ import annotations
 
 import json
+import logging
+import os
+import shutil
+import tempfile
 import time
 from pathlib import Path
 from typing import Dict, Iterable, List, Optional
@@ -31,6 +35,9 @@ from pywiktionary.models import LanguageEntry, Word
 from pywiktionary.transport import Transport, default_transport
 
 CONFIGS = ("pronunciations", "entries")
+_FILES = (*(f"{config}.jsonl" for config in CONFIGS), "manifest.json")
+
+log = logging.getLogger(__name__)
 
 
 def pronunciation_rows(word: Word) -> List[dict]:
@@ -118,7 +125,13 @@ def build_corpus(out_dir: str, titles: Iterable[str], *,
     """Crawl Wiktionary for *titles* and export both dataset configs.
 
     Polite: one shared :class:`Transport`, a configurable delay between pages.
-    Missing pages are skipped. Returns the :func:`export_all` summary.
+    Missing pages are skipped. A title that fails is named in a warning and the
+    run goes on. Returns the :func:`export_all` summary.
+
+    The files are written beside *out_dir* and replace the earlier ones only
+    when there are rows; each earlier file stays as ``<name>.old``. A run with
+    no rows leaves an existing corpus as it is. Raises :class:`RuntimeError`,
+    and changes no file, when every title failed.
 
     Example::
 
@@ -128,13 +141,32 @@ def build_corpus(out_dir: str, titles: Iterable[str], *,
     t = transport or default_transport()
     titles = list(titles)
     words: List[Word] = []
+    failed, error = 0, None
     for i, title in enumerate(titles):
         try:
             w = get_page(title, transport=t)
-        except Exception:
-            w = None
+        except Exception as exc:
+            log.warning("build_corpus: %r failed and is left out: %s", title, exc)
+            failed, error, w = failed + 1, exc, None
         if w is not None and w.entries:
             words.append(w)
         if delay and i < len(titles) - 1:
             time.sleep(delay)
-    return export_all(words, out_dir)
+    if failed and failed == len(titles):
+        raise RuntimeError(f"all {failed} titles failed; {out_dir} is not changed") from error
+    return _replace_corpus(words, Path(out_dir))
+
+
+def _replace_corpus(words: List[Word], out: Path) -> Dict[str, int]:
+    """:func:`export_all` into *out*, without loss of a corpus that is there."""
+    out.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=out, prefix=".build-") as beside:
+        counts = export_all(words, beside)
+        if not counts["entries"] and any((out / name).exists() for name in _FILES):
+            log.warning("build_corpus: no rows, so %s is left as it is", out)
+            return counts
+        for name in _FILES:
+            if (out / name).exists():
+                shutil.copy2(out / name, out / f"{name}.old")
+            os.replace(Path(beside) / name, out / name)
+    return counts
