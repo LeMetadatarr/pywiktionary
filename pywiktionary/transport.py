@@ -1,10 +1,10 @@
 """HTTP transport for the English Wiktionary MediaWiki API.
 
 ``pywiktionary`` talks to a single surface: the **MediaWiki API** at
-``https://en.wiktionary.org/w/api.php`` — a clean JSON endpoint. Every request
-travels through the org transport :class:`unblock_requests.CloudflareSession`,
-a drop-in ``requests.Session`` subclass that handles anti-bot challenges
-(curl_cffi TLS impersonation, a FlareSolverr proxy, or a Wayback fallback).
+``https://en.wiktionary.org/w/api.php`` — a documented JSON endpoint. Every
+request travels through the org transport :class:`unblock_requests.CloudflareSession`,
+a drop-in ``requests.Session`` subclass that provides curl_cffi TLS
+impersonation, an optional FlareSolverr proxy, and an Internet Archive fallback.
 
 Transport is configurable two ways — **constructor kwargs** on
 :class:`Transport` (or the high-level :class:`pywiktionary.Wiktionary` client),
@@ -25,20 +25,36 @@ Environment fallbacks: ``PYWIKTIONARY_TRANSPORT``,
 """
 from __future__ import annotations
 
+import math
+import time
+from email.utils import parsedate_to_datetime
 from typing import Any, Dict, Optional
 
+import requests
 from unblock_requests import CloudflareSession
+
+from pywiktionary.errors import (
+    AccessDenied,
+    NotFound,
+    Unavailable,
+    UnreadableReply,
+    also,
+)
+from pywiktionary.version import __version__
 
 WIKI = "en.wiktionary.org"
 API_ENDPOINT = "https://en.wiktionary.org/w/api.php"
 ENV_PREFIX = "PYWIKTIONARY"
 
 _USER_AGENT = (
-    "pywiktionary/0.0.1 (TigreGotico metadata client; "
-    "https://github.com/TigreGotico/pywiktionary)"
+    f"pywiktionary/{__version__} (LeMetadatarr metadata client; "
+    "https://github.com/LeMetadatarr/pywiktionary)"
 )
 
 _VALID_MODES = {"requests", "curl_cffi", "wayback", "flaresolverr"}
+
+# a wrong URL or header is a fault of the caller, under requests and curl_cffi
+_CALLER_FAULTS = {"MissingSchema", "InvalidSchema", "InvalidURL", "InvalidHeader"}
 
 
 class Transport:
@@ -58,7 +74,7 @@ class Transport:
     Example::
 
         from pywiktionary import Transport
-        t = Transport(flaresolverr_url="http://192.168.1.116:8191")
+        t = Transport(flaresolverr_url="http://localhost:8191")
         t = Transport(mode="wayback")          # force the Internet Archive
     """
 
@@ -101,12 +117,72 @@ class Transport:
         """GET the MediaWiki API with query *params* and return parsed JSON.
 
         ``format=json`` and ``formatversion=2`` are supplied automatically.
+        An ``error`` object of the API is part of the returned JSON.
+
+        Raises:
+            Unavailable: no usable answer. :class:`AccessDenied` for 401 / 403.
+            NotFound: HTTP 404 with JSON.
+            UnreadableReply: the reply is not JSON.
         """
         query: Dict[str, Any] = {"format": "json", "formatversion": "2"}
         query.update({k: v for k, v in params.items() if v is not None})
-        r = self.session.get(API_ENDPOINT, params=query, timeout=30)
-        r.raise_for_status()
-        return r.json()
+        item = query.get("page") or query.get("title") or query.get("srsearch")
+        what = f"wiktionary {query.get('action')}" + (f" {item!r}" if item else "")
+        try:
+            r = self.session.get(API_ENDPOINT, params=query, timeout=30)
+            r.raise_for_status()
+        except (requests.RequestException, OSError, RuntimeError) as exc:
+            if _CALLER_FAULTS.intersection(c.__name__ for c in type(exc).__mro__):
+                raise
+            raise _request_error(what, exc) from exc
+        try:
+            return r.json()
+        except ValueError as exc:  # not JSON, or a number over Python's limit
+            doc = getattr(exc, "doc", None)
+            args = (f"{what}: not JSON",) if doc is None else (
+                f"{what}: not JSON", doc, exc.pos)
+            error = also(UnreadableReply, type(exc))(*args)
+            error.response = r
+            raise error from exc
+        except RecursionError as exc:
+            raise also(UnreadableReply, RecursionError)(f"{what}: {exc}") from exc
+
+
+def retry_after_seconds(headers) -> Optional[float]:
+    """``Retry-After`` in seconds, from a number or a date; else ``None``."""
+    value = str(headers.get("Retry-After") or "").strip()
+    if value.isdecimal():
+        seconds = float(value)
+        return seconds if math.isfinite(seconds) else None
+    try:
+        return max(0.0, parsedate_to_datetime(value).timestamp() - time.time())
+    except (TypeError, ValueError, OverflowError):
+        return None
+
+
+def _request_error(what: str, exc: Exception) -> Unavailable:
+    """The package error for *exc*, which is also of the class of *exc*."""
+    response = getattr(exc, "response", None)
+    status = getattr(response, "status_code", None)
+    headers = getattr(response, "headers", None) or {}
+    if status is not None and status < 300:
+        status = None  # curl_cffi: the transfer failed after the headers
+    kind = Unavailable
+    if status in (401, 403) and "html" not in headers.get("Content-Type", ""):
+        kind = AccessDenied
+    elif status == 404:
+        try:
+            response.json()
+            kind = NotFound
+        except (ValueError, RecursionError):
+            pass  # a block page, not an answer
+    error = also(kind, type(exc))(f"{what}: {type(exc).__name__}: {exc}")
+    error.__dict__.update(exc.__dict__)  # response, request, code
+    if isinstance(exc, OSError) and exc.errno is not None:
+        error.errno, error.strerror = exc.errno, exc.strerror
+    error.status = status
+    error.retry_after = retry_after_seconds(headers) if status in (429, 503) else None
+    return error
 
 
 _DEFAULT_TRANSPORT: Optional[Transport] = None

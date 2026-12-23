@@ -1,0 +1,543 @@
+{{also|aguá|água|aguà}}
+{{minitoc}}
+==Asturian==
+{{wp|ast:}}
+
+===Etymology===
+{{inh+|ast|la|aqua}}, from {{inh|ast|ine-pro|*h₂ekʷeh₂}}.
+
+===Pronunciation===
+{{ast-pr}}
+
+===Noun===
+{{ast-noun|f|-}}
+
+# [[water]]
+# [[rain]] 
+#: {{syn|ast|nube|lluvia|lloviu}}
+#: {{ux|ast|Va venir l''''agua'''|It going to '''rain'''. (lit. "the water will come")}}
+
+===Interjection===
+{{head|ast|interjection|head=¡agua!}}
+
+# {{lb|ast|mining}} [[interjection]] used as a warning to warn of the presence of a superior, boss
+#: {{syn|ast|agua vien|agua agua}}
+
+====Derived terms====
+{{col|ast|agua potable|al agua|aguar|agua de bobos|capar l'agua|agua de ríu|agua vien|agua agua|agua del cuernu|agua gordo|agua pesao|agua salao|agua pregón|afogase en poca agua|al agua patos|echar l'agua|pasar l'agua|tar d'agua|n'agua de|cantu d'agua|meter l'agua en casa|como l'agua nuna cesta|echar la burra al agua|galleta d'agua|d'agua|güeyu d'agua|paxarón d'agua|correr l'agua|agua corriente|agua parao|agua d'alicornia|si Dios tien agua|vara d'agua|tordu d'agua|metese n'agua|facese la boca agua|agua de fonte}}
+
+====Related terms====
+{{col|ast|acuariu|acuáticu|acuosu|agüeru}}
+
+{{C|ast|Water}}
+
+==Catalan==
+
+===Pronunciation===
+* {{ca-IPA|agúa}}
+
+===Verb===
+{{head|ca|verb form}}
+
+# {{ca-pre-2016|agúa}}
+
+==Chamorro==
+
+===Etymology===
+{{bor+|ch|es|agua}}.
+
+===Noun===
+{{head|ch|noun}}
+
+# [[water]]
+#: {{syn|ch|hånom}}
+
+===References===
+* {{R:ch:Topping:1975|page=8}}
+* Greenhill, S.J., Blust. R, & Gray, R.D. (2008). [https://web.archive.org/web/20180628015506/https://abvd.shh.mpg.de/publications/index.php?pub=Greenhill_et_al2008 The Austronesian Basic Vocabulary Database: From Bioinformatics to Lexomics]. ''[http://journals.sagepub.com/doi/abs/10.4137/EBO.S893 Evolutionary Bioinformatics]'', 4:271-283.
+
+{{C|ch|Water}}
+
+==Chavacano==
+
+===Etymology===
+From {{inh|cbk|es|agua}}.
+
+===Pronunciation===
+{{cbk-IPA|agwa}}
+* {{rhyme|cbk|aɡwa|s=2}}
+* {{hyph|cbk|a|gua}}
+
+===Noun===
+{{cbk-noun}}
+
+# [[water]]
+
+===References===
+* [http://www.zamboanga.com/z/index.php?title=Water. Chavacano Translation Dictionary]
+
+{{C|cbk|Water}}
+
+==Chibcha==
+
+===Pronunciation===
+* {{IPA|chb|/aɣua/}}
+
+===Noun===
+{{head|chb|noun}}
+
+# [[grain]], seed or small fruit of some plants
+# [[maize]] [[grain]]
+# {{lb|chb|anatomy}} [[temple]] {{gloss|part of the skull on the side of the forehead}}
+
+===References===
+* Gómez Aldana D. F., Análisis morfológico del Vocabulario 158 de la Biblioteca Nacional de Colombia. Grupo de Investigación Muysccubun. 2013.
+* Quesada Pacheco, Miguel Ángel. 1991. El vocabulario mosco de 1612. En estudios de Lingüística Chibcha. Programa de investigación del departamento de lingüística de la Universidad de Costa Rica. Serie Anual Tomo X San José (Costa Rica). Universidad de Costa Rica.
+
+==Fala==
+
+===Etymology===
+{{inh+|fax|roa-opt|agua}}, from {{inh|fax|la|aqua}}.
+
+===Pronunciation===
+{{fax-pr}}
+
+===Noun===
+{{fax-noun|f|~}}
+
+# [[water]]
+# {{tcl|fax|rain|id=Q7925}}
+#: {{syn|fax|lluvia}}
+
+===References===
+* {{R:fax:Diccionariu|43}}
+* ''Apuntes socio-históricos y lingüísticos sobre a Fala do Val de Xalima''
+
+{{C|fax|Water}}
+
+==Galician==
+
+===Pronunciation===
+{{gl-pr}}
+* {{hyph|gl|a|gua}}
+
+===Noun===
+{{gl-noun|f|-}}
+
+# {{lb|gl|proscribed}} {{altform|gl|auga||water}}
+
+{{C|gl|Water}}
+
+==Ladino==
+
+===Alternative forms===
+* {{alt|lad|agwa}}
+
+===Etymology===
+{{etymon|lad|id=water|:inh|ine-pro:*h₂ékʷeh₂<id:water>}}
+{{inh+|lad|osp|agua}}, from {{inh|lad|la|aqua}} (compare {{cog|ca|aigua}}, {{cog|fr|eau}}, {{cog|gl|auga}}, {{cog|it|acqua}}, {{cog|oc|aiga}}, {{cog|pt|água}}, {{cog|ro|apă}}, {{cog|sc|abba}}), from  {{inh|lad|itc-pro|*akʷā}}, from {{inh|lad|ine-pro|*h₂ékʷeh₂}}. See {{cog|en|ea}}.
+
+===Pronunciation===
+* {{audio|lad|lad-agua.ogg|a=Granada}}
+
+===Noun===
+{{lad-noun|g=f|heb=אגּואה}}
+
+# [[water]]
+#* {{quote-book|lad|author=Matilda Koén-Sarano|title=Por el plazer de kontar|url=https://books.google.com/books?id=fY1iAAAAMAAJ|year=2006|page=237|pageurl=https://books.google.com/books?id=fY1iAAAAMAAJ&q=agua|text=Kale ajustado a esto un poko de '''agua''' i un poko de arina…|t=A little '''water''' and a little flour needs to be added to this…}}
+
+===References===
+* {{R:lad:Folkmasa}}
+
+{{C|lad|Water}}
+
+==Old Galician-Portuguese==
+
+===Alternative forms===
+* {{alter|roa-opt|auga|augua}}
+
+===Etymology===
+{{etymon|roa-opt|id=water|:inh|la:aqua}}
+{{inh+|roa-opt|la|aqua||water}}. Cognate with {{cog|osp|agua}}.
+
+===Pronunciation===
+* {{IPA|roa-opt|/ˈa.ɡwa/}}
+
+===Noun===
+{{roa-opt-noun|f}}
+
+# {{l|en|water}}
+#* {{roa-opt-cite-cantigas|E|23|http://www.pbm.com/~lindahl/cantigas/facsimiles/E/092small.gif}}
+#*: {{ux|roa-opt|Como deꝯ fez uỹo d'''agua''' {{...}}|Just as God turned '''water''' into wine {{...}}}}
+
+====Descendants====
+* {{desc|fax|agua}}
+* {{desc|gl|auga|agua}}
+* {{desc|pt|água}} {{see desc}}
+
+===References===
+* {{R:roa-opt:CX}}
+* {{R:roa-opt:DDGM}}
+* {{R:roa-opt:UC}}
+
+{{C|roa-opt|Water}}
+
+==Old Spanish==
+
+===Etymology===
+{{inh+|osp|la|aqua}}, from {{inh|osp|ine-pro|*h₂ekʷeh₂||water}}. Cognate with {{cog|roa-opt|agua}}.
+
+===Pronunciation===
+* {{IPA|osp|/ˈaɡwa/}}
+
+===Noun===
+{{osp-noun|f}}
+
+# [[water]]
+#* '''c. 1200''', Almeric, ''[[w:Fazienda de Ultramar|Fazienda de Ultramar]]'', f. 5v. b.
+#*: {{ux|osp|Vino ioſep aſos ermanos. e priſierõ le & deſpoiarõle el palio. e echarōle en el pozo. & este pozo era bazio e no yauia '''agua'''.|Joseph came to this brothers; they imprisoned him and unclothed him and threw him into the well, and this well was empty and had no '''water'''.}}
+#* ''Idem'', f. 13v. b.
+#*: {{ux|osp|Tornarõ ſe todas las '''aguas''' ẽ ſãgre.|And all of the '''waters''' turned into blood.}}
+
+====Descendants====
+* {{desc|lad|agua|אגואה}}
+* {{desc|es|agua}} {{see desc}}
+
+===References===
+* {{R:osp:TDMS|18}}
+
+{{C|osp|Water}}
+
+==Palenquero==
+
+===Noun===
+{{head|pln|noun}}
+
+# [[water]]
+
+===References===
+* Manuel Diaz-Campos, ''The Handbook of Hispanic Sociolinguistics'' (2011, {{ISBN|144439343X}})
+
+{{C|pln|Water}}
+
+==Portuguese==
+
+===Etymology 1===
+{{nonlemma}}
+
+====Pronunciation====
+{{pt-IPA|pt=agúa}}
+{{pt-IPA|br=ˈa.gʷa}}
+
+====Verb====
+{{head|pt|verb form}}
+
+# {{pt-verb form of|aguar}}
+
+===Etymology 2===
+
+====Noun====
+{{pt-noun|f}}
+
+# {{pt-pre-reform|água|pt=11|br=43}}
+
+{{C|pt|Water}}
+
+==Sinacantán==
+
+===Noun===
+{{head|nai-sin|noun}}
+
+# [[moon]]
+
+===References===
+* ''Vocabularios de la lengua xinca de Sinacantan'' (1868, D. Juan Gavarrete)
+
+==Spanish==
+{{wp|es:}}
+[[File:2006-02-13 Drop-impact.jpg|thumb|Agua]]
+
+===Pronunciation===
+{{es-pr|+<audio:Es-am-lat-agua.ogg<a:Latin America>>}}
+
+===Etymology 1===
+{{inh+|es|osp|agua}}, from {{inh|es|la|aqua}} (compare {{cog|ca|aigua}}, {{cog|fr|eau}}, {{cog|gl|auga}}, {{cog|it|acqua}}, {{cog|oc|aiga}}, {{cog|pt|água}}, {{cog|ro|apă}}, {{cog|sc|abba}}), from {{inh|es|ine-pro|*h₂ekʷeh₂}}. See {{cog|en|ea}}.
+
+====Alternative forms====
+* {{alt|es|awa||eye dialect}}
+
+====Noun====
+{{es-noun|f}}
+
+# [[water]]
+#: {{coi|es|'''agua''' [[destilada]]|[[distilled water|distilled '''water''']]}}
+#: {{ux|es|Quiere un vaso de '''agua''' fresca.|He wants a glass of cold '''water'''.}}
+#: {{ux|es|El '''agua''' fría es la mejor '''agua''', mejor incluso que el aguamiel.|Cold '''water''' is the best '''water''', even better than mead.}}
+#* {{quote-journal|es|author=Juan Garzon|title=Los mejores celulares Android de 2021|magazine=w:CNN en Español|url=https://cnnespanol.cnn.com/2021/07/21/los-mejores-celulares-android-2021-orix|date=2021-07-21|passage=Este celular tiene una hermosa pantalla, un cuerpo que es resistente al '''agua''' (IP68), su procesador Snapdragon 888 (o Exynos 2100), con 12 GB o 16 GB de RAM, ofrece una experiencia muy fluida y es el primer celular de la serie Galaxy S que es compatible con un S Pen, el stylus de Samsung.}}
+#* {{quote-journal|es|author=Brenda Goodman|title=Informe de los CDC advierte que se ha detectado la variante BA.2.86 en aguas residuales de EE.UU.|magazine=w:CNN en Español|url=https://cnnespanol.cnn.com/2023/08/23/cdc-variante-ba-2-86-aguas-residuales-estadounidenses-trax|date=2023-08-23|passage=Los CDC no dieron detalles sobre dónde se había recogido la muestra positiva de '''aguas''' residuales, pero dijeron que formaba parte de la vigilancia rutinaria a través de su Sistema Nacional de Vigilancia de Aguas Residuales.}}
+# [[body of water]]
+#: {{syn|es|cuerpo de agua}}
+# {{tcl|es|rain|id=Q7925}}
+#: {{syn|es|lluvia|aguacero}}
+# {{lb|es|archaic}} [[river]]; [[stream]]
+#: {{syn|es|río|arroyo}}
+# {{lb|es|slang|in the plural}} [[urine]]
+#: {{syn|es|orina}}
+#* {{quote-book|es|year=1915|author=Julio Vicuña Cifuentes|title=Mitos y Supersticiones Recogidos de la Tradición Oral Chilena|page=318|text=Toda médica o médico que se respeta, no pronuncia diagnóstico alguno sin tener a la vista las '''aguas''' del enfermo.|t=No self-respecting physician announces a diagnosis without taking into account the patient’s '''urine'''.}}
+# {{lb|es|Guatemala}} [[pop]], [[soda]] {{gloss|soft drink}}
+#: {{syn|es|soda|bebida<q:Chile>|gaseosa<q:El Salvador, Spain>|refresco<q:Mexico>}}
+#: {{ux|es|Voy a comprar algo de '''agua'''.|I’m gonna buy some '''pop'''.}}
+#: {{ux|es|Deme '''agua''' Pepsi.|Give me Pepsi ('''soda''').}}
+# {{lb|es|Canary|Latin America}} [[infusion]]
+#: {{syn|es|infusión}}
+
+=====Usage notes=====
+{{es-note-noun-f-starting-with-stressed-a}}
+* In Guatemala, since ''agua'' prototypically refers to a soft drink, the phrase {{m|es|agua pura}} is used to refer to water.
+
+=====Derived terms=====
+{{col|es|echar el agua
+|a la flor del agua|Agua Prieta
+|a pan y agua
+|agua bendita|aguas territoriales
+|agua blanda
+|agua caliente sanitaria|lo que el agua trae, el agua lleva
+|agua carbonatada
+|agua subterránea|aguas arriba|aguas abajo
+|agua con gas
+|agua corriente
+|agua de alfalfa
+|agua de ángeles
+|agua de cangrejo
+|agua de cerrajas
+|agua de coco
+|agua de Colonia
+|agua de Florida
+|agua de fuego
+|agua de grifo
+|agua de imbibición
+|agua de jamaica
+|agua de jeringa
+|agua de la llave
+|agua de litines
+|agua de lluvia
+|agua de mar
+|agua de mesa
+|agua de nieve
+|agua de pie
+|agua de remedio
+|agua de Seltz
+|agua de socorro
+|agua del amnios
+|agua del palo
+|agua del grifo
+|agua destilada
+|agua dulce
+|agua dura
+|agua embotellada
+|agua fresca
+|agua llovediza
+|agua manantial
+|agua mineral
+|agua mineralizada
+|agua negra
+|agua oxigenada
+|aguapanela
+|agua pasada
+|agua pasada no mueve molino
+|agua pesada
+|agua perra
+|agua potable
+|agua que no has de beber, déjala correr
+|agua salada
+|agua salobre
+|agua superficial
+|agua tónica
+|agua va
+|aguachile
+|aguamanil
+|aguamar
+|aguachirle
+|aguaje
+|agualluvias
+|aguamala
+|aguamarina
+|aguamiel
+|aguanieve
+|aguar
+|aguardiente
+|aguarrás
+|aguas
+|aguas blancas
+|aguas de creciente
+|aguas de menguante
+|aguas frescas
+|aguas mayores
+|aguas menores
+|aguas negras
+|aguas residuales
+|aguas termales
+|aguasal
+|Aguascalientes
+|aguatero
+|agüita
+|ajo y agua
+|al agua, patos
+|aprovechamiento de aguas
+|bajada de aguas
+|berro de agua
+|bota de agua
+|bolsa de agua caliente
+|buchón de agua
+|búfalo de agua
+|caballo de agua
+|caer como un baldado de agua fría
+|cama de agua
+|cambiar el agua al canario
+|cambiar el agua a las aceitunas
+|camelote de aguas
+|cañón de agua
+|ciclo del agua
+|claro como el agua
+|como agua para chocolate
+|como dos gotas de agua
+|como el aceite y el agua
+|como el agua de mayo
+|como pez en el agua
+|con el agua al cuello
+|cuerpo de agua
+|culebra de agua
+|descubrir el agua tibia
+|duraznillo de agua
+|dureza del agua
+|echar agua al mar
+|echar al agua
+|echar el pecho al agua
+|echarse al agua
+|en abril aguas mil
+|entre dos aguas
+|estar entre dos aguas
+|galleta de agua
+|gallineta de agua
+|guacharaca de agua
+|hacer agua
+|helecho de agua
+|hombre al agua
+|huevo pasado por agua
+|jacinto de agua
+|jarro de agua fría
+|lengua del agua
+|lenteja de agua
+|línea de agua
+|lirio de agua
+|llantén de agua
+|llevarse el gato al agua
+|manzana de agua
+|marca de agua
+|martillo de agua
+|más claro que el agua
+|medir el agua a los tamales
+|melón de agua
+|milhojas de agua
+|mirlo de agua
+|moto de agua
+|nadar entre dos aguas
+|nivel del agua
+|[[no callarse ni bajo el agua]]; [[no callarse ni debajo del agua]]
+|ojo de agua
+|oso de agua
+|paja de agua
+|palo de agua
+|pamplina de agua
+|paraguas
+|parteaguas
+|pedir el agua por señas
+|pera de agua
+|perro de agua
+|pipa de agua
+|piragua
+|pistola de agua
+|polla de agua
+|poner agua de por medio
+|por qué carga de agua
+|quedar en agua de borrajas
+|rata de agua
+|real de agua
+|redondita de agua
+|registro de aprovechamientos de aguas
+|reloj de agua
+|repollito de agua
+|sacar agua de las piedras
+|sacar polvo debajo del agua
+|salto de agua
+|tomar las aguas
+|trébol de agua
+|tromba de agua
+|vía de agua
+}}
+
+=====Related terms=====
+{{col|es
+|acuario<t:aquarium, Aquarius>
+|acuático<t:aquatic><ll:relational>
+|acuoso<t:aqueous, watery><ll:relational>
+|acueducto<t:aqueduct>
+|aguacero<t:downpour>
+|aguado<t:watery>
+|aguador<t:water carrier, water seller>
+|aguaducho<t:current>
+|aguasal<t:salt water>
+|aguoso<t:aqueous, watery><ll:relational>
+|ácueo <t:aqueous><ll:relational>
+|aguacha  <t:cold drizzle or bad water>
+|aguachento <t:watery>
+|acuícola <t:aquatic>
+|acuátil <t:aquatic><ll:relational>
+|aguanoso <t:watery>
+|aguazoso <t:watery>
+|hídrico <ll:relational>
+}}
+
+=====Descendants=====
+{{top2}}
+* {{desc|cbk|agua}}
+* {{desc|mue|awa}}
+* {{desc|pln|agua}}
+* {{desc|pap|awa}}
+* {{desc|ch|agua|bor=1}}
+* {{desc|hnn|agwa|bor=1}}
+* {{desc|hil|agwa|bor=1}}
+* {{desc|tl|agwa|bor=1}}
+{{bottom}}
+
+===Etymology 2===
+{{nonlemma}}
+
+====Verb====
+{{head|es|verb form}}
+
+# {{es-verb form of|aguar}}
+
+===Further reading===
+* {{R:es:DRAE}}
+
+{{C|es|Beverages|Water}}
+
+==Swahili==
+
+===Etymology===
+{{inh+|sw|bnt-pro}}. <!-- BLR 819 -->
+
+===Pronunciation===
+* {{audio|sw|Sw-ke-agua.flac|a=Kenya}}
+
+===Verb===
+{{sw-verb}}
+
+# to [[divine]], [[foretell]], [[predict]]
+
+====Conjugation====
+{{sw-conj}}
+
+====Derived terms====
+{{sw-der|nom=aguzi|nom2=uaguaji|nom3=uaguzi}}

@@ -1,78 +1,92 @@
 # pywiktionary
+<!-- agent-hint
+covers: what the package does, install, one example, links
+source: pywiktionary/__init__.py, pywiktionary/entry.py, pyproject.toml
+generated: no
+verify: python ../.github/scripts/check_examples.py
+see: docs/index.md
+-->
 
-Typed Python client for the **English Wiktionary MediaWiki API**
-(`en.wiktionary.org`). It reads pages **directly from the API** (`/w/api.php`)
-and parses the wikitext into dataclasses — a multilingual **IPA / pronunciation
-corpus for TTS and phonemics**.
-
-One spelling can be many languages at once. Per language section the client
-captures:
-
-- **IPA** transcriptions (from `{{IPA|lang|/…/}}`) with dialect/accent labels;
-- **audio** recordings (from `{{audio|lang|file}}`);
-- **parts of speech** and their **definitions**;
-- the **etymology** prose.
+pywiktionary reads pages of the English Wiktionary through its MediaWiki API. It gives the IPA, the audio files, the parts of speech, the definitions and the etymology of each language section of a page.
 
 ## Install
 
+Python 3.11 or later. Install from a clone. Do not install `pywiktionary` from PyPI: that is another project.
+
 ```bash
-pip install pywiktionary
-pip install pywiktionary[stealth]   # adds curl-cffi TLS impersonation
-pip install pywiktionary[test]      # adds pytest
+git clone https://github.com/LeMetadatarr/pywiktionary
+cd pywiktionary
+uv venv
+source .venv/bin/activate
+uv pip install --prerelease=allow .
 ```
 
-## 30-second tour
+The extra `stealth` adds `curl_cffi`, for the TLS fingerprint of a browser.
+
+## Use
+
+This code sends requests to `en.wiktionary.org`.
+
+```py
+import pywiktionary as wikt
+
+entry = wikt.get_word("agua", "Spanish")
+print(entry.ipa, entry.pos)
+```
+
+## Without the network
+
+A transport of its own gives the page. This page is made up, and nothing goes to the site.
 
 ```python
 import pywiktionary as wikt
 
-# One language section of a word
-en = wikt.get_word("water", "English")
-print(en.ipa)          # ['/ˈwɔ.tɚ/', '[ˈwɔ.ɾɚ]', '/ˈwɑ.tɚ/', ...]
-print(en.pos)          # ['Noun', 'Verb']
-for a in en.audio:
-    print(a.accent, a.url)
+TEXT = """==English==
+===Pronunciation===
+* {{IPA|en|/mʌɡ/|a=UK}}
+* {{audio|en|made-up.ogg|a=UK}}
+===Noun===
+{{en-noun}}
 
-# Every language on the page
-w = wikt.get_page("water")
-print(w.languages)     # ['English', 'Afrikaans', 'Dutch', 'French', ...]
+# A [[cup]] with a handle.
+"""
 
-# Search the title index
-wikt.search("pronunciation", limit=5)
+
+class MadeUp(wikt.Transport):
+    def get_json(self, **params):
+        return {"parse": {"wikitext": TEXT}}
+
+
+entry = wikt.get_word("mug", "English", transport=MadeUp())
+print(entry.ipa, entry.pos, entry.definitions)
+print(entry.audio[0].accent, entry.audio[0].filename)
+print(wikt.entry_to_extra(entry)["wiktionary_id"])
 ```
 
-## What you can fetch
-
-| Function | Returns | Source |
-|---|---|---|
-| `get_word("water", "English")` | `LanguageEntry` / `None` | one language section |
-| `get_page("water")` | `Word` / `None` | every language section |
-| `search("ipa", limit=10)` | `List[str]` | MediaWiki title search |
-| `random_words(count=10)` | `List[str]` | random titles (corpus seeding) |
-
-A `LanguageEntry` carries `pronunciations: List[Pronunciation]`,
-`audio: List[Audio]`, `senses: List[Sense]` (POS + definitions) and
-`etymology`, with `ipa` / `pos` / `definitions` convenience accessors.
-
-## Pronunciation corpus
-
-```python
-from pywiktionary import dataset
-dataset.build_corpus("corpus", ["water", "fire", "agua"], delay=1.0)
+```text
+['/mʌɡ/'] ['Noun'] ['A cup with a handle.']
+UK made-up.ogg
+mug#English
 ```
-
-Two Hugging-Face-shaped JSONL configs: `pronunciations`
-(`word, lang, ipa[], audio[]`) and `entries` (the fuller lexical record). See
-[docs/dataset.md](docs/dataset.md).
 
 ## Documentation
 
-- [docs/quickstart.md](docs/quickstart.md) — the essentials
-- [docs/api.md](docs/api.md) — every function and model field
-- [docs/pronunciation.md](docs/pronunciation.md) — how IPA and audio are parsed
-- [docs/transport.md](docs/transport.md) — transport modes / anti-bot / Wayback
-- [docs/dataset.md](docs/dataset.md) — the dataset configs this client produces
-- [docs/metadatarr.md](docs/metadatarr.md) — bridging entries into `ExternalIds.extra`
+| Page | Content |
+| :--- | :--- |
+| [Index](docs/index.md) | The reading order |
+| [Quickstart](docs/quickstart.md) | Words, pages, search |
+| [Reference](docs/api.md) | Functions and models |
+| [Pronunciation](docs/pronunciation.md) | Which IPA and audio come out |
+| [Transport](docs/transport.md) | Modes and variables |
+| [Dataset](docs/dataset.md) | JSONL export |
+| [External ids](docs/external_ids.md) | Ids for other systems |
 
-Runnable, numbered scripts live in [examples/](examples/). Source, licensing
-and limits are in [PROVENANCE.md](PROVENANCE.md).
+[`examples/`](examples/) has numbered scripts. [PROVENANCE.md](PROVENANCE.md) has the source and the licences of the texts.
+
+## Terms
+
+You are responsible for the terms of Wiktionary.
+
+## Licence
+
+Apache-2.0.

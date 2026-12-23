@@ -1,0 +1,246 @@
+{{also|Eau|EAU|ÉAU|-eau}}
+==English==
+
+===Etymology 1===
+{{word|en|ine|h₂ékʷeh₂}}
+From {{inh|en|enm|ea}}, {{m|enm|eo}}, from {{inh|en|ang|ēa|t=running water, water, stream, river}}, from {{inh|en|gem-pro|*ahwō|t=waters, river}}, from {{inh|en|ine-pro|*h₂ekʷeh₂|t=water, flowing water}}. Compare {{cog|en|aqua}}. Compare {{m|en|ea}}, {{m|en|yeo}}. Related to, and spelling influenced by, but not derived from {{ncog|fr|eau||water}}.
+
+====Pronunciation====
+* {{IPA|en|/juː/}}
+* {{audio|en|LL-Q1860 (eng)-Vealhurl-eau.wav|a=Southern England}}
+* {{homophones|en|ewe|u|yew|you|;|hew|hue|Hugh<aa:h-dropping>}}
+* {{rhymes|en|uː|s=1}}
+
+====Noun====
+{{en-noun}}
+
+# {{lb|en|Lincolnshire}} {{alt form|en|ea}}.
+
+=====Usage notes=====
+* Present in several river names in Lincolnshire. See {{w|List of waterways in Lincolnshire}}
+
+=====Related terms=====
+* {{l|en|ea}}
+* {{l|en|Eau}}
+* {{l|en|yeo}}
+
+====See also====
+{{col2|en|title=etymologically unrelated terms|eau Créole|eau de cologne|eau de luce|eau de nil|eau de vie|eau forte|eau de parfum}}
+
+===Etymology 2===
+From {{bor|en|fr|eau}}, from {{der|en|frm|[[eau]], [[eaue]]}}, from {{der|en|fro|ewe}}, {{m|fro|euwe}}, {{m|fro|egua||water}}, from {{der|en|la|aqua||water}}, from {{der|en|ine-pro|*h₂ekʷeh₂||water, flowing water}}. {{doublet|en|aqua}}.
+
+====Pronunciation====
+* {{IPA|en|a=GA|/oʊ/}}
+
+====Noun====
+{{en-noun|-}}
+
+# [[water|Water]].
+
+===References===
+* {{R:Merriam-Webster Online}}
+* {{R:Online Etymology Dictionary}}
+* {{R:OED Online}}
+
+===Anagrams===
+* {{anagrams|en|a=aeu|EUA|U.A.E.|UAE|UEA|Uea}}
+
+==Bariai==
+
+===Etymology===
+From Proto-Ngero *''i-om'' (compare {{cog|mmt|-}} ''yu''), although the precise form of this word, like {{cog|kvc|-}} and {{cog|khl|-}} ''[[veao]]'', is unexplained.<ref>{{R:poz-oce:Ross:1988}}, page 164: PNg *''i-om'' > Malai ''yom'', Gitua ''yum'', Malalamai ''yu'' (the forms Kove ''veao'' and Bariai ''eau'' are unexplained).</ref>
+
+===Pronunciation===
+* {{IPA|bch|/ˈeɑu/|[ˈe̯ɑu̯]}}
+
+===Noun===
+{{head|bch|noun}}
+
+# [[water]]
+
+====Derived terms====
+* {{l|bch|eau-eai||in the water}} {{IPAchar|/eɑu.eɑi/|[ˈe̯ɑu̯.i̯ɑi̯]}}
+
+===References===
+* Steve Gallagher, Peirce Baehr, ''Bariai Grammar Sketch'' (2005)
+<references/>
+
+==French==
+
+===Etymology===
+{{etymon|fr|:inh|frm:eau}}
+{{inh+|fr|frm|[[eau]], [[eaue]]}}, from {{inh|fr|fro|ewe}}, {{m|fro|euwe}}, {{m|fro|egua||water}}, from {{inh|fr|la|aqua||water}}, from {{inh|fr|ine-pro|*h₂ekʷeh₂||water, flowing water}}. See also {{m|en|ea}}.
+
+{{col-top|2|cog}}
+See also {{cog|roa-ang|ave}}, {{m|roa-ang|eive}}, {{m|roa-ang|ève}}, {{m|roa-ang|ieau}}, {{cog|an|augua}}, {{cog|rup|apã}}, {{cog|ast|agua}}, {{cog|roa-bbn|aïe}}, {{m|roa-bbn|aigue}}, {{cog|roa-brg|eâ}}, {{cog|gme-bur|eai}}, {{cog|ca|aigua}}, {{cog|roa-cha|aive}}, {{m|roa-cha|ève}}, {{cog|co|acqua}}, {{cog|roa-fcm|âve}}, {{cog|frp|aigva}}, {{m|frp|égoua}}, {{m|frp|éva}}, {{cog|fur|aghe}}, {{cog|gl|auga}}, {{cog|roa-gal|aèv}}, {{m|roa-gal|ève}}, {{m|roa-gal|iao}}, {{m|roa-gal|iau}}, {{cog|ruo|åpe}}, {{cog|it|acqua}}, {{cog|lij|ægoa}}, {{m|lij|ægua}}, {{cog|lmo|acqua}}, {{m|lmo|agua}}, {{m|lmo|aqua}}, {{cog|roa-lor|aoue}}, {{cog|ruq|apu}}, {{cog|nap|acqua}}, {{cog|nrf|iâo}}, {{cog|oc|aiga}}, {{m|oc|aigue}}, {{cog|ang|ēa||flowing water, stream, river}}, {{cog|roa-orl|iau}}, {{cog|pcd|iau}}, {{m|pcd|ieau}}, {{cog|pms|aqua}}, {{m|pms|eva}}, {{cog|roa-poi|ève}}, {{cog|pt|água}}, {{cog|ro|apă}}, {{cog|sc|abba}}, {{cog|scn|acqua}}, {{m|scn|eva}}, {{cog|es|agua}}, {{cog|vec|acua}}, {{cog|wa|aiwe}}.
+{{col-bottom}}
+
+===Pronunciation===
+* {{fr-IPA}}
+* {{audio|fr|Fr-eau.ogg|text=de l'eau}}
+* {{audio|fr|LL-Q150 (fra)-DSwissK-eau.wav|a=<<Switzerland>> (<<Valais>>)}}
+* {{audio|fr|LL-Q150 (fra)-GrandCelinien-eau.wav|a=<<France>> (<<Paris>>)}}
+* {{audio|fr|LL-Q150 (fra)-Lepticed7-eau.wav|a=<<France>> (<<Toulouse>>)}}
+* {{audio|fr|LL-Q150 (fra)-LoquaxFR-eau.wav|a=<<France>> (<<Vosges>>)}}
+* {{audio|fr|LL-Q150 (fra)-Mecanautes-eau.wav|a=France}}
+* {{audio|fr|LL-Q150 (fra)-Opsylac-eau.wav|a=<<France>> (<<Grenoble>>)}}
+* {{audio|fr|LL-Q150 (fra)-Penegal-eau.wav|a=<<France>> (<<Vosges>>)}}
+* {{audio|fr|LL-Q150 (fra)-Poslovitch-eau.wav|a=<<France>> (<<Vosges>>)}}
+* {{audio|fr|LL-Q150 (fra)-T. Le Berre-eau.wav|a=<<France>> (<<Hérault>>)}}
+* {{audio|fr|LL-Q150 (fra)-WikiLucas00-eau.wav|a=<<France>> (<<Lyon>>)}}
+* {{audio|fr|LL-Q150 (fra)-X-Javier-eau.wav|a=<<France>> (<<Massy>>)}}
+* {{rhymes|fr|o|s=1}}
+* {{homophones|fr|au|aux|aulx|eaux|haut|hauts|ho|o|ô|oh|os}}
+
+===Noun===
+{{fr-noun|f}}
+
+# [[water]], a [[liquid]] that is [[transparent]], [[colorless]], [[odorless]]{{,}} and [[tasteless]] in its pure form, the primary constituent of [[lake]]s, [[river]]s, [[sea]]s{{,}} and [[ocean]]s
+#: {{ux|fr|Il buvait un verre d’'''eau''' fraîche.|He drank a cool glass of '''water'''.}}
+#: {{ux|fr|L’'''eau''' de mer et l’'''eau''' de rivière n’ont pas la même teneur en sel et n’abritent donc pas les mêmes poissons.|Sea '''water''' and river '''water''' do not have the same salt content and thus do not harbor the same fish.}}
+#* {{quote-text|fr|year=1951|title=First Congress on Irrigation and Drainage. Transactions|volume=2|page=149
+|passage=L'alteration de l′'''eau''' du lac par l'effect des courants du fond vers la surface semble s'expliquer par le fait, que le courant à densité avait une temperature plus élevée que les couches inférieures et moyennes du lac.|t=The alteration of the lake's '''water''' by the effect of the current from the bottom to the surface seems to be explained by the fact that the density current had a higher temperature than the inferior and medium layers of the lake.}}
+# In particular, [[rain]]
+#: {{ux|fr|Si le vent dure, nous aurons de l’'''eau'''.|If the wind persists, we will have '''rain'''.}}
+# {{lb|fr|chemistry}} the chemical compound with molecular formula H<sub>2</sub>O existing in the form of [[ice]], [[liquid water]] or [[steam]]
+#: {{ux|fr|L’'''eau''' se durcit par le froid et se vaporise par la chaleur.|'''Water''' hardens with cold and vaporises with heat.}}
+# Natural liquid quantities or expanses
+#: {{ux|fr|Le soir, ils se baignaient dans les '''eaux''' du lac Titicaca.|In the evening, they bathed in the '''waters''' of Lake Titicaca.}}
+# Fluids such as sweat, formed and found in the body of man or animal
+#: {{ux|fr|Les vésicatoires font des ampoules pleines d’'''eau'''.|Vesicants make blisters full of '''fluid'''.}}
+#: {{ux|fr|L’'''eau''' m'en vint à la bouche.|That made my mouth '''water'''.}}
+#: {{ux|fr|Il s’est échauffé à courir, il est tout en '''eau'''.|He warmed up to run. He's all '''sweaty'''.}}
+
+====Derived terms====
+{{col3|fr
+|moulin à eau
+|nager entre deux eaux
+|rat d'eau
+|sortir la tête de l'eau
+|suer sang et eau
+|eau de surface
+|eau à ressort
+|eaux usées
+|mettre l'eau à la bouche
+|canon à eau
+|poche des eaux
+|dégât des eaux
+|eau de rose
+|eau de surface
+|eau de vaisselle
+|araignée d'eau
+|au fil de l'eau
+|bataille d'eau
+|boire le vin de l'étrier
+|chasse d'eau
+|chat échaudé craint l'eau froide
+|château d'eau
+|chien d'eau
+|chute d'eau
+|clair comme de l'eau de roche
+|comme deux gouttes d'eau
+|comme un poisson dans l'eau
+|cours d'eau
+|cycle de l'eau
+|eau à ressort
+|eau de source
+|eau de Javel
+|eau de mer
+|eau de Cologne
+|eau de Seltz
+|eau de toilette
+|eau douce
+|eau du robinet
+|eau dure
+|eau gazeuse
+|eau oxygénée
+|eau pétillante
+|eau plate
+|eau lourde
+|eau régale
+|eau tonique
+|eaux territoriales
+|eau micellaire
+|eau minérale
+|eaux grises
+|eaux usées
+|encens d'eau
+|faire eau
+|goutte d'eau dans l'océan
+|iris d'eau
+|jeter le bébé avec l'eau du bain
+|la goutte d'eau qui fait déborder le vase
+|ligne de partage des eaux
+|marée de morte eau
+|melon d'eau
+|ne pas avoir inventé l'eau chaude
+|œufs dans l'eau
+|pêcher en eau trouble
+|perdre les eaux
+|plan d'eau
+|point d'eau
+|porter de l'eau à la rivière
+|poule d'eau
+|prendre l'eau
+|se jeter à l'eau
+|se noyer dans un verre d'eau
+|tant va la cruche à l'eau qu'à la fin elle se brise
+|tant va la cruche à l'eau qu'à la fin elle se casse
+|tempête dans un verre d'eau
+|tirant d'eau
+|tomber à l'eau
+|vapeur d'eau
+|vivre d'amour et d'eau fraiche
+|voie d'eau
+|y avoir de l'eau dans le gaz
+}}
+
+====Descendants====
+* {{desc|gcf|dlo}}
+* {{desc|gcr|dilo}}
+* {{desc|ht|dlo}}
+* {{desc|kmv|djilo|dlo}}
+* {{desc|lou|dolo|alts=1}}
+* {{desc|mfe|dilo}}
+* {{desc|crs|delo}}
+* {{desc|cks|delo|dolo}}
+
+===Further reading===
+* {{R:fr:TLFi}}
+
+{{cln|fr|nouns with irregular gender}}
+
+==Middle French==
+
+===Alternative forms===
+* {{alter|frm|eaue}}
+
+===Etymology===
+{{etymon|frm|:inh|fro:ewe<id:water>}}
+From {{inh|frm|fro|euwe}}, {{m|fro|ewe}}, {{m|fro|egua}}, from {{inh|frm|la|aqua}}.
+
+===Pronunciation===
+{{rfp|frm|}}
+
+===Noun===
+{{frm-noun|f|pl2=eaux}}
+
+# [[water]]
+
+====Descendants====
+* {{desc|fr|eau}} {{see desc}}
+
+==Old English==
+
+===Noun===
+{{ang-noun|f|head=ēau}}
+
+# {{alternative form of|ang|ǣ}}
+
+==Romansh==
+
+===Pronoun===
+{{head|rm|pronoun}} {{tlb|rm|Puter}}
+
+# {{altform|rm|jau|t=[[I]]}}

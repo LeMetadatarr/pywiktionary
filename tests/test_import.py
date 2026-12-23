@@ -12,6 +12,8 @@ def test_public_api():
 
 
 def test_version():
+    from importlib.metadata import version
+
     import pywiktionary
 
-    assert pywiktionary.__version__ == "0.0.1a1"
+    assert pywiktionary.__version__ == version("pywiktionary")

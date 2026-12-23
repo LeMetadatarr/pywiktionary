@@ -1,68 +1,37 @@
-# Pronunciation parsing
+# Pronunciation
+<!-- agent-hint
+covers: literal IPA, template expansion, audio
+source: pywiktionary/_parse.py, pywiktionary/_template_ipa.py
+generated: no
+verify: python ../.github/scripts/check_examples.py
+see: api.md
+-->
 
-The whole point of this client is the pronunciation signal. Here is exactly
-what it captures and how.
+## Literal IPA
 
-## IPA
-
-Wiktionary writes IPA with the `{{IPA}}` template:
-
-```
+```text
 {{IPA|en|/ˈwɔ.tɚ/|[ˈwɔ.ɾɚ]|a=non-cot-caught}}
 ```
 
-- the first positional arg is the **language code** (dropped);
-- each following positional arg that starts with `/` or `[` is a
-  **transcription** — `/…/` phonemic, `[…]` phonetic;
-- the `a=` (or `accent=`) named arg is the **dialect / region label**.
+Each argument that starts with `/` or `[` is one `Pronunciation`. `a=` or `accent=` is its accent. An accent that another template gives is not read. All `IPA` templates of the language section are read.
 
-Each transcription becomes one `Pronunciation`:
+## IPA of a language template
 
-```python
-en = wikt.get_word("water", "English")
-for p in en.pronunciations:
-    print(p.ipa, "phonemic" if p.phonemic else "phonetic", p.accent)
-```
+Many languages have a template that makes the IPA from the spelling, for example `es-pr`, `ru-IPA` or `fr-IPA`. When a pronunciation section has no literal IPA and has a template with a name of the form `<code>-IPA`, `<code>-pr`, `<code>-pron`, `<code>-p` or `<code>-pronunciation` (for example `pl-p` and `fi-pronunciation`), `get_word` and `get_page` send that section to the API (`action=expandtemplates`) and read the IPA of the reply. A template with another name is not sent, and `ipa` is empty.
 
-A single `{{IPA}}` call can hold several transcriptions under one accent — each
-is emitted separately, all sharing that accent. Named params the model does not
-track (`qual=`, `ref=`, `note=`, …) are ignored. The entire language section is
-scanned, so per-etymology pronunciation blocks are all collected.
-
-> Some languages render pronunciation from spelling via a language-specific
-> template (e.g. `{{es-IPA}}`, `{{ru-IPA}}`) rather than an explicit `{{IPA}}`.
-> Those produce no transcription string in the wikitext, so they are not
-> captured — this client reports only the IPA actually present in the source.
+- These results have no accent.
+- Each section with the heading `Pronunciation`, with or without a number (`Pronunciation 1`, `Pronunciation 2a`), that has such a template and no literal IPA is sent, with one request each. A numbered section includes its subsections. When the entry has no literal IPA and no such section has a template, the whole language section is sent.
+- The values of the templates come after the literal ones.
+- A section whose request fails gives no values. No error is raised, and the package logs a warning.
+- Text that the template marks as IPA without `/` or `[` can also come out, with `phonemic=False`.
 
 ## Audio
 
-Audio recordings come from `{{audio}}`:
-
-```
+```text
 {{audio|en|En-uk-water.ogg|a=RP}}
 ```
 
-- positional arg 1 is the language code (dropped);
-- positional arg 2 is the **file name** on Wikimedia Commons;
-- `a=` is the dialect label.
+The file name gives `Audio.url`, a `Special:FilePath` link on `en.wiktionary.org`. The client does not get the file.
 
-Each becomes an `Audio` whose `url` is a `Special:FilePath/<file>` link that
-redirects to the actual media host (so the URL is stable and language-neutral):
-
-```python
-for a in en.audio:
-    print(a.accent, a.filename, a.url)
-```
-
-## Convenience accessors
-
-`LanguageEntry.ipa` is the flat list of transcription strings — handy for
-quickly building a `(word, lang) -> [ipa]` table:
-
-```python
-en = wikt.get_word("water", "English")
-print(en.ipa)        # ['/ˈwɔ.tɚ/', '[ˈwɔ.ɾɚ]', ...]
-```
-
-This is exactly the shape the [`pronunciations` dataset config](dataset.md)
-exports.
+---
+[← Prev](api.md) · [Home](index.md) · [Next →](transport.md)

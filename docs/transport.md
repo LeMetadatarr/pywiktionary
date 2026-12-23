@@ -1,56 +1,38 @@
 # Transport
+<!-- agent-hint
+covers: modes, arguments, environment variables
+source: pywiktionary/transport.py
+generated: no
+verify: python ../.github/scripts/check_examples.py
+see: api.md
+-->
 
-Every request goes through the org transport
-`unblock_requests.CloudflareSession` — a drop-in `requests.Session` subclass —
-wrapped by `pywiktionary.Transport`. The Wiktionary MediaWiki API is a clean
-JSON endpoint, so a bypass is rarely needed, but the same transport gives you
-TLS impersonation, a FlareSolverr proxy and an Internet-Archive fallback for
-free.
+`Transport` wraps one `CloudflareSession` of [unblock_requests](https://github.com/LeMetadatarr/unblock_requests). It adds `format=json` and `formatversion=2`, sets a `User-Agent` with the name of the package. A direct request has a timeout of 30 seconds. A request through the FlareSolverr server has the time for one solve and 30 seconds more: 90 seconds at the start.
 
-## Modes
+| Mode | How a request goes out |
+| :--- | :--- |
+| `curl_cffi` (default) | with the TLS fingerprint of a browser when `curl_cffi` is installed, else with `requests` |
+| `requests` | with `requests` |
+| `wayback` | the last copy of the Internet Archive |
+| `flaresolverr` | through a FlareSolverr server |
 
-| Mode | What it does |
-|---|---|
-| `curl_cffi` *(default)* | live fetch with Chrome TLS impersonation when the `stealth` extra is installed, else plain `requests` |
-| `requests` | live fetch with plain `requests` |
-| `wayback` | fetch the latest Internet Archive snapshot |
-| `flaresolverr` | fetch through a FlareSolverr proxy |
-
-## Configuring
-
-Explicit kwargs win over environment variables.
-
-```python
+```py
 import pywiktionary as wikt
 
-# pin a mode
-client = wikt.Wiktionary(transport="requests")
-
-# force the Internet Archive
-client = wikt.Wiktionary(wayback=True)
-
-# route through a FlareSolverr instance
-client = wikt.Wiktionary(flaresolverr_url="http://192.168.1.116:8191")
-
-# share one Transport across calls
-t = wikt.Transport(mode="curl_cffi")
-en = wikt.get_word("water", "English", transport=t)
+wikt.Wiktionary(transport="requests")
+wikt.Wiktionary(wayback=True)
+wikt.Wiktionary(flaresolverr_url="http://localhost:8191")
+wikt.Transport(mode="curl_cffi", wayback_fallback=True)
 ```
 
-## Environment fallbacks
-
-Prefix `PYWIKTIONARY_`:
-
 | Variable | Meaning |
-|---|---|
-| `PYWIKTIONARY_TRANSPORT` | default mode |
-| `PYWIKTIONARY_FLARESOLVERR_URL` | FlareSolverr base URL |
-| `PYWIKTIONARY_FLARESOLVERR_TIMEOUT` | per-request solve budget (ms) |
-| `PYWIKTIONARY_WAYBACK_FALLBACK` | fall back to the archive on a live failure |
+| :--- | :--- |
+| `PYWIKTIONARY_TRANSPORT` | Mode |
+| `PYWIKTIONARY_FLARESOLVERR_URL` | Server address, which also selects `flaresolverr` |
+| `PYWIKTIONARY_FLARESOLVERR_TIMEOUT` | Milliseconds, 60,000 by default |
+| `PYWIKTIONARY_WAYBACK_FALLBACK` | Use the archive when the live request fails |
 
-## Politeness
+An argument wins over a variable. Another mode name in `mode=` raises `ValueError`.
 
-The MediaWiki API is shared infrastructure. A descriptive `User-Agent` is set
-automatically. For bulk crawls use `dataset.build_corpus(..., delay=…)` (a
-delay between pages) rather than a tight loop, and prefer a single shared
-`Transport` so the session and any solved challenge are reused.
+---
+[← Prev](pronunciation.md) · [Home](index.md) · [Next →](dataset.md)

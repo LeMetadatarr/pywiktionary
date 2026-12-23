@@ -1,0 +1,565 @@
+{{also|Appendix:Variations of "cane"}}
+==English==
+
+===Etymology===
+{{etymon|en|:inh|enm:cane<id:stem>|id=grass|tree=1}}
+From {{inh|en|enm|cane}}, {{m|enm|canne}}, from {{der|en|fro|cane|t=sugar cane}}, from {{der|en|la|canna|t=reed}}, from {{der|en|grc|κάννα}}, from {{der|en|akk|qanûm|𒄀|t=reed|tr=qanû}}. {{doublet|en|canna|kaneh}}. Related to {{m|en|channel}} and {{m|en|canal}}.
+
+===Pronunciation===
+* {{IPA|en|/keɪn/}}
+* {{audio|en|en-us-cane.ogg|a=US|IPA=[kʰẽːn]}}
+* {{rhymes|en|eɪn|s=1}}
+* {{homophones|en|Cain}}
+
+===Noun===
+{{en-noun|~}}
+
+# A [[plant]] with simple [[stems]], like [[bamboo]] or [[sugar cane]], or the stem thereof:
+## {{lb|en|uncountable}} The slender, flexible main [[stem]] of a plant such as [[bamboo]], including many species in the grass family {{taxfmt|Gramineae|family}}.
+##: {{syn|en|stem|stalk|q3=of a tree|trunk}}
+## {{lb|en|uncountable}} The plant itself, including many species in the grass family {{taxfmt|Gramineae|family}}; a [[reed]].
+##: {{syn|en|reed}}
+## {{lb|en|uncountable}} [[sugar cane|Sugar cane]].
+##: {{syn|en|molasses cane}}
+##* {{RQ:Bindloss Dust of Conflict|chapter=7|passage=Still, a dozen men with rifles, and cartridges to match, stayed behind when they filed through a white aldea lying silent amid the '''cane''', and the Sin Verguenza swung into slightly quicker stride.}}
+## {{lb|en|US|Southern}} [[maize|Maize]] or, rarely, [[sorghum]], when such plants are processed to make [[molasses]] ([[treacle]]) or sugar.
+# The stem of such a plant adapted for use as a tool:
+## {{lb|en|countable}} A short [[rod]] or [[stick]], traditionally of wood or bamboo, used for [[corporal punishment]].
+##: {{syn|en|rod|switch}}
+##* {{RQ:Lindsay Redheap|page=123|passage=He stalked behind her simple narrative, a kill-joy parent, hasty, intolerant, keeping a special '''cane''' to enforce the authority of his sadistic God[.]}}
+## {{lb|en|with "the"}} Corporal punishment by beating with a cane.
+##: {{syn|en|a [[caning]]|six of the best|whipping|cuts}}
+##: {{ux|en|The teacher gave his student the '''cane''' for throwing paper.}}
+## A lance or dart made of cane.
+##* {{quote-text|en|year=1670|author=w:John Dryden|title=w:The Conquest of Granada
+|passage=Judgelike thou sitt'st, to praise or to arraign / The flying skirmish of the darted '''cane'''.}}
+# A rod-shaped tool or device, resembling the stem of the plant:
+## {{lb|en|countable}} A strong short [[staff]] used for support or decoration during walking; a [[walking stick]].
+##: {{syn|en|staff|walking stick}}
+##: {{ux|en|After breaking his leg, he needed a '''cane''' to walk.}}
+##* {{RQ:Orczy Miss Elliott|chapter=The Ayrsham Mystery|passage=The '''cane''' was undoubtedly of foreign make, for it had a solid silver ferrule at one end, which was not English hall–marked.}}
+##* {{RQ:Lincoln Pratt's Patients|chapter=10|passage=Men that I knew around Wapatomac didn't wear high, shiny plug hats, nor yeller spring overcoats, nor carry '''canes''' with ivory heads as big as a catboat's anchor, as you might say.}}
+##* {{quote-journal|en|author=Kamala Thiagarajan|title=Women who are blind play a critical role in identifying possible breast cancers|date=2024-9-8|url=https://www.npr.org/sections/goats-and-soda/2024/09/08/g-s1-15690/breast-cancer-tumors-women-blind|journal=[[w:NPR|NPR]]|text=She was given mobility training as well — she uses a white '''cane''' to make her way independently to the hospital and asks for help to navigate traffic-ridden roads if she needs it. The effort is worth it.}}
+## {{lb|en|countable|glassblowing}} A length of colored and/or patterned glass rod, used in the specific [[glassblowing]] technique called [[caneworking]].
+## {{lb|en|countable}} A long [[rod]] often [[collapsible]] and commonly white (for visibility to other persons), used by [[vision impaired]] persons for guidance in determining their [[course]] and for probing for [[obstacle]]s in their path.
+##: {{syn|en|blind man's cane|white cane}}
+# {{lb|en|uncountable}} [[split|Split]] [[rattan]], as used in [[wickerwork]] and [[basketry]].
+#* {{RQ:Allingham China Governess|chapter=1|passage=The bed was the most extravagant piece. Its graceful '''cane''' halftester rose high towards the cornice and was so festooned in carved white wood that the effect was positively insecure, as if the great couch were trimmed with icing sugar.}}
+# A local European measure of length; the [[canna]].
+
+====Derived terms====
+{{col3|en
+|bamboo cane|caneball|caneboard|canebrake|canecutter|canefruit|canegrass|canegrub|caneland|caneless
+|canelike,cane-like
+|caneology|caner|caneware|canework|canite|cany|dumbcane|recane|rivercane|blind man's cane
+|{{vern|cane apple}} ({{taxfmt|Arbutus unedo|species}})
+|{{vern|cane ash}} ({{taxlink|Fraxinus americana|species}})
+|{{vern|cane borer}} ({{taxlink|Oberea bimaculata|species}})
+|cane cutter
+|cane gall|cane beetle|cane fu
+|[[cane grass]] (esp. {{taxlink|Glyceria ramigera|species}})
+|{{vern|cane grub}} (esp. {{taxlink|Dermolepida albohirtum|species}})
+|{{vern|cane killer}} ({{taxlink|Melasma melampyroides|species}})
+|cane knife
+|[[cane rat]] ({{taxfmt|Thryonomys|genus}} spp.)
+|cane rust
+|cane sugar
+|cane syrup
+|[[cane toad]] ({{taxfmt|Rhinella marina|species}})
+|caneworking
+|floricane
+|[[giant cane]], {{vern|great cane}} ({{taxlink|Arundinaria gigantea|species}})
+|[[lawyer cane]] ({{taxlink|Calamus australis|species}})
+|macaroni cane
+|{{vern|maiden cane}} ({{taxlink|Panicum hemitomon|species}})
+|primocane
+|probing cane
+|[[sugar cane]] ({{taxfmt|Saccharum officinarum|species}})
+|walking cane
+|white cane
+|candy cane|
+|[[cane beardgrass]] ({{taxlink|Bothriochloa barbinodis|species}})|[[cane bluestem]] ({{taxlink|Bothriochloa barbinodis|species}})
+|cane brake
+|cane carter
+|cane field,canefield
+|cane juice
+|cane piece
+|cane train
+|[[dumb cane]] ({{taxlink|Dieffenbachia seguine|species}})
+|[[hill cane]] ({{taxlink|Arundinaria appalachiana|species}})
+|{{vern|large cane}} ({{taxlink|Arundinaria gigantea|species}})
+|[[Malacca cane]] ({{taxlink|Calamus scipionum|species}})
+|plant-cane
+|{{vern|rattan cane}} (''{{ll|mul|Calamus}}'' spp.)
+|ribbon cane
+|{{vern|river cane}} ({{taxlink|Arundinaria gigantea|species}})
+|Santa's cane
+|{{vern|small cane}} ({{taxlink|Arundinaria tecta|species}})
+|{{vern|snake cane}} ({{taxlink|Kunthia montana|species}})
+|sugar-cane
+|{{vern|sweet cane}}
+|[[switch cane]] ({{taxlink|Arundinaria tecta|species}}, {{taxlink|Arundinaria gigantea|species}})
+|sword cane}}
+
+====Translations====
+{{trans-top|slender flexible stem of plants such as bamboo}}
+* Afrikaans: {{t+|af|riet}}
+* Albanian: {{t+|sq|kallam|m}}
+* Arabic: {{t|ar|بُوص|m}}, {{t|ar|قَصَبَة|f}}
+* Armenian: {{t+|hy|եղեգ}}
+* Assamese: {{t|as|বেত}}
+* Belarusian: {{t|be|кій|m}}, {{t|be|трысці́на|f}}, {{t|be|трысьці́на|f}}
+* Bengali: {{t+|bn|বেত}}
+* Bulgarian: {{t+|bg|тръсти́ка|f}}
+* Catalan: {{t+|ca|canya|f}}
+* Cebuano: {{t|ceb|tubo}}
+* Chamicuro: {{t|ccc|aki's̈ho}}
+* Chinese:
+*: Mandarin: {{t+|cmn|莖|tr=jīng}}
+* Czech: {{t+|cs|třtina|f}}
+* Dutch: {{t+|nl|riet|n}}, {{t|nl|rietstok|m}}
+* Esperanto: {{t+|eo|kano}}
+* Finnish: {{t+|fi|korsi}}, {{t+|fi|ruoko}}
+* French: {{t+|fr|canne}}, {{t+|fr|tige}}
+* Galician: {{t+|gl|cana|f}}, {{t|gl|canivela|f}}, {{t|gl|canavela|f}}, {{t|gl|canaveira|f}}
+* German: {{t+|de|Rohr|n}}
+* Hebrew: {{t+|he|קָנֶה|m|tr=kané}}
+* Hindi: {{t+|hi|बेत|m}}, {{t+|hi|बेँत|m}}
+* Hungarian: {{t+|hu|nádpálca}}
+* Italian: {{t+|it|canna}}, {{t|it|canna di bambu|f}}, {{t|it|canna da zucchero}}, {{t+|it|giunco|m}}
+* Japanese: {{t+|ja|杖|tr=つえ, tsue}}
+* Javanese: {{t+|jv|tebu}}
+* Khmer: {{t+|km|ផ្ដៅ}}
+* Korean: {{t+|ko|대}}, {{t+|ko|줄기}}
+* Lao: {{t|lo|ອ້ອຍທີ່ສົ່ງອອກ}}
+* Latin: {{t|la|canna|f}}
+* Luhya: {{t|luy|siboko}}
+* Macedonian: {{t|mk|трска|f}}
+* Marathi: {{t|mr|बेताची काठी|m}}
+* Navajo: {{t|nv|ákaz łikaní}}, {{t|nv|dáʼákaz łikaní}} {{q|stalk}}, {{t|nv|lókʼaatsoh}} {{q|large reed}}
+* Occitan: {{t+|oc|cana|f}}
+* Portuguese: {{t+|pt|colmo|m}}
+* Quechua: {{t|qu|siku}}
+* Romanian: {{t+|ro|tijă|f}}
+* Russian: {{t+|ru|трость|f}}, {{t+|ru|па́лка|f}}
+* Serbo-Croatian:
+*: Cyrillic: {{t|sh|тр̏ска|f}}
+*: Latin: {{t+|sh|tȑska|f}}
+* Sicilian: {{t|scn|canna|f}}, {{t+|scn|juncu|m}}
+* Slovak: {{t|sk|trstina|f}}
+* Slovene: {{t+|sl|trs|m}}
+* Spanish: {{t+|es|caña|f}}
+* Swahili: {{t+|sw|kiboko}}, {{t+|sw|fimbo}}, {{t|sw|ufito}}
+* Tagalog: {{t+|tl|tubo}}
+* Tarifit: {{t|rif|aɣanim|m}}
+* Turkish: {{t+|tr|kamış}}, {{t+|tr|saz}}, {{t+|tr|kargı}}
+* Ukrainian: {{t|uk|трости́на|f}}
+{{trans-bottom}}
+
+{{trans-top|plant itself}}
+* Armenian: {{t+|hy|եղեգ}}
+* Belarusian: {{t|be|трыснёг|m}}, {{t|be|трысьнёг|m}}, {{t|be|чаро́т|m}}
+* Bulgarian: {{t+|bg|тръсти́ка|f}}
+* Catalan: {{t+|ca|canya}}
+* Chinese:
+*: Mandarin: {{t+|cmn|蘆葦|tr=lúwěi}}
+* Czech: {{t+|cs|třtina|f}}
+* Dutch: {{t+|nl|riet|n}}
+* Esperanto: {{t+|eo|kano}}
+* Finnish: {{t+|fi|ruoko}}
+* Galician: {{t+|gl|cana|f}}, {{t|gl|canivela|f}}, {{t|gl|canavela|f}}, {{t|gl|canaveira|f}}, {{t+|gl|carrizo|m}}
+* German: {{t+|de|Rohr|n}}
+* Hebrew: {{t+|he|קָנֶה|m|tr=kané}}
+* Hindi: {{t+|hi|बेत|m}}, {{t+|hi|बेँत|m}}
+* Italian: {{t+|it|canna|f}}
+* Japanese: {{t+|ja|蘆|tr=あし, ashi}}, {{t+|ja|葦|tr=あし, ashi}}, {{t+|ja|よし|tr=yoshi}}
+* Korean: {{t+|ko|갈대}}, {{t+|ko|갈}}, {{t+|ko|로(蘆)}}
+* Luhya: {{t|luy|kumsala}}
+* Macedonian: {{t|mk|трска|f}}
+* Occitan: {{t+|oc|cana|f}}
+* Portuguese: {{t+|pt|cana|f}}
+* Purepecha: {{t|pua|p'atamu}}
+* Romagnol: {{t|rgn|câna|f}}
+* Russian: {{t+|ru|тростни́к|m}}
+* Sicilian: {{t|scn|canna|f}}
+* Spanish: {{t+|es|caña|f}}
+* Swahili: {{t+|sw|mmea}}
+* Turkish: {{t+|tr|kamış}}, {{t+|tr|saz}}, {{t+|tr|kargı}}
+* Ukrainian: {{t|uk|очере́т|m}}
+{{trans-bottom}}
+
+{{trans-see|sugar cane}}
+
+{{trans-top|a short wooden or bamboo rod or stick used for corporal punishment}}
+* Armenian: {{t+|hy|փայտ}}
+* Bulgarian: {{t+|bg|пръ́чка|f}}
+* Chinese:
+*: Mandarin: {{t+|cmn|藤條|tr=téngtiáo}}
+* Dutch: {{t+|nl|roe|m}}, {{t+|nl|stok|m}}
+* Esperanto: {{t+|eo|vergo}}
+* Finnish: {{t+|fi|keppi}}
+* French: {{t+|fr|canne|f}}
+* Galician: {{t+|gl|vara|m}}, {{t|gl|vergasta|f}}, {{t|gl|fustriga|f}}, {{t|gl|xostra|f}}
+* German: {{t+|de|Rohrstock|m}}
+* Hebrew: {{t+|he|מַקֵּל|m|tr=makél}}
+* Hindi: {{t+|hi|बेत|m}}, {{t+|hi|छड़ी|f}}, {{t+|hi|डंडा|m}}, {{t+|hi|बेँत|m}}
+* Ido: {{t+|io|bastono}}
+* Italian: {{t+|it|bastone|m}}, {{t+|it|bacchetta|f}}, {{t+|it|verga|f}}
+* Korean: {{t+|ko|매}}
+* Latin: {{t|la|virga|f}}
+* Luhya: {{t|luy|siboko}}
+* Macedonian: {{t|mk|пра́чка|f}}, {{t|mk|стап|m}}
+* Norman: {{t|nrf|houssinne|f}}
+* Portuguese: {{t+|pt|chibata|f}}, {{t+|pt|vergasta|f}}
+* Russian: {{t+|ru|ро́зга|f}}, {{t+|ru|прут|m}}
+* Sicilian: {{t|scn|vìriga|f}}
+* Swahili: {{t+|sw|kiboko}}
+* Turkish: {{t+|tr|sopa}}
+*: Ottoman Turkish: {{t|ota|دكنك|tr=değenek}}
+{{trans-bottom}}
+
+{{trans-top|the cane: corporal punishment consisting of a beating with a cane}}
+* Bulgarian: {{t|bg|[[бой]] с [[пръ́чка]]|m}}
+* Chinese:
+*: Mandarin: {{t+|cmn|抽打|tr=chōudǎ}}
+* Dutch: {{t+check|nl|stokslagen|m-p}}, {{t+check|nl|stok|m|alt=de stok}} <!-- was "de [[stok]]" - assumed inflected form or vocalised spelling; please verify if linking is acceptable. see [[User:Kephir/gadgets/xte#Translation_fixing]] -->
+* Finnish: {{t+|fi|keppi}}
+* French: {{t+|fr|bastonnade}}
+* Galician: {{t|gl|vareada|f}}
+* Hebrew: {{t+|he|מלקות|f-p|tr=malqot}}
+* Italian: {{t+|it|bastonata|f}}
+* Macedonian: {{t|mk|стап|m}}
+* Portuguese: {{t|pt|chibateamento|m}}
+* Russian: {{t|ru|[[уда́р]] [[розга|ро́згами]]|m}}, {{t|ru|[[уда́р]] [[палка|па́лкой]]|m}}
+* Sicilian: {{t|scn|vastunata|f}}, {{t|scn|corpu di vìriga|m}}
+* Turkish: {{t+|tr|sopa}}, {{t+|tr|falaka}}
+*: Ottoman Turkish: {{t|ota|دكنك|tr=değenek}}, {{t|ota|صوپه|tr=sopa}}, {{t|ota|كوتك|tr=kötek}}
+{{trans-bottom}}
+
+{{trans-see|walking stick}}
+
+{{trans-top|long collapsible rod used by vision impaired people}}
+* Belarusian: {{t|be|кій|m}}, {{t|be|трысці́на|f}}, {{t|be|трысьці́на|f}}
+* Bulgarian: {{t|bg|басту́н|m}}
+* Chinese:
+*: Mandarin: {{t+|cmn|手杖|tr=shǒuzhàng}}
+* Danish: {{t|da|blindestok|c}}, {{t|da|hvid stok|c}}
+* Dutch: {{t+|nl|blindenstok|m}}
+* Esperanto: {{t|eo|promenkano}}, {{t|eo|promenbastono}}, {{t|eo|blindulbastono}}
+* Finnish: {{t+|fi|keppi}}, {{t|fi|valkoinen keppi}}
+* French: {{t+|fr|canne|f}}, {{t+|fr|canne blanche|f}}
+* Galician: {{t+|gl|bastón|m}}
+* German: {{t+|de|Blindenstock|m}}, {{t|de|weisser Langstock|m}}
+* Hindi: {{t+|hi|बेत|m}}, {{t+|hi|छड़ी|f}}, {{t+|hi|डंडा|m}}, {{t+|hi|बेँत|m}}
+* Italian: {{t+|it|bastone|m}}
+* Kabuverdianu: {{t|kea|bengala}}
+* Khmer: {{t+|km|រំពាត់}}
+* Luhya: {{t|luy|kumkongojo}}
+* Macedonian: {{t|mk|стап|m}}
+* Portuguese: {{t+|pt|bengala}}
+* Romanian: {{t+|ro|baston|n}}
+* Russian: {{t+|ru|трость|f}}
+* Spanish: {{t+|es|bastón|m}}, {{t|es|bastón blanco|m}}
+* Swahili: {{t+|sw|fimbo}}, {{t|sw|ufito}}
+* Turkish: {{t+|tr|baston}}, {{t+|tr|değnek}}
+* Ukrainian: {{t|uk|трости́на|f}}
+{{trans-bottom}}
+
+{{trans-top|rope made from bamboo or cane}}
+* Naga:
+*: Khiamniungan Naga: {{t|kix|vāisǖāi}}
+{{trans-bottom}}
+
+{{checktrans-top}}
+* Georgian: {{t+check|ka|ლერწამი}}
+{{trans-bottom}}
+
+===Verb===
+{{en-verb}}
+
+# To [[strike]] or [[beat]] with a cane or similar implement.
+# {{lb|en|transitive}} To make or furnish with cane or [[rattan]].
+#: {{co|en|to '''cane''' chairs}}
+#* {{quote-book|en|date=2018-03-14|author=Bryan MacKay|title=Paddle Maryland: A Guide to Rivers, Creeks, and Water Trails|publisher=JHU Press|isbn=9781421425023|page=38
+|text=In colonial days, threesquare was used to '''cane''' chair seats.}}
+# {{lb|en|UK|New Zealand|slang}} To [[destroy]]; to comprehensively defeat.
+#: {{ux|en|Mudchester Rovers were '''caned''' 10-0.}}
+# {{lb|en|UK|New Zealand|slang}} To do something well, in a competent fashion.
+# {{lb|en|UK|slang}} To go very [[fast]].
+#: {{syn|en|cane it}}
+# {{lb|en|UK|Australia|slang|intransitive}} To produce extreme pain.
+#: {{ux|en|Don’t hit me with that. It really '''canes'''!}}
+#: {{ux|en|Mate, my legs '''cane'''!}}
+
+====Translations====
+{{trans-top|to beat with a cane}}
+* Armenian: {{t|hy|փայտով ծեծել}}
+* Bulgarian: {{t|bg|бия с пръчка}}
+* Dutch: {{t|nl|[[stokslagen]] [[geven]]}}, {{t+|nl|afranselen}}
+* Finnish: {{t|fi|[[antaa]] [[keppiä]]}}
+* French: {{t+|fr|bâtonner}}
+* Ido: {{t+|io|bastonagar}}
+* Italian: {{t+|it|battere}}, {{t+|it|bastonare}}
+* Macedonian: {{t|mk|шиба}}
+* Norman: {{t|nrf|donner la tchêne}} {{q|Jersey}}, {{t|nrf|latter}} {{q|Jersey}}, {{t|nrf|vrédîndgi}} {{q|Jersey}}, {{t|nrf|vrier}} {{q|Jersey}}, {{t|nrf|codrer}} {{q|Jersey}}
+* Polish: {{t+|pl|chłostać}}
+* Portuguese: {{t|pt|chibatar}}, {{t|pt|chibatear}}, {{t+|pt|vergastar}}
+* Russian: {{t|ru|[[бить]] [[палка|па́лкой]]}}
+* Turkish: {{t+|tr|sopalamak}}, {{t+|tr|değneklemek}}
+{{trans-bottom}}
+
+===Anagrams===
+* {{anagrams|en|a=acen|-ance|Caen|Cena|Nace|acne|ance}}
+
+{{C|en|Tools|Mobility aids|Plants}}
+
+==Corsican==
+[[Image:Istrische Bracke.jpg|thumb|upright|Un cane.]]
+
+===Etymology===
+{{dercat|co|ine-pro}}
+From {{inh|co|la|canis|canis, canem|t=dog}}. Cognates with {{cog|it|cane}}, {{cog|fr|chien}}, {{cog|scn|cani}}.
+
+===Pronunciation===
+* {{IPA|co|/ˈkanɛ/}}
+
+===Noun===
+{{head|co|noun|g=m|plural|cani|feminine|cagna}}
+
+# {{lb|co|Cismontane dialects}} [[dog]] ({{taxfmt|Canis familiaris|species}})
+
+====Synonyms====
+* {{q|Ultramontane dialects}} [[ghjacaru]]
+
+====References====
+* {{R:INFCOR|cane|cane, cani}}
+
+{{C|co|Canids}}
+
+==French==
+
+===Etymology===
+{{inh+|fr|frm|cane|t=duck, female duck|lit=loater, little boat}}, from {{inh|fr|fro|cane|t=boat, ship; waterbird}}, from {{der|fr|gml|kane|t=boat}}, from {{der|fr|gem-pro|*kaną|t=boat, vessel}}. See {{noncog|gem-pro|*kanô||boat, vessel}}. Cognate with {{cog|no|kane|t=swan-shaped vessel}}, {{cog|nl|kaan|t=boat}}, {{cog|de|Kahn|t=boat}}, {{cog|non|kæna|t=little boat}}, and possibly {{cog|non|knǫrr|t=ship}} (whence also {{cog|la-lat|canardus|t=ship}}, from {{cog|gem}}; and {{cog|ang|cnearr|t=merchant ship}}). Related to {{cog|fr|canot|t=little boat}}.
+
+===Pronunciation===
+* {{fr-IPA}}
+* {{audio|fr|LL-Q150 (fra)-DSwissK-cane.wav|a=<<Switzerland>> (<<Valais>>)}}
+* {{audio|fr|LL-Q150 (fra)-LoquaxFR-cane.wav|a=<<France>> (<<Vosges>>)}}
+* {{audio|fr|LL-Q150 (fra)-Poslovitch-cane.wav|a=<<France>> (<<Vosges>>)}}
+* {{audio|fr|LL-Q150 (fra)-Jérémy-Günther-Heinz Jähnick-cane.wav|a=<<France>> (<<Somain>>)}}
+* {{homophones|fr|Cannes}}
+
+===Noun===
+{{fr-noun|f}}
+
+# [[duck]] {{gloss|female duck}}
+
+====Related terms====
+* {{l|fr|canard}}
+
+===Further reading===
+* {{R:fr:TLFi}}
+
+===Anagrams===
+* {{anagrams|fr|Caen}}
+
+{{C|fr|Female animals|Ducks}}
+
+==Italian==
+[[File:Istrische Bracke.jpg|thumb|Un '''cane''' – A '''dog''']]
+
+===Pronunciation===
+{{it-pr|càne<audio:It-cane.ogg>}}
+
+===Etymology 1===
+{{wp|it:}}
+{{etymon|it|:inh|ine-pro:*ḱwṓ}}
+From the {{inh|it|la|canis|canis, canem|t=dog}}. Cognate with {{cog|scn|cani}}.
+
+====Noun====
+{{it-noun|m|f=cagna|dim=canìno<g:m>,canìna<g:f>,cagnétto<g:m>,cagnétta<g:f>,cagnettìno<g:m>,cagnettìna<g:f>|end=cagnolìno|pej=cagnàccio|aug=cagnóne}}
+
+# [[dog]], male [[dog]]
+#: {{hypernyms|it|canide}}
+# {{lb|it|firearms}} [[hammer]]
+
+=====Derived terms=====
+{{col4|it|
+|accanare
+|accanire
+|alla cazzo di cane
+|cagnara
+|cagnesco
+|cagnetto
+|cagnolo
+|cagnolino
+|canaio
+|canea
+|cane che abbaia non morde
+|cane da caccia
+|cane d'acqua
+|cane da ferma
+|cane da penna
+|cane da riporto
+|cane da slitta
+|cane lupo
+|cane poliziotto
+|canile
+|pescecane
+|Dio cane
+}}
+
+=====Related terms=====
+{{col4|it
+|canaglia
+|canicola
+|canide
+|canino
+}}
+
+====Adjective====
+{{it-adj|inv=1}}
+
+# [[freezing]], [[biting]] {{q|of cold}}
+#: {{uxi|it|Oggi fa un freddo '''cane'''!|Today is '''freezing''' cold!}}
+# [[terrible]], [[dreadful]], [[awful]] {{q|of pain}}
+
+====See also====
+* {{l|it|abbaiare}}
+* {{l|it|bau}}
+
+===Etymology 2===
+{{nonlemma}}
+
+====Noun====
+{{head|it|noun form|g=f}}
+
+# {{plural of|it|cana}}
+
+====Adjective====
+{{head|it|adjective form}}
+
+# {{adj form of|it|cano||f|p}}
+
+===Anagrams===
+* {{anagrams|it|a=acen|acne|cena}}
+
+{{C|it|Dogs|Firearms}}
+
+==Latin==
+
+===Pronunciation 1===
+* {{la-IPA}}
+
+====Verb====
+{{head|la|verb form}}
+
+# {{inflection of|la|canō||2|s|pres|actv|impr}}
+
+====Noun====
+{{head|la|noun form}}
+
+# {{inflection of|la|canis||abl|s}}
+
+===Pronunciation 2===
+* {{la-IPA|cānē}}
+
+====Verb====
+{{head|la|verb form|head=cānē}}
+
+# {{inflection of|la|cāneō||2|s|pres|actv|impr}}
+
+===References===
+* {{R:la:du Cange}}
+* {{R:Smith's Geography}}
+
+==Malay==
+
+===Pronunciation===
+* {{ms-IPA}}
+
+===Adverb===
+{{ms-adv}}
+
+# {{lb|ms|colloquial}} {{alt form|ms|macam mana}}
+#* {{RQ:Twitter|ms|7-2-2026|RIKI_RIK0|2020120176809627901|archiveurl=https://archive.ph/7hUK1|archivedate=13-4-2026|text='''Cane''' nak guna grok ni ?|t='''How''' to use [[:wikipedia:Grok (chatbot)|Grok]]?}}
+
+==Middle English==
+
+===Etymology 1===
+{{etymon|enm|:bor|fro:cane<id:reed>|id=stem}}
+From {{bor|enm|fro|cane}}, from {{der|enm|la|canna}}, from {{der|enm|grc|κάννα}}, from {{der|enm|akk|𒄀|t=reed|tr=qanû}}, from {{der|enm|sux|𒄀𒈾|tr=gi.na}}.
+
+====Alternative forms====
+* {{alter|enm|canne|kane|kanne}}
+
+====Pronunciation====
+* {{IPA|enm|/ˈkaːn(ə)/}}
+
+====Noun====
+{{enm-noun|canes}}
+
+# [[bamboo]], [[sugar cane]], [[flax]], or a similar simple-stemmed plant
+# the stem or stalk of such a plant, often used to write with
+# {{lb|enm|rare}} a metal implement used for surgery
+# {{lb|enm|rare}} a bodily passage or tube, such as the [[trachea]]
+
+=====Derived terms=====
+* {{l|enm|canel}}
+
+=====Descendants=====
+* {{desc|en|cane}}
+* {{desc|sco|cane}}
+
+=====References=====
+* {{R:MED Online|entry=cāne|pos=n|id=MED6648 |accessdate=2018-08-01}}
+
+===Etymology 2===
+
+====Noun====
+{{head|enm|noun|altform=1}} 
+
+# {{alt form|enm|canne}}
+
+{{topics|enm|Anatomy|Medical equipment|Plants|Surgery}}
+
+==Old French==
+
+===Etymology===
+{{etymon|fro|:inh|la:canna<id:cane>|id=reed}}
+From {{inh|fro|la|canna||reed, cane}}.
+
+===Noun===
+{{fro-noun|f}}
+
+# [[tube]]
+
+====Descendants====
+* {{desc|fr|canne}}
+* {{desc|nrf|tchêne}} {{q|Jersey}}, {{l|nrf|kyeen}} {{q|Sark}}
+* {{desctree|bor=1|enm|cane}}
+
+==Sardinian==
+
+===Alternative forms===
+* {{alter|sc|cani}} {{q|Campidanese}}
+
+===Etymology===
+{{dercat|sc|ine-pro}}
+From {{inh|sc|la|canis|canis, canem|t=dog}}. Cognate with {{cog|it|cane}}.
+
+===Pronunciation===
+* {{IPA|sc|/ˈkane/}}
+
+===Noun===
+{{head|sc|noun|g=m|g2=f|plural|canes}}
+
+# {{lb|sc|Logudorese|Nuorese}} [[dog]]
+#: {{syn|sc|perru}}
+
+==Venetan==
+
+===Noun===
+{{head|vec|noun form}}
+
+# {{plural of|vec|cana}}

@@ -9,7 +9,7 @@ description = "Typed Python client for the Wiktionary MediaWiki API — a multil
 readme = "README.md"
 license = { text = "Apache-2.0" }
 authors = [{ name = "JarbasAi", email = "jarbasai@mailfence.com" }]
-requires-python = ">=3.9"
+requires-python = ">=3.11"
 dependencies = ["requests>=2.28", "beautifulsoup4>=4.11", "unblock_requests"]
 keywords = ["wiktionary", "ipa", "pronunciation", "phonemics", "tts", "nlp", "lexicon", "scraper", "metadata"]
 classifiers = [
@@ -22,14 +22,17 @@ classifiers = [
 ]
 
 [project.optional-dependencies]
+anon = ["anon_requests"]
 stealth = ["curl-cffi"]
 test = ["pytest"]
 
 [project.urls]
-Homepage = "https://github.com/TigreGotico/pywiktionary"
-Repository = "https://github.com/TigreGotico/pywiktionary"
+Homepage = "https://github.com/LeMetadatarr/pywiktionary"
+Repository = "https://github.com/LeMetadatarr/pywiktionary"
 
 [tool.pytest.ini_options]
+# Live tests are off by default. Run them with: pytest -m live
+addopts = "-m 'not live'"
 markers = ["live: hits the live Wiktionary API (network required)"]
 
 [tool.setuptools.packages.find]

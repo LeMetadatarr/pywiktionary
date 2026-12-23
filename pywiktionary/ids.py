@@ -1,8 +1,8 @@
-"""metadatarr integration helpers for Wiktionary entries.
+"""External ID helpers for Wiktionary entries.
 
 These convert a :class:`~pywiktionary.models.LanguageEntry` into a flat
-``extra`` dict compatible with the ``ExternalIds.extra`` field used across the
-metadatarr pipeline. Keys are namespaced with the ``wiktionary_`` prefix.
+``extra`` dict of ``wiktionary_``-namespaced keys, suitable for cross-referencing
+entries from other systems.
 
 A Wiktionary record has no opaque numeric ID — a lexical entry is identified by
 its **page title plus language**. The canonical anchor is therefore
@@ -12,6 +12,7 @@ URL fragment), with ``wiktionary_title`` and ``wiktionary_lang`` kept alongside.
 from __future__ import annotations
 
 from typing import Optional
+from urllib.parse import unquote
 
 from pywiktionary.models import LanguageEntry
 
@@ -24,6 +25,8 @@ def entry_id(title: str, language: str) -> str:
 def id_from_url(url: str) -> Optional[str]:
     """Extract a ``"<title>#<language>"`` anchor from a Wiktionary page URL.
 
+    Percent escapes are decoded, so it reverses ``LanguageEntry.url``.
+
     Handles ``/wiki/<title>`` and ``/wiki/<title>#<Language>`` forms. Returns
     ``None`` when the URL is not a recognisable Wiktionary entry URL.
     """
@@ -33,16 +36,16 @@ def id_from_url(url: str) -> Optional[str]:
     frag: Optional[str] = None
     if "#" in tail:
         tail, frag = tail.split("#", 1)
-    title = tail.replace("_", " ")
+    title = unquote(tail).replace("_", " ")
     if not title:
         return None
     if frag:
-        return entry_id(title, frag.replace("_", " "))
+        return entry_id(title, unquote(frag).replace("_", " "))
     return title
 
 
 def entry_to_extra(entry: LanguageEntry) -> dict:
-    """Convert a :class:`LanguageEntry` to a metadatarr ``extra`` dict.
+    """Convert a :class:`LanguageEntry` to a flat ``wiktionary_``-keyed dict.
 
     Keys written:
 
