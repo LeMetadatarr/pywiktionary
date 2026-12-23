@@ -36,10 +36,10 @@ from pywiktionary.errors import AccessDenied, Unavailable, UnreadableReply
 from pywiktionary.models import LanguageEntry, Word
 from pywiktionary.transport import Transport, default_transport
 
-# The pronunciation section heading text (level 3).
+# The pronunciation section, level 3 or 4; a page can number them ("Pronunciation 2").
 import re as _re
 _PRON_BLOCK_RE = _re.compile(
-    r"={3,4}\s*Pronunciation\s*={3,4}(.*?)(?=={2,}|\Z)", _re.S | _re.I
+    r"={3,4}\s*Pronunciation(?:\s*\d+)?\s*={3,4}(.*?)(?=={2,}|\Z)", _re.S | _re.I
 )
 
 

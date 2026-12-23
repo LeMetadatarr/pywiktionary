@@ -1,7 +1,10 @@
 """Headings and template names of languages other than the common ones. Offline."""
+from pathlib import Path
+
 import pytest
 
-from pywiktionary._parse import parse_language_entry
+from pywiktionary._parse import _split_languages, parse_language_entry
+from pywiktionary.entry import get_word
 from pywiktionary._template_ipa import has_lang_pron_templates
 
 
@@ -38,3 +41,36 @@ def test_new_headings_come_after_the_others():
 def test_a_romanization_template_is_a_definition(line, text):
     entry = parse_language_entry("a", "Japanese", f"===Romanization===\n# {line}\n")
     assert entry.definitions == [text]
+
+
+# the Latin part of the saved page has "Pronunciation 1" and "Pronunciation 2"
+CANE = (Path(__file__).parent / "fixtures" / "cane_it.wikitext").read_text(encoding="utf-8")
+
+
+class Numbered:
+    """The saved page, and a stand-in expansion: the template name and arguments as IPA."""
+
+    def __init__(self, wikitext):
+        self.wikitext, self.sent = wikitext, []
+
+    def get_json(self, **params):
+        if params["action"] == "parse":
+            return {"parse": {"wikitext": self.wikitext}}
+        self.sent.append(params["text"].strip())
+        template = params["text"].strip()[4:-2]
+        return {"expandtemplates": {"wikitext": f'<span class="IPA">/{template}/</span>'}}
+
+
+def test_each_numbered_pronunciation_section_is_read():
+    site = Numbered(CANE)
+    entry = get_word("cane", "Latin", transport=site)
+    assert site.sent == ["* {{la-IPA}}", "* {{la-IPA|cānē}}"]
+    assert entry.ipa == ["/la-IPA/", "/la-IPA|cānē/"]
+
+
+def test_a_literal_ipa_in_one_numbered_section_keeps_the_other():
+    assert CANE.count("{{la-IPA|cānē}}") == 1 and "Latin" in _split_languages(CANE)
+    site = Numbered(CANE.replace("{{la-IPA|cānē}}", "{{IPA|la|/kaːneː/}}"))
+    entry = get_word("cane", "Latin", transport=site)
+    assert site.sent == ["* {{la-IPA}}"]
+    assert entry.ipa == ["/kaːneː/", "/la-IPA/"]
