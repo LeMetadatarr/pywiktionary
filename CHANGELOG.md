@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.12a1](https://github.com/LeMetadatarr/pywiktionary/tree/0.0.12a1) (2026-12-23)
+
+[Full Changelog](https://github.com/LeMetadatarr/pywiktionary/compare/0.0.11a1...0.0.12a1)
+
+**Merged pull requests:**
+
+- fix: read each numbered Pronunciation section by itself [\#34](https://github.com/LeMetadatarr/pywiktionary/pull/34) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.11a1](https://github.com/LeMetadatarr/pywiktionary/tree/0.0.11a1) (2026-12-23)
 
 [Full Changelog](https://github.com/LeMetadatarr/pywiktionary/compare/0.0.10a1...0.0.11a1)
