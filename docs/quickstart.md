@@ -31,7 +31,7 @@ print(word.languages)
 dutch = word.entry("Dutch")
 ```
 
-`get_page` can send one more request for each language without a literal IPA, see [Pronunciation](pronunciation.md).
+`get_page` can send one more request for each pronunciation section without a literal IPA, see [Pronunciation](pronunciation.md).
 
 ## Titles
 
