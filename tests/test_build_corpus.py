@@ -158,3 +158,115 @@ def test_a_folder_that_cannot_be_written_fails_before_the_crawl(tmp_path, water_
             build(tmp_path / folder, ["water"], Forbidden())
     finally:
         locked.chmod(0o700)
+
+
+def test_an_output_that_is_a_symlink_is_written_through_it(tmp_path, water_wikitext):
+    out, store = tmp_path / "corpus", tmp_path / "store"
+    out.mkdir(), store.mkdir()
+    for name in NAMES:
+        (store / name).write_text("", encoding="utf-8")
+        (store / name).chmod(0o640)
+        (out / name).symlink_to(store / name)
+    build(out, ["water"], Site(water_wikitext))
+    for name in NAMES:
+        assert (out / name).is_symlink() and (store / name).read_text("utf-8")
+        assert (store / name).stat().st_mode & 0o777 == 0o640
+    assert sorted(p.name for p in store.iterdir()) == sorted(NAMES)
+
+
+def unusable(tmp_path, kind, link):
+    """Make *link* a symlink whose target cannot be used."""
+    if kind == "missing folder":
+        link.symlink_to(tmp_path / "unmounted" / link.name)
+    elif kind == "locked folder":
+        (tmp_path / "locked").mkdir(exist_ok=True)
+        (tmp_path / "locked").chmod(0o700)
+        (tmp_path / "locked" / link.name).write_text("", encoding="utf-8")
+        (tmp_path / "locked").chmod(0o500)
+        link.symlink_to(tmp_path / "locked" / link.name)
+    elif kind == "device":
+        link.symlink_to("/dev/null")
+    else:
+        link.symlink_to(link)
+
+
+def link_warnings(caplog):
+    return [r.getMessage() for r in caplog.records if "becomes a regular file" in r.getMessage()]
+
+
+@pytest.mark.parametrize("names", [["entries.jsonl"], list(NAMES)], ids=["one", "all"])
+@pytest.mark.parametrize("kind", ["missing folder", "locked folder", "device", "loop"])
+def test_a_link_that_cannot_be_used_becomes_a_regular_file(tmp_path, water_wikitext, caplog, kind, names):
+    out = tmp_path / "corpus"
+    out.mkdir()
+    for name in names:
+        unusable(tmp_path, kind, out / name)
+    first_request = []
+
+    class Watching(Site):
+        def get_json(self, **params):
+            first_request.append(len(link_warnings(caplog)))
+            return super().get_json(**params)
+
+    try:
+        build(out, ["water"], Watching(water_wikitext))
+    finally:
+        if (tmp_path / "locked").exists():
+            (tmp_path / "locked").chmod(0o700)
+    assert first_request[0] == len(names)  # decided before the crawl
+    for name in NAMES:
+        assert not (out / name).is_symlink() and (out / name).read_text("utf-8")
+    messages = link_warnings(caplog)
+    assert len(messages) == len(names)
+    assert all(any(str(out / name) in message for message in messages) for name in names)
+
+
+@pytest.mark.parametrize("name", NAMES)
+def test_a_disk_that_goes_away_during_the_crawl_loses_no_row(tmp_path, water_wikitext, caplog, name):
+    out, store = tmp_path / "corpus", tmp_path / "store"
+    out.mkdir(), store.mkdir()
+    (out / name).symlink_to(store / name)
+
+    class Unmounting(Site):
+        def get_json(self, **params):
+            shutil.rmtree(store, ignore_errors=True)
+            return super().get_json(**params)
+
+    build(out, ["water"], Unmounting(water_wikitext))
+    assert not (out / name).is_symlink() and all((out / n).read_text("utf-8") for n in NAMES)
+    assert len(link_warnings(caplog)) == 1
+
+
+def test_a_full_target_disk_loses_no_row(tmp_path, water_wikitext, monkeypatch, caplog):
+    out, store = tmp_path / "corpus", tmp_path / "store"
+    out.mkdir(), store.mkdir()
+    (out / "entries.jsonl").symlink_to(store / "entries.jsonl")
+
+    def full(source, target):
+        raise OSError(errno.ENOSPC, "No space left on device")
+
+    monkeypatch.setattr(shutil, "copyfile", full)
+    build(out, ["water"], Site(water_wikitext))
+    assert not (out / "entries.jsonl").is_symlink() and (out / "entries.jsonl").read_text("utf-8")
+    assert list(store.iterdir()) == [] and len(link_warnings(caplog)) == 1
+
+
+def test_a_link_to_a_folder_raises_before_the_first_request(tmp_path, water_wikitext):
+    out = tmp_path / "corpus"
+    out.mkdir(), (tmp_path / "store").mkdir()
+    (out / "entries.jsonl").symlink_to(tmp_path / "store")
+
+    class Forbidden:
+        def get_json(self, **params):
+            raise AssertionError("a page was requested")
+
+    with pytest.raises(IsADirectoryError):
+        build(out, ["water"], Forbidden())
+
+
+def test_successful_runs_keep_two_copies(tmp_path, water_wikitext, caplog):
+    out = tmp_path / "corpus"
+    for title in ("water", "fire", "earth", "agua"):
+        build(out, [title], Site(water_wikitext))
+    assert sorted(p.name for p in out.iterdir()) == sorted([*NAMES, *(f"{n}.old" for n in NAMES)])
+    assert not caplog.records
