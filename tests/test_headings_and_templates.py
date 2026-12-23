@@ -1,4 +1,5 @@
 """Headings and template names of languages other than the common ones. Offline."""
+import re
 from pathlib import Path
 
 import pytest
@@ -47,6 +48,9 @@ def test_a_romanization_template_is_a_definition(line, text):
 CANE = (Path(__file__).parent / "fixtures" / "cane_it.wikitext").read_text(encoding="utf-8")
 
 
+LA_IPA = re.compile(r"\{\{(la-IPA[^{}]*)\}\}")
+
+
 class Numbered:
     """The saved page, and a stand-in expansion: the template name and arguments as IPA."""
 
@@ -57,14 +61,15 @@ class Numbered:
         if params["action"] == "parse":
             return {"parse": {"wikitext": self.wikitext}}
         self.sent.append(params["text"].strip())
-        template = params["text"].strip()[4:-2]
-        return {"expandtemplates": {"wikitext": f'<span class="IPA">/{template}/</span>'}}
+        spans = "".join(f'<span class="IPA">/{name}/</span>' for name in LA_IPA.findall(params["text"]))
+        return {"expandtemplates": {"wikitext": spans}}
 
 
 def test_each_numbered_pronunciation_section_is_read():
     site = Numbered(CANE)
     entry = get_word("cane", "Latin", transport=site)
-    assert site.sent == ["* {{la-IPA}}", "* {{la-IPA|cānē}}"]
+    assert len(site.sent) == 2 and site.sent[0].startswith("* {{la-IPA}}")
+    assert site.sent[1].startswith("* {{la-IPA|cānē}}") and "References" not in site.sent[1]
     assert entry.ipa == ["/la-IPA/", "/la-IPA|cānē/"]
 
 
@@ -72,5 +77,28 @@ def test_a_literal_ipa_in_one_numbered_section_keeps_the_other():
     assert CANE.count("{{la-IPA|cānē}}") == 1 and "Latin" in _split_languages(CANE)
     site = Numbered(CANE.replace("{{la-IPA|cānē}}", "{{IPA|la|/kaːneː/}}"))
     entry = get_word("cane", "Latin", transport=site)
-    assert site.sent == ["* {{la-IPA}}"]
+    assert len(site.sent) == 1 and site.sent[0].startswith("* {{la-IPA}}")
     assert entry.ipa == ["/kaːneː/", "/la-IPA/"]
+
+
+def latin(wikitext):
+    site = Numbered(wikitext)
+    return site, get_word("cane", "Latin", transport=site).ipa
+
+
+def test_a_subsection_of_a_numbered_section_belongs_to_it():
+    assert CANE.count("* {{la-IPA}}\n") == 1
+    page = CANE.replace("* {{la-IPA}}\n", "\n====Classical====\n* {{la-IPA|a}}\n")
+    assert latin(page)[1] == ["/la-IPA|a/", "/la-IPA|cānē/"]
+
+
+def test_a_section_with_a_letter_is_read():
+    assert CANE.count("===Pronunciation 2===") == 1
+    site, ipa = latin(CANE.replace("===Pronunciation 2===", "===Pronunciation 2a==="))
+    assert len(site.sent) == 2 and ipa == ["/la-IPA/", "/la-IPA|cānē/"]
+
+
+@pytest.mark.parametrize("heading", ["===Pronunciation 1===", "===Pronunciation==="], ids=["numbered", "plain"])
+def test_a_template_outside_the_sections_is_read_when_they_have_none(heading):
+    page = f"==Latin==\n{heading}\n* {{{{audio|la|x.ogg}}}}\n\n===Noun===\n{{{{la-IPA|b}}}}\n\n# a dog\n"
+    assert latin(page)[1] == ["/la-IPA|b/"]

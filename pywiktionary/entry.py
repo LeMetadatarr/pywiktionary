@@ -36,11 +36,20 @@ from pywiktionary.errors import AccessDenied, Unavailable, UnreadableReply
 from pywiktionary.models import LanguageEntry, Word
 from pywiktionary.transport import Transport, default_transport
 
-# The pronunciation section, level 3 or 4; a page can number them ("Pronunciation 2").
+# The pronunciation section heading, level 3 or 4; a page can number them ("Pronunciation 2", "2a").
 import re as _re
-_PRON_BLOCK_RE = _re.compile(
-    r"={3,4}\s*Pronunciation(?:\s*\d+)?\s*={3,4}(.*?)(?=={2,}|\Z)", _re.S | _re.I
-)
+_PRON_HEADING_RE = _re.compile(r"(={3,4})\s*Pronunciation(\s*\d+[a-z]?)?\s*={3,4}", _re.I)
+
+
+def _pronunciation_sections(lang_body: str) -> List[str]:
+    """The text of each pronunciation section. A numbered one keeps its
+    subsections; another one ends at the next heading."""
+    sections = []
+    for heading in _PRON_HEADING_RE.finditer(lang_body):
+        end = rf"^={{2,{len(heading[1])}}}(?!=)" if heading[2] else r"={2,}"
+        found = _re.compile(end, _re.M).search(lang_body, heading.end())
+        sections.append(lang_body[heading.end():found.start() if found else None])
+    return sections
 
 
 def _t(transport: Optional[Transport]) -> Transport:
@@ -110,14 +119,16 @@ def _fill_template_ipa(entry: LanguageEntry, lang_body: str,
     """Add the IPA of per-language pronunciation templates to *entry*.
 
     Each Pronunciation section without literal IPA is expanded with one API
-    call; its values come after those that the entry has. A section that
-    cannot be expanded is left out, with a warning.
+    call; its values come after those that the entry has. When the entry has no
+    value and no section has a pronunciation template, the whole language
+    section is expanded. A section that cannot be expanded is left out, with a
+    warning.
 
     Returns a new :class:`LanguageEntry` (audio is unchanged), or the original
     entry if nothing was found.
     """
-    blocks = _PRON_BLOCK_RE.findall(lang_body)
-    if not blocks and not entry.pronunciations:
+    blocks = _pronunciation_sections(lang_body)
+    if not entry.pronunciations and not any(map(has_lang_pron_templates, blocks)):
         blocks = [lang_body]
 
     pronunciations = list(entry.pronunciations)
