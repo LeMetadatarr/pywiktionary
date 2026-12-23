@@ -7,7 +7,7 @@ verify: python ../.github/scripts/check_examples.py
 see: api.md
 -->
 
-`Transport` wraps one `CloudflareSession` of [unblock_requests](https://github.com/LeMetadatarr/unblock_requests). It adds `format=json` and `formatversion=2`, sets a `User-Agent` with the name of the package, and waits 30 seconds for a reply.
+`Transport` wraps one `CloudflareSession` of [unblock_requests](https://github.com/LeMetadatarr/unblock_requests). It adds `format=json` and `formatversion=2`, sets a `User-Agent` with the name of the package. A direct request has a timeout of 30 seconds. A request through the FlareSolverr server has the time for one solve and 30 seconds more: 90 seconds at the start.
 
 | Mode | How a request goes out |
 | :--- | :--- |
