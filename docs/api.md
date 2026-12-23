@@ -90,3 +90,7 @@ See [external_ids.md](external_ids.md): `entry_id(title, language)`,
 
 ---
 [← Quickstart](quickstart.md) · [Home](../README.md) · [Pronunciation →](pronunciation.md)
+
+## Errors
+
+See [errors.md](errors.md) for the classes and for what gives `None`.

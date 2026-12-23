@@ -45,7 +45,8 @@ flat and string-valued.
 ## From a URL
 
 `id_from_url` recovers the anchor from any Wiktionary page URL, with or
-without a language fragment:
+without a language fragment. It decodes percent escapes, so it also reverses
+`LanguageEntry.url` for a title that is not ASCII:
 
 ```python
 from pywiktionary import id_from_url

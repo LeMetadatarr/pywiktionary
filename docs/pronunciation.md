@@ -36,12 +36,12 @@ Many languages use dedicated macros rather than a literal `{{IPA}}` call.
 Common examples: `{{es-pr}}` (Spanish), `{{ru-IPA}}` (Russian), `{{fr-IPA}}`
 (French), `{{it-pr}}` (Italian), `{{pt-IPA}}` (Portuguese).
 
-When no literal `{{IPA}}` is found in a language entry's pronunciation
-block, `get_word()` and `get_page()` make one extra `action=expandtemplates`
-API call to render those macros into HTML. The client then extracts IPA
-values from the resulting `<span class="IPA">` elements. It skips the extra
-round-trip for language entries that already carry literal IPA (for example,
-English and German).
+For each Pronunciation section of a language that has such a macro and no
+literal `{{IPA}}`, `get_word()` and `get_page()` make one extra
+`action=expandtemplates` API call to render the macros into HTML. The client
+then extracts IPA values from the resulting `<span class="IPA">` elements.
+They come after the literal values of the entry. A section with literal IPA
+(the usual case in English and German) costs no extra request.
 
 ```python
 es = wikt.get_word("agua", "Spanish")

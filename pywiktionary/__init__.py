@@ -27,6 +27,13 @@ Quick start::
 Build a Hugging-Face-shaped pronunciation corpus with
 :mod:`pywiktionary.dataset` (configs ``pronunciations`` and ``entries``).
 """
+from pywiktionary.errors import (
+    AccessDenied,
+    NotFound,
+    Unavailable,
+    UnreadableReply,
+    WiktionaryError,
+)
 from pywiktionary.models import (
     Audio,
     LanguageEntry,
@@ -60,5 +67,10 @@ __all__ = [
     "entry_id",
     "entry_to_extra",
     "id_from_url",
+    "WiktionaryError",
+    "NotFound",
+    "Unavailable",
+    "AccessDenied",
+    "UnreadableReply",
     "__version__",
 ]
