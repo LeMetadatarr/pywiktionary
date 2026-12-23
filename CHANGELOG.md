@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.11a1](https://github.com/LeMetadatarr/pywiktionary/tree/0.0.11a1) (2026-12-23)
+
+[Full Changelog](https://github.com/LeMetadatarr/pywiktionary/compare/0.0.10a1...0.0.11a1)
+
+**Merged pull requests:**
+
+- fix: a corpus build writes through a symlinked output [\#33](https://github.com/LeMetadatarr/pywiktionary/pull/33) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.10a1](https://github.com/LeMetadatarr/pywiktionary/tree/0.0.10a1) (2026-12-23)
 
 [Full Changelog](https://github.com/LeMetadatarr/pywiktionary/compare/0.0.9a1...0.0.10a1)
