@@ -17,10 +17,11 @@ Each argument that starts with `/` or `[` is one `Pronunciation`. `a=` or `accen
 
 ## IPA of a language template
 
-Many languages have a template that makes the IPA from the spelling, for example `es-pr`, `ru-IPA` or `fr-IPA`. When a pronunciation section has no literal IPA and has a template with a name of the form `<code>-IPA`, `<code>-pr` or `<code>-pron`, `get_word` and `get_page` send that section to the API (`action=expandtemplates`) and read the IPA of the reply. That is one more request for each such section. A template with another name, for example `pl-p`, is not sent, and `ipa` is empty.
+Many languages have a template that makes the IPA from the spelling, for example `es-pr`, `ru-IPA` or `fr-IPA`. When a pronunciation section has no literal IPA and has a template with a name of the form `<code>-IPA`, `<code>-pr` or `<code>-pron`, `get_word` and `get_page` send that section to the API (`action=expandtemplates`) and read the IPA of the reply. A template with another name, for example `pl-p`, is not sent, and `ipa` is empty.
 
 - These results have no accent.
-- Every pronunciation section of the language that has no literal IPA is sent, with one request for each section. Its values come after the literal ones.
+- Each section with the heading `Pronunciation` that has such a template and no literal IPA is sent, with one request each. When the headings have numbers (`Pronunciation 1`), the whole language section is sent once, and only if it has no literal IPA.
+- The values of the templates come after the literal ones.
 - A section whose request fails gives no values. No error is raised, and the package logs a warning.
 - Text that the template marks as IPA without `/` or `[` can also come out, with `phonemic=False`.
 
