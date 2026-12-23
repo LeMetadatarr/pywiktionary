@@ -29,7 +29,9 @@ dataset.build_corpus("corpus2", ["water", "fire"], delay=1.0)
 ## What to check
 
 - All three calls overwrite their files. They do not add to them.
-- `build_corpus` leaves out a title that raises an error, without a message. A run without a network writes empty files over the old ones. Give each run a new folder.
+- `build_corpus` names a title that raises an error in a warning, and goes on. When every title fails, it raises `RuntimeError` and changes no file.
+- `build_corpus` replaces the files of a folder only when there are rows. Each earlier file stays as `<name>.old`. When a title failed and there is a `.old`, the earlier files go to the next free `<name>.kept-N`, and the warning names them.
+- `build_corpus` raises `PermissionError` before the first request when the folder cannot be written.
 - The text has the licence of Wiktionary, see [PROVENANCE.md](../PROVENANCE.md). Only the `entries` rows have the page address.
 
 ---
