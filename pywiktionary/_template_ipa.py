@@ -18,8 +18,8 @@ appear inside ``<span class="IPA …">…</span>`` elements.  This module detect
 those templates in a pronunciation block's wikitext and calls the API to
 expand them, then extracts IPA from the resulting spans.
 
-This path is only taken when the normal literal-IPA parser finds nothing,
-so it adds at most one extra HTTP round-trip per word lookup.
+This path is only taken for a pronunciation section without literal IPA, and
+adds one HTTP round-trip for each such section.
 """
 from __future__ import annotations
 
@@ -40,11 +40,11 @@ _IPA_SPAN = re.compile(
 
 # Matches per-language pronunciation template openers.
 # We look for templates whose names follow the pattern  <lang>-IPA  or
-# <lang>-pr  or <lang>-pron  (case-insensitive, lang part = 1-8 word chars).
+# <lang>-pr, <lang>-pron, <lang>-p or <lang>-pronunciation  (case-insensitive, lang part = 1-8 word chars).
 # This is intentionally broad — the API will simply return empty wikitext for
 # unknown templates, which is harmless.
 _LANG_PRON_TPL = re.compile(
-    r"\{\{\s*[a-z][a-z0-9_-]{0,10}(?:-IPA|-pr\b|-pron\b)",
+    r"\{\{\s*[a-z][a-z0-9_-]{0,10}(?:-IPA|-pr\b|-pron\b|(?:-p|-pronunciation)(?=\s*[|}]))",
     re.I,
 )
 

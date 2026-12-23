@@ -17,7 +17,7 @@ Each argument that starts with `/` or `[` is one `Pronunciation`. `a=` or `accen
 
 ## IPA of a language template
 
-Many languages have a template that makes the IPA from the spelling, for example `es-pr`, `ru-IPA` or `fr-IPA`. When a pronunciation section has no literal IPA and has a template with a name of the form `<code>-IPA`, `<code>-pr` or `<code>-pron`, `get_word` and `get_page` send that section to the API (`action=expandtemplates`) and read the IPA of the reply. A template with another name, for example `pl-p`, is not sent, and `ipa` is empty.
+Many languages have a template that makes the IPA from the spelling, for example `es-pr`, `ru-IPA` or `fr-IPA`. When a pronunciation section has no literal IPA and has a template with a name of the form `<code>-IPA`, `<code>-pr`, `<code>-pron`, `<code>-p` or `<code>-pronunciation` (for example `pl-p` and `fi-pronunciation`), `get_word` and `get_page` send that section to the API (`action=expandtemplates`) and read the IPA of the reply. A template with another name is not sent, and `ipa` is empty.
 
 - These results have no accent.
 - Each section with the heading `Pronunciation` that has such a template and no literal IPA is sent, with one request each. When the headings have numbers (`Pronunciation 1`), the whole language section is sent once, and only if it has no literal IPA.

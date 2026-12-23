@@ -12,11 +12,10 @@ pass your own to control the transport mode (curl_cffi / wayback / flaresolverr)
 **Template-rendered IPA** — languages such as Spanish (``{{es-pr}}``), Russian
 (``{{ru-IPA}}``), French (``{{fr-IPA}}``), Italian (``{{it-pr}}``), Portuguese
 (``{{pt-IPA}}``) and many others use per-language pronunciation macros rather than
-the generic ``{{IPA|lang|/…/}}`` template.  When the offline parser finds no literal
-IPA in a language entry, :func:`get_page` / :func:`get_word` make one extra
-``action=expandtemplates`` call to render those macros and extract IPA from the
-resulting HTML spans.  The extra round-trip is skipped when literal IPA is already
-present, keeping the common English path unchanged.
+the generic ``{{IPA|lang|/…/}}`` template.  For each Pronunciation section that has
+such a macro and no literal IPA, :func:`get_page` / :func:`get_word` make one extra
+``action=expandtemplates`` call to render it and extract IPA from the resulting
+HTML spans.  A section with literal IPA costs no extra request.
 """
 from __future__ import annotations
 
@@ -147,8 +146,8 @@ def get_page(title: str, *, transport: Optional[Transport] = None) -> Optional[W
     For language entries whose pronunciation section uses per-language macros
     (e.g. ``{{es-pr}}``, ``{{ru-IPA}}``, ``{{fr-IPA}}``, ``{{it-pr}}``,
     ``{{pt-IPA}}``) rather than a literal ``{{IPA|lang|/…/}}`` template, one
-    extra ``action=expandtemplates`` call is made per such entry to render the
-    macro and extract IPA from the resulting HTML spans.
+    extra ``action=expandtemplates`` call is made for each such section to render
+    the macro and extract IPA from the resulting HTML spans.
 
     Example::
 
@@ -180,10 +179,9 @@ def get_word(word: str, lang: str = "English", *,
 
     For language entries whose pronunciation section uses per-language macros
     (e.g. ``{{es-pr}}``, ``{{ru-IPA}}``, ``{{fr-IPA}}``, ``{{it-pr}}``,
-    ``{{pt-IPA}}``), one extra ``action=expandtemplates`` call is made to render
-    the macro and extract IPA from the resulting HTML spans.  The extra
-    round-trip is skipped when the literal ``{{IPA}}`` template is already
-    present (common for English).
+    ``{{pt-IPA}}``), one extra ``action=expandtemplates`` call is made for each
+    Pronunciation section without literal ``{{IPA}}``, to render the macro and
+    extract IPA from the resulting HTML spans.
 
     Example::
 

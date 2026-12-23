@@ -44,7 +44,7 @@ All take `transport=`, a [`Transport`](transport.md).
 | `Audio` | `filename`, `accent`, `url` (`Special:FilePath`) |
 | `Sense` | `pos`, `definitions`, `headword` |
 
-A `Sense` is there only for a part of speech with a definition. The parser knows a fixed list of headings, and drops the others, such as `Proverb`, without a message. A definition is a line that starts with one `#`. Examples, quotations and sub-senses are left out.
+A `Sense` is there only for a part of speech with a definition. The parser knows a fixed list of headings, and drops the others without a message. The senses keep the page order, except that those of less common headings (`Proverb`, `Romanization`, `Han character`, `Syllable` and so on) come last. A `{{romanization of}}` definition reads "Romanization of X". A definition is a line that starts with one `#`. Examples, quotations and sub-senses are left out.
 
 ## Errors
 

@@ -41,6 +41,14 @@ _POS_HEADINGS = {
     "Letter", "Symbol", "Contraction", "Abbreviation", "Initialism",
     "Acronym", "Idiom", "Participle", "Counter", "Classifier", "Ordinal number",
 }
+# senses of these come after those of the headings above
+_OTHER_HEADINGS = {
+    "Proverb", "Romanization", "Definitions", "Han character", "Hanzi", "Kanji",
+    "Hanja", "Syllable", "Logogram", "Number", "Punctuation mark",
+    "Diacritical mark", "Interfix", "Circumfix", "Circumposition",
+    "Ambiposition", "Adnominal", "Preverb", "Ideophone", "Predicative",
+    "Clitic", "Combining form", "Relative",
+}
 
 _HEADING = re.compile(r"^(={2,6})\s*(.+?)\s*\1\s*$", re.M)
 _IPA_TPL = re.compile(r"\{\{\s*IPA\b", re.I)
@@ -219,12 +227,14 @@ def parse_language_entry(title: str, language: str, body: str) -> LanguageEntry:
         base = re.sub(r"\s*\d+\s*$", "", name).strip()  # "Etymology 1" -> "Etymology"
         if base == "Etymology" and etymology is None:
             etymology = clean_or_none(_prose(section))
-        if base in _POS_HEADINGS:
+        if base in _POS_HEADINGS or base in _OTHER_HEADINGS:
             own = _own_text(section)
             defs = _parse_definitions(own)
             if defs:
                 senses.append(Sense(pos=base, definitions=defs,
                                     headword=_headword(own)))
+
+    senses.sort(key=lambda sense: sense.pos in _OTHER_HEADINGS)
 
     return LanguageEntry(
         title=title,
