@@ -1,57 +1,31 @@
-# External IDs
+# External ids
+<!-- agent-hint
+covers: entry_id, id_from_url, entry_to_extra
+source: pywiktionary/ids.py
+generated: no
+verify: python ../.github/scripts/check_examples.py
+see: api.md
+-->
 
-`pywiktionary.ids` converts a `LanguageEntry` into a flat dict of
-`wiktionary_`-namespaced keys, suitable for cross-referencing entries from
-other systems.
-
-## The canonical anchor
-
-A Wiktionary lexical entry has no opaque numeric ID. It is identified by its
-page title plus language. The canonical anchor is therefore:
-
-```
-wiktionary_id = "<title>#<language>"      # e.g. "water#English"
-```
-
-the same shape as the page's section URL fragment.
+A Wiktionary entry has no number. Its id here is `<title>#<language>`.
 
 ```python
-from pywiktionary import entry_id
-entry_id("water", "English")     # 'water#English'
+from pywiktionary import entry_id, id_from_url
+
+print(entry_id("water", "English"))
+print(id_from_url("https://en.wiktionary.org/wiki/water#Spanish"))
+print(id_from_url("https://en.wiktionary.org/wiki/casa"))
 ```
 
-## From an entry
-
-```python
-import pywiktionary as wikt
-from pywiktionary import entry_to_extra
-
-en = wikt.get_word("water", "English")
-extra = entry_to_extra(en)
-# {
-#   'wiktionary_id': 'water#English',
-#   'wiktionary_title': 'water',
-#   'wiktionary_lang': 'English',
-#   'wiktionary_url': 'https://en.wiktionary.org/wiki/water#English',
-#   'wiktionary_ipa': '/ˈwɔ.tɚ/, [ˈwɔ.ɾɚ], ...',
-#   'wiktionary_pos': 'Noun, Verb',
-#   'wiktionary_audio': 'https://.../En-us-water.ogg, ...',
-# }
+```text
+water#English
+water#Spanish
+casa
 ```
 
-List-valued fields (IPA, POS, audio URLs) are comma-joined so the dict stays
-flat and string-valued.
+`id_from_url` does not decode percent escapes. `entry.url` has them for a title with letters outside ASCII, so decode it with `urllib.parse.unquote` first.
 
-## From a URL
-
-`id_from_url` recovers the anchor from any Wiktionary page URL, with or
-without a language fragment:
-
-```python
-from pywiktionary import id_from_url
-id_from_url("https://en.wiktionary.org/wiki/water#Spanish")  # 'water#Spanish'
-id_from_url("https://en.wiktionary.org/wiki/casa")           # 'casa'
-```
+`entry_to_extra(entry)` gives a flat `dict` of text values: `wiktionary_id`, `wiktionary_title`, `wiktionary_lang`, `wiktionary_url`, and, when there is a value, `wiktionary_ipa`, `wiktionary_pos`, `wiktionary_audio`. Lists are joined with a comma and a space.
 
 ---
-[← Dataset export](dataset.md) · [Home](../README.md)
+[← Prev](dataset.md) · [Home](index.md)
