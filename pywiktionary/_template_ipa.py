@@ -39,11 +39,11 @@ _IPA_SPAN = re.compile(
 
 # Matches per-language pronunciation template openers.
 # We look for templates whose names follow the pattern  <lang>-IPA  or
-# <lang>-pr  or <lang>-pron  (case-insensitive, lang part = 1-8 word chars).
+# <lang>-pr, <lang>-pron, <lang>-p or <lang>-pronunciation  (case-insensitive, lang part = 1-8 word chars).
 # This is intentionally broad — the API will simply return empty wikitext for
 # unknown templates, which is harmless.
 _LANG_PRON_TPL = re.compile(
-    r"\{\{\s*[a-z][a-z0-9_-]{0,10}(?:-IPA|-pr\b|-pron\b)",
+    r"\{\{\s*[a-z][a-z0-9_-]{0,10}(?:-IPA|-pr\b|-pron\b|-p\b|-pronunciation\b)",
     re.I,
 )
 

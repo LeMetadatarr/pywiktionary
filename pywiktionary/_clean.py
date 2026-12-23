@@ -150,6 +150,11 @@ def _render_template(values: list, names: list) -> str:
         return f"({', '.join(labels)})" if labels else ""
     if name in _LINK_TEMPLATES:
         return params.get(3) or params.get(2, "")
+    if name == "romanization of":  # 1 is the language code
+        term = params.get(2, "")
+        return f"Romanization of {term}" if term else ""
+    if name.endswith("-romanization of"):
+        return f"Romanization of {first}" if first else ""
     if name in _ETYM_TEMPLATES:
         return params.get(4) or params.get(3, "")
     return ""

@@ -34,7 +34,9 @@ collected.
 
 Many languages use dedicated macros rather than a literal `{{IPA}}` call.
 Common examples: `{{es-pr}}` (Spanish), `{{ru-IPA}}` (Russian), `{{fr-IPA}}`
-(French), `{{it-pr}}` (Italian), `{{pt-IPA}}` (Portuguese).
+(French), `{{it-pr}}` (Italian), `{{pt-IPA}}` (Portuguese), `{{pl-p}}`
+(Polish), `{{fi-pronunciation}}` (Finnish). A name of the form `<lang>-IPA`,
+`<lang>-pr`, `<lang>-pron`, `<lang>-p` or `<lang>-pronunciation` counts.
 
 When no literal `{{IPA}}` is found in a language entry's pronunciation
 block, `get_word()` and `get_page()` make one extra `action=expandtemplates`

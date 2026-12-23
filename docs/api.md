@@ -83,6 +83,9 @@ All data for one title in one language.
 | `definitions` | `List[str]` | cleaned gloss strings |
 | `headword` | `str` / `None` | best-effort headword line |
 
+The senses keep the page order, except that those of less common headings
+(`Proverb`, `Romanization`, `Han character`, `Syllable` and so on) come last.
+
 ## IDs
 
 See [external_ids.md](external_ids.md): `entry_id(title, language)`,

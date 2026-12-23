@@ -58,7 +58,7 @@ Returns a `LanguageEntry` or `None` when the page/language section is absent.
 | `senses` | `list[Sense]` | POS blocks, each with definitions |
 | `etymology` | `str \| None` | Etymology text |
 | `.ipa` | property | Flat list of IPA strings |
-| `.pos` | property | Distinct parts of speech in page order |
+| `.pos` | property | Distinct parts of speech in page order; less common ones (`Proverb`, `Romanization`) last |
 | `.definitions` | property | Flat list of all definition glosses |
 | `.url` | property | Canonical Wiktionary URL (with language anchor) |
 
