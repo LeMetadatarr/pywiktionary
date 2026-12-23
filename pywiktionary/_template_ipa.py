@@ -26,6 +26,7 @@ from __future__ import annotations
 import re
 from typing import TYPE_CHECKING, List, Optional
 
+from pywiktionary.errors import Unavailable
 from pywiktionary.models import Pronunciation
 
 if TYPE_CHECKING:
@@ -102,16 +103,18 @@ def render_pronunciation_templates(
     Makes a single ``action=expandtemplates`` call with the full pronunciation
     block text so that accent/dialect context in sibling templates is preserved.
 
-    Returns an empty list when the API call fails or yields no IPA.
+    Returns an empty list when the reply yields no IPA.
+
+    Raises:
+        WiktionaryError: the call fails, or the API answers with an error.
     """
-    try:
-        data = transport.get_json(
-            action="expandtemplates",
-            text=pron_block,
-            prop="wikitext",
-            title=page_title,
-        )
-        expanded = (data.get("expandtemplates") or {}).get("wikitext") or ""
-    except Exception:
-        return []
+    data = transport.get_json(
+        action="expandtemplates",
+        text=pron_block,
+        prop="wikitext",
+        title=page_title,
+    )
+    if "error" in data:
+        raise Unavailable(f"expandtemplates {page_title!r}: API error")
+    expanded = (data.get("expandtemplates") or {}).get("wikitext") or ""
     return _ipa_from_expanded(expanded)

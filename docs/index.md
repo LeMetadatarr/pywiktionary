@@ -17,3 +17,4 @@ The [README](../README.md) has the install commands and an example without the n
 | [Transport](transport.md) | How requests go out |
 | [Dataset](dataset.md) | JSONL export |
 | [External ids](external_ids.md) | Ids |
+| [Errors](errors.md) | What raises and what gives `None` |

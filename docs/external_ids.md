@@ -23,7 +23,7 @@ water#Spanish
 casa
 ```
 
-`id_from_url` does not decode percent escapes. `entry.url` has them for a title with letters outside ASCII, so decode it with `urllib.parse.unquote` first.
+`id_from_url` decodes percent escapes, so it also reverses `entry.url` for a title with letters outside ASCII.
 
 `entry_to_extra(entry)` gives a flat `dict` of text values: `wiktionary_id`, `wiktionary_title`, `wiktionary_lang`, `wiktionary_url`, and, when there is a value, `wiktionary_ipa`, `wiktionary_pos`, `wiktionary_audio`. Lists are joined with a comma and a space.
 

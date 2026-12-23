@@ -31,7 +31,7 @@ print(word.languages)
 dutch = word.entry("Dutch")
 ```
 
-`get_page` can send one more request for each language without a literal IPA, see [Pronunciation](pronunciation.md).
+`get_page` can send one more request for each pronunciation section without a literal IPA, see [Pronunciation](pronunciation.md).
 
 ## Titles
 
@@ -42,7 +42,7 @@ wikt.random_words(count=20)
 
 ## Errors
 
-An HTTP status of error raises the exception of `requests`. A reply of the API that holds an `error` gives `None` from `get_word` and `get_page`, the same as a page that does not exist.
+`get_word` and `get_page` give `None` for a page that does not exist. A failed request or an error of the API raises a class of `pywiktionary.errors`, which is also the exception of `requests` for that failure. See [Errors](errors.md).
 
 ---
 [← Prev](index.md) · [Home](index.md) · [Next →](api.md)

@@ -21,13 +21,19 @@ present, keeping the common English path unchanged.
 from __future__ import annotations
 
 import dataclasses
+import logging
 from typing import List, Optional
 
-from pywiktionary._parse import _split_languages, parse_language_entry
+from pywiktionary._parse import (
+    _parse_pronunciation_block,
+    _split_languages,
+    parse_language_entry,
+)
 from pywiktionary._template_ipa import (
     has_lang_pron_templates,
     render_pronunciation_templates,
 )
+from pywiktionary.errors import AccessDenied, Unavailable, UnreadableReply
 from pywiktionary.models import LanguageEntry, Word
 from pywiktionary.transport import Transport, default_transport
 
@@ -42,44 +48,101 @@ def _t(transport: Optional[Transport]) -> Transport:
     return transport or default_transport()
 
 
+log = logging.getLogger(__name__)
+
+# API error codes that say "there is no such page"
+_NO_PAGE = {"missingtitle", "invalidtitle", "pagecannotexist", "nosuchpageid"}
+# API error codes for an argument that the API refuses
+_BAD_ARGUMENT = {"badvalue", "badinteger", "integeroutofrange", "missingparam",
+                 "paramempty", "toomanyvalues"}
+
+
+def _api_error(what: str, error) -> Exception:
+    """The exception for the ``error`` object of an API reply."""
+    code = str(error.get("code")) if isinstance(error, dict) else str(error)
+    message = f"{what}: API error {code}"
+    if code in _BAD_ARGUMENT:
+        return ValueError(message)
+    if code in ("readapidenied", "permissiondenied"):
+        return AccessDenied(message)
+    return Unavailable(message)
+
+
+def _reply(transport: Transport, what: str, **params) -> dict:
+    data = transport.get_json(**params)
+    if not isinstance(data, dict):
+        raise UnreadableReply(f"{what}: not a JSON object")
+    return data
+
+
 def _fetch_wikitext(title: str, transport: Transport) -> Optional[str]:
     """Fetch raw page wikitext for *title*, or ``None`` if the page is missing."""
-    data = transport.get_json(
-        action="parse", page=title, prop="wikitext", redirects="1")
-    if "error" in data:
+    if title is None or not str(title).strip():
         return None
-    return (data.get("parse") or {}).get("wikitext")
+    what = f"page {title!r}"
+    data = _reply(transport, what,
+                  action="parse", page=title, prop="wikitext", redirects="1")
+    if "error" in data:
+        error = data["error"]
+        if isinstance(error, dict) and error.get("code") in _NO_PAGE:
+            return None
+        raise _api_error(what, error)
+    parse = data.get("parse")
+    wikitext = parse.get("wikitext") if isinstance(parse, dict) else None
+    if not isinstance(wikitext, str):
+        raise UnreadableReply(f"{what}: no wikitext in the reply")
+    return wikitext
+
+
+def _listing(transport: Transport, what: str, name: str, **params) -> List[str]:
+    """The titles of an ``action=query`` list."""
+    data = _reply(transport, what, action="query", list=name, **params)
+    if "error" in data:
+        raise _api_error(what, data["error"])
+    query = data.get("query")
+    hits = query.get(name) if isinstance(query, dict) else None
+    if not isinstance(hits, list):
+        raise UnreadableReply(f"{what}: no list in the reply")
+    return [h["title"] for h in hits if isinstance(h, dict) and "title" in h]
 
 
 def _fill_template_ipa(entry: LanguageEntry, lang_body: str,
                        transport: Transport) -> LanguageEntry:
-    """If *entry* has no IPA, try to obtain it by expanding per-language
-    pronunciation templates in *lang_body* via the MediaWiki API.
+    """Add the IPA of per-language pronunciation templates to *entry*.
 
-    Returns a new :class:`LanguageEntry` with the filled-in pronunciations
-    (audio is unchanged), or the original entry if nothing was found.
+    Each Pronunciation section without literal IPA is expanded with one API
+    call; its values come after those that the entry has. A section that
+    cannot be expanded is left out, with a warning.
+
+    Returns a new :class:`LanguageEntry` (audio is unchanged), or the original
+    entry if nothing was found.
     """
-    if entry.pronunciations:
-        return entry  # already have IPA — skip the extra round-trip
+    blocks = _PRON_BLOCK_RE.findall(lang_body)
+    if not blocks and not entry.pronunciations:
+        blocks = [lang_body]
 
-    # Extract the pronunciation block text from the language body.
-    m = _PRON_BLOCK_RE.search(lang_body)
-    pron_block = m.group(1) if m else lang_body
+    pronunciations = list(entry.pronunciations)
+    for block in blocks:
+        if _parse_pronunciation_block(block)[0] or not has_lang_pron_templates(block):
+            continue
+        try:
+            rendered = render_pronunciation_templates(block, entry.title, transport)
+        except Exception as exc:  # one failed section does not cost the entry
+            log.warning("no template IPA for %r (%s): %s",
+                        entry.title, entry.language, exc)
+            continue
+        pronunciations += [p for p in rendered if p not in pronunciations]
 
-    if not has_lang_pron_templates(pron_block):
-        return entry  # no per-language templates to expand
-
-    rendered = render_pronunciation_templates(pron_block, entry.title, transport)
-    if not rendered:
+    if len(pronunciations) == len(entry.pronunciations):
         return entry
-
-    return dataclasses.replace(entry, pronunciations=rendered)
+    return dataclasses.replace(entry, pronunciations=pronunciations)
 
 
 def get_page(title: str, *, transport: Optional[Transport] = None) -> Optional[Word]:
     """Fetch *title* and parse every language section into a :class:`Word`.
 
-    Returns ``None`` when the page does not exist.
+    Returns ``None`` when the page does not exist. A failed request or reply
+    raises a :class:`~pywiktionary.errors.WiktionaryError`.
 
     For language entries whose pronunciation section uses per-language macros
     (e.g. ``{{es-pr}}``, ``{{ru-IPA}}``, ``{{fr-IPA}}``, ``{{it-pr}}``,
@@ -156,21 +219,17 @@ def search(query: str, *, limit: int = 10,
         import pywiktionary as wikt
         wikt.search("pronunci", limit=5)
     """
-    t = _t(transport)
-    data = t.get_json(action="query", list="search", srsearch=query,
-                      srlimit=limit, srnamespace=0)
-    hits = ((data.get("query") or {}).get("search")) or []
-    return [h["title"] for h in hits if "title" in h]
+    if query is None or not str(query).strip():
+        return []
+    return _listing(_t(transport), f"search {query!r}", "search",
+                    srsearch=query, srlimit=limit, srnamespace=0)
 
 
 def random_words(*, count: int = 10,
                  transport: Optional[Transport] = None) -> List[str]:
     """Return up to *count* random main-namespace titles (corpus seeding)."""
-    t = _t(transport)
-    data = t.get_json(action="query", list="random", rnnamespace=0,
-                      rnlimit=min(count, 500))
-    items = ((data.get("query") or {}).get("random")) or []
-    return [it["title"] for it in items if "title" in it]
+    return _listing(_t(transport), "random titles", "random",
+                    rnnamespace=0, rnlimit=min(count, 500))
 
 
 class Wiktionary:
